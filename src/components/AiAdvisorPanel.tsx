@@ -20,9 +20,9 @@ export interface AdvisorContextPayload {
 
 const QUICK_PROMPTS: Record<RealizationCategory, string[]> = {
   nagrobki: [
-    'Jaki granit najlepiej znosi mróz i wilgoć?',
+    'Jaki granit najlepiej znosi mróz?',
     'Czym różni się Szwed od Nero Zimbabwe?',
-    'Czy przy tym wyborze warto dobrać demontaż i montaż?',
+    'Czy przy tym wyborze warto dobrać montaż?',
   ],
   blaty: [
     'Poler czy satyna na blat kuchenny?',
@@ -31,10 +31,13 @@ const QUICK_PROMPTS: Record<RealizationCategory, string[]> = {
   ],
   schody: [
     'Dlaczego schody zewnętrzne się płomieniuje?',
-    'Czy granit Strzegom sprawdzi się na schody wejściowe?',
-    'Jaka grubość stopni jest zalecana na zewnątrz?',
+    'Czy Strzegom sprawdzi się na zewnątrz?',
+    'Jaka grubość stopni jest zalecana?',
   ],
 };
+
+const formatCurrency = (value: number) =>
+  value.toLocaleString('pl-PL').replace(/\s/g, ' ') + ' zł';
 
 export default function AiAdvisorPanel({ context }: { context: AdvisorContextPayload }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -96,75 +99,91 @@ export default function AiAdvisorPanel({ context }: { context: AdvisorContextPay
   return (
     <div
       data-ai-advisor-slot="poziom-2"
-      className="border border-graphite bg-limestone"
+      className="border-t border-b border-hairline bg-limestone-alt/50 py-8"
     >
-      <div className="flex flex-col justify-between gap-4 border-b border-hairline p-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
         <div>
-          <p className="text-xs font-medium tracking-[0.16em] uppercase text-bronze">
+          <p className="text-xs font-medium tracking-[0.18em] uppercase text-bronze">
             Konsultacja online · Doradca AI
           </p>
-          <h4 className="mt-1 font-serif text-2xl text-graphite">
+          <h4 className="mt-1.5 font-serif text-2xl text-graphite md:text-3xl">
             Zapytaj o dobór granitu, wykończenie i detale
           </h4>
-          <p className="mt-1 text-sm text-graphite-muted">
-            Doradca zna Twoją bieżącą konfigurację ({context.categoryLabel}, {context.sizeLabel}) i podpowie w sprawach technicznych.
+          <p className="mt-1.5 text-sm text-graphite-muted">
+            Kontekst: {context.categoryLabel} · {context.sizeLabel}
+            {context.selectedStoneName ? ` · ${context.selectedStoneName}` : ''} (
+            {formatCurrency(context.priceMin)} – {formatCurrency(context.priceMax)})
           </p>
         </div>
 
         <button
           type="button"
           id="ai-advisor-trigger"
+          aria-expanded={isOpen}
           onClick={() => setIsOpen((prev) => !prev)}
-          className="shrink-0 cursor-pointer border border-graphite bg-graphite px-5 py-3 text-xs font-medium tracking-[0.14em] uppercase text-limestone transition-colors hover:border-bronze hover:bg-bronze"
+          className="shrink-0 cursor-pointer border border-graphite bg-graphite px-6 py-3.5 text-xs font-medium tracking-[0.14em] uppercase text-limestone transition-colors hover:border-bronze hover:bg-bronze"
         >
           {isOpen ? 'Zwiń doradcę' : 'Otwórz Doradcę AI →'}
         </button>
       </div>
 
       {isOpen && (
-        <div className="space-y-5 p-6">
+        <div className="mt-8 space-y-6 border-t border-hairline pt-6">
           {/* Szybkie pytania dopasowane do kategorii */}
-          <div>
-            <p className="mb-2.5 text-[11px] tracking-[0.16em] uppercase text-graphite-muted">
-              Przykładowe pytania
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-[11px] tracking-[0.16em] uppercase text-graphite-muted">
+              Szybkie pytania
             </p>
-            <div className="flex flex-wrap gap-2">
-              {QUICK_PROMPTS[context.category].map((prompt) => (
-                <button
-                  key={prompt}
-                  type="button"
-                  disabled={isLoading}
-                  onClick={() => void sendQuestion(prompt)}
-                  className="cursor-pointer border border-hairline bg-limestone-alt px-3.5 py-2 text-left text-xs text-graphite transition-colors hover:border-graphite disabled:opacity-50"
-                >
-                  {prompt}
-                </button>
-              ))}
-            </div>
+            {messages.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMessages([]);
+                  setError(null);
+                }}
+                className="cursor-pointer text-xs tracking-[0.12em] uppercase text-graphite-muted underline hover:text-graphite"
+              >
+                Wyczyść rozmowę
+              </button>
+            )}
           </div>
 
-          {/* Historia rozmowy */}
-          {messages.length > 0 && (
-            <div className="max-h-80 space-y-3 overflow-y-auto border-t border-hairline pt-4">
+          <div className="flex flex-wrap gap-2">
+            {QUICK_PROMPTS[context.category].map((prompt) => (
+              <button
+                key={prompt}
+                type="button"
+                disabled={isLoading}
+                onClick={() => void sendQuestion(prompt)}
+                className="cursor-pointer border border-hairline bg-limestone px-4 py-2.5 text-left text-xs text-graphite transition-colors hover:border-graphite disabled:opacity-50"
+              >
+                {prompt}
+              </button>
+            ))}
+          </div>
+
+          {/* Historia rozmowy bez zagnieżdżonego scrolla na mobile */}
+          {(messages.length > 0 || isLoading) && (
+            <div aria-live="polite" className="space-y-4 border-t border-hairline pt-5">
               {messages.map((msg, index) => (
                 <div
                   key={index}
-                  className={`border p-4 ${
+                  className={`border-l-2 py-2 pl-4 ${
                     msg.role === 'user'
-                      ? 'border-hairline bg-limestone-alt'
-                      : 'border-bronze/50 bg-limestone'
+                      ? 'border-hairline text-graphite-muted'
+                      : 'border-bronze bg-limestone p-4 text-graphite'
                   }`}
                 >
                   <p className="mb-1 text-[11px] font-medium tracking-[0.14em] uppercase text-bronze">
                     {msg.role === 'user' ? 'Twoje pytanie' : 'Doradca pracowni Rygas'}
                   </p>
-                  <p className="whitespace-pre-line text-sm leading-relaxed text-graphite">
+                  <p className="whitespace-pre-line text-sm leading-relaxed md:text-base">
                     {msg.content}
                   </p>
                 </div>
               ))}
               {isLoading && (
-                <div className="border border-hairline bg-limestone p-4 text-sm text-graphite-muted">
+                <div className="border-l-2 border-hairline py-2 pl-4 text-sm text-graphite-muted">
                   Doradca analizuje konfigurację i przygotowuje odpowiedź…
                 </div>
               )}
@@ -172,25 +191,32 @@ export default function AiAdvisorPanel({ context }: { context: AdvisorContextPay
           )}
 
           {error && (
-            <div className="border border-bronze bg-limestone-alt p-4 text-sm text-graphite">
+            <div
+              role="alert"
+              className="border-l-2 border-bronze bg-limestone p-4 text-sm text-graphite"
+            >
               {error}
             </div>
           )}
 
           {/* Pole wpisywania pytania */}
           <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
+            <label htmlFor="ai-advisor-input" className="sr-only">
+              Pytanie do Doradcy AI
+            </label>
             <input
+              id="ai-advisor-input"
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               disabled={isLoading}
               placeholder="Zadaj pytanie o kamień, wymiary, montaż lub pielęgnację..."
-              className="flex-1 border border-hairline bg-limestone px-4 py-3 text-base text-graphite focus:border-graphite focus:outline-none disabled:opacity-60"
+              className="flex-1 border border-hairline bg-limestone px-4 py-3.5 text-base text-graphite focus:border-graphite focus:outline-none disabled:opacity-60"
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
-              className="cursor-pointer border border-graphite bg-graphite px-6 py-3 text-xs font-medium tracking-[0.14em] uppercase text-limestone transition-colors hover:border-bronze hover:bg-bronze disabled:cursor-not-allowed disabled:opacity-50"
+              className="cursor-pointer border border-graphite bg-graphite px-7 py-3.5 text-xs font-medium tracking-[0.14em] uppercase text-limestone transition-colors hover:border-bronze hover:bg-bronze disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isLoading ? 'Wysyłanie…' : 'Zapytaj →'}
             </button>

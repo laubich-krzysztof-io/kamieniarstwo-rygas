@@ -5,7 +5,7 @@ import { COMPANY } from '../data/company';
 <section class="relative flex min-h-screen items-end border-b border-hairline hero-stone-backdrop overflow-hidden">
   <!-- Gotowe gniazdo na wideo z pracowni (/images/hero.mp4) z płynnym fallbackiem CSS -->
   <video
-    class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
+    class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
     autoplay
     muted
     loop
@@ -15,39 +15,43 @@ import { COMPANY } from '../data/company';
     <source src="/images/hero.mp4" type="video/mp4" />
   </video>
 
-  <!-- Subtelna warstwa rozjaśniająca dla czytelności typografii -->
+  <!-- Odchudzony gradient odsłaniający fakturę kamienia i wideo w górnej części kadru -->
   <div
-    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-limestone via-limestone/70 to-limestone/30"
+    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-limestone/90 via-limestone/30 to-transparent"
     aria-hidden="true"
   ></div>
 
-  <div class="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-32 md:px-10 md:pb-28">
-    <p class="mb-6 text-xs font-medium tracking-[0.22em] uppercase text-bronze">
+  <div class="hero-enter relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-36 md:px-10 md:pb-28">
+    <p class="mb-7 text-xs font-medium tracking-[0.24em] uppercase text-bronze">
       {COMPANY.address.street} · {COMPANY.address.region} · {COMPANY.foundedLabel}
     </p>
 
-    <h1 class="max-w-4xl font-serif text-5xl leading-[1.03] font-normal text-graphite sm:text-6xl md:text-7xl lg:text-[5.25rem]">
+    <h1 class="max-w-4xl font-serif text-5xl leading-[1.02] font-normal text-graphite sm:text-6xl md:text-7xl lg:text-[5.5rem]">
       Rzemiosło w kamieniu naturalnym od 2004 roku.
     </h1>
 
-    <p class="mt-8 max-w-2xl text-base leading-relaxed text-graphite-muted md:text-lg">
-      Pracownia kamieniarska Marcina Rygasa w Pasieczniku. Tworzymy trwałe nagrobki, blaty kuchenne,
-      schody oraz parapety z wyselekcjonowanych granitów z Dolnego Śląska i świata.
-    </p>
+    <div class="mt-10 grid items-end gap-10 lg:grid-cols-12">
+      <p class="max-w-xl text-base leading-relaxed text-graphite-muted md:text-lg lg:col-span-6">
+        Pracownia kamieniarska Marcina Rygasa w Pasieczniku. Tworzymy trwałe nagrobki, blaty
+        kuchenne, schody oraz parapety z wyselekcjonowanych granitów z Dolnego Śląska i świata.
+      </p>
 
-    <div class="mt-10 flex flex-wrap items-center gap-4">
-      <a
-        href="#wycena"
-        class="border border-graphite bg-graphite px-8 py-4 text-sm font-medium tracking-[0.1em] uppercase text-limestone transition-colors hover:bg-bronze hover:border-bronze"
-      >
-        Oblicz wstępną wycenę
-      </a>
-      <a
-        href={COMPANY.phoneHref}
-        class="border border-graphite px-8 py-4 text-sm font-medium tracking-[0.1em] uppercase text-graphite transition-colors hover:bg-graphite hover:text-limestone"
-      >
-        Zadzwoń: {COMPANY.phone}
-      </a>
+      <div class="flex flex-wrap items-center gap-x-10 gap-y-5 lg:col-span-6 lg:justify-end">
+        <a
+          href="#wycena"
+          class="border border-graphite bg-graphite px-9 py-4 text-xs font-medium tracking-[0.16em] uppercase text-limestone transition-all duration-200 hover:border-bronze hover:bg-bronze active:translate-y-px"
+        >
+          Oblicz wstępną wycenę
+        </a>
+
+        <a
+          href={COMPANY.phoneHref}
+          class="editorial-link text-sm font-medium tracking-[0.06em] text-graphite transition-colors hover:text-bronze"
+        >
+          <span class="text-xs tracking-[0.14em] uppercase text-graphite-muted">Telefon</span>
+          <span>{COMPANY.phone}</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>

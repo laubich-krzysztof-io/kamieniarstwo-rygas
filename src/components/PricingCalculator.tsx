@@ -19,11 +19,11 @@ import {
 
 type StepNumber = 1 | 2 | 3 | 4;
 
-const STEPS: { num: StepNumber; label: string }[] = [
-  { num: 1, label: 'Kategoria' },
-  { num: 2, label: 'Gabaryt i styl' },
-  { num: 3, label: 'Kamień i dodatki' },
-  { num: 4, label: 'Wynik i kontakt' },
+const STEPS: { num: StepNumber; label: string; shortLabel: string }[] = [
+  { num: 1, label: 'Kategoria', shortLabel: 'Kategoria' },
+  { num: 2, label: 'Gabaryt i styl', shortLabel: 'Gabaryt' },
+  { num: 3, label: 'Kamień i dodatki', shortLabel: 'Kamień' },
+  { num: 4, label: 'Wynik i kontakt', shortLabel: 'Wynik' },
 ];
 
 const formatCurrency = (value: number) =>
@@ -45,7 +45,6 @@ export default function PricingCalculator() {
   const [clientNote, setClientNote] = useState('');
   const [demoSubmitted, setDemoSubmitted] = useState(false);
 
-  // Zmiana kategorii resetuje gabaryt do pierwszego dla tej kategorii i filtruje dodatki
   const handleCategoryChange = (nextCategory: RealizationCategory) => {
     setCategory(nextCategory);
     setSizeId(SIZE_OPTIONS[nextCategory][0].id);
@@ -58,7 +57,6 @@ export default function PricingCalculator() {
     setDemoSubmitted(false);
   };
 
-  // Nasłuch na wybór kamienia ze wzornika (#granity) oraz z galerii (#realizacje)
   useEffect(() => {
     const onSelectStone = (event: Event) => {
       const customEvent = event as CustomEvent<{
@@ -128,7 +126,6 @@ export default function PricingCalculator() {
     [category]
   );
 
-  // Automatyczne dopasowanie 2-3 realizacji z gallery.ts
   const matchedRealizations = useMemo(() => {
     const scored = GALLERY_ITEMS.map((item) => {
       let score = 0;
@@ -152,11 +149,11 @@ export default function PricingCalculator() {
   };
 
   return (
-    <section id="wycena" className="border-b border-hairline py-24">
+    <section id="wycena" className="border-b border-hairline py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <div className="mb-14 flex flex-col justify-between gap-6 border-b border-hairline pb-10 md:flex-row md:items-end">
+        <div className="mb-12 flex flex-col justify-between gap-6 border-b border-hairline pb-10 md:flex-row md:items-end">
           <div>
-            <p className="mb-3 text-xs font-medium tracking-[0.2em] uppercase text-bronze">
+            <p className="mb-3 text-xs font-medium tracking-[0.22em] uppercase text-bronze">
               Kalkulator orientacyjny
             </p>
             <h2 className="font-serif text-4xl text-graphite md:text-5xl">
@@ -164,12 +161,31 @@ export default function PricingCalculator() {
             </h2>
           </div>
           <p className="max-w-md text-base leading-relaxed text-graphite-muted">
-            W czterech krokach obliczysz orientacyjne widełki brutto dla swojej realizacji oraz zobaczysz dopasowane przykłady z naszej pracowni.
+            W czterech krokach obliczysz orientacyjne widełki brutto dla swojej realizacji oraz skonsultujesz wybór z Doradcą AI.
           </p>
         </div>
 
-        {/* Pasek kroków */}
-        <div className="mb-12 grid grid-cols-2 border-t border-l border-hairline md:grid-cols-4">
+        {/* Kompaktowy pasek podsumowania na żywo widoczny na mobile podczas kroków 1-3 */}
+        <div className="mb-6 flex items-center justify-between gap-4 border border-hairline bg-limestone-alt px-5 py-4 lg:hidden">
+          <div>
+            <span className="block text-[11px] tracking-[0.16em] uppercase text-bronze">
+              Widełki na żywo
+            </span>
+            <span className="font-serif text-2xl text-graphite">
+              {formatCurrency(priceRange.min)} – {formatCurrency(priceRange.max)}
+            </span>
+          </div>
+          <span className="text-right text-xs text-graphite-muted">
+            {CATEGORY_LABELS[category]}
+          </span>
+        </div>
+
+        {/* Kompaktowy pasek kroków (4 kolumny na wszystkich ekranach) */}
+        <div
+          className="mb-12 grid grid-cols-4 border-t border-l border-hairline"
+          role="navigation"
+          aria-label="Kroki wyceny"
+        >
           {STEPS.map((item) => {
             const isCurrent = step === item.num;
             const isPast = step > item.num;
@@ -177,8 +193,9 @@ export default function PricingCalculator() {
               <button
                 key={item.num}
                 type="button"
+                aria-current={isCurrent ? 'step' : undefined}
                 onClick={() => setStep(item.num)}
-                className={`cursor-pointer border-r border-b border-hairline px-5 py-4 text-left transition-colors ${
+                className={`cursor-pointer border-r border-b border-hairline px-3 py-3.5 text-left transition-colors sm:px-5 sm:py-4 ${
                   isCurrent
                     ? 'bg-graphite text-limestone'
                     : isPast
@@ -186,10 +203,13 @@ export default function PricingCalculator() {
                     : 'bg-limestone text-graphite-muted hover:text-graphite'
                 }`}
               >
-                <span className="block text-[11px] tracking-[0.16em] uppercase opacity-75">
-                  Krok 0{item.num}
+                <span className="block text-[10px] tracking-[0.14em] uppercase opacity-75 sm:text-[11px]">
+                  0{item.num}
                 </span>
-                <span className="mt-1 block font-serif text-xl">{item.label}</span>
+                <span className="mt-0.5 hidden font-serif text-xl sm:block">{item.label}</span>
+                <span className="mt-0.5 block font-serif text-base sm:hidden">
+                  {item.shortLabel}
+                </span>
               </button>
             );
           })}
@@ -209,18 +229,19 @@ export default function PricingCalculator() {
                   </p>
                 </div>
 
-                <div className="space-y-4">
+                <div className="divide-y divide-hairline border-t border-b border-hairline">
                   {(Object.keys(CATEGORY_LABELS) as RealizationCategory[]).map((catKey) => {
                     const isSelected = category === catKey;
                     return (
                       <button
                         key={catKey}
                         type="button"
+                        aria-pressed={isSelected}
                         onClick={() => handleCategoryChange(catKey)}
-                        className={`flex w-full cursor-pointer items-center justify-between border px-6 py-5 text-left transition-colors ${
+                        className={`flex w-full cursor-pointer items-center justify-between px-5 py-5 text-left transition-colors ${
                           isSelected
-                            ? 'border-graphite bg-limestone-alt'
-                            : 'border-hairline bg-limestone hover:border-graphite'
+                            ? 'border-l-2 border-l-bronze bg-limestone-alt/80'
+                            : 'hover:bg-limestone-alt/40'
                         }`}
                       >
                         <div>
@@ -237,7 +258,7 @@ export default function PricingCalculator() {
                           </span>
                         </div>
                         <span
-                          className={`ml-4 text-xs font-medium tracking-[0.14em] uppercase ${
+                          className={`ml-4 shrink-0 text-xs font-medium tracking-[0.14em] uppercase ${
                             isSelected ? 'text-bronze' : 'text-graphite-muted'
                           }`}
                         >
@@ -275,36 +296,39 @@ export default function PricingCalculator() {
                   <p className="text-xs font-medium tracking-[0.16em] uppercase text-bronze">
                     Gabaryt / wariant ({CATEGORY_LABELS[category]})
                   </p>
-                  {SIZE_OPTIONS[category].map((option) => {
-                    const isSelected = sizeId === option.id;
-                    return (
-                      <button
-                        key={option.id}
-                        type="button"
-                        onClick={() => setSizeId(option.id)}
-                        className={`flex w-full cursor-pointer items-center justify-between border px-6 py-4 text-left transition-colors ${
-                          isSelected
-                            ? 'border-graphite bg-limestone-alt'
-                            : 'border-hairline hover:border-graphite'
-                        }`}
-                      >
-                        <div>
-                          <span className="block font-serif text-2xl text-graphite">
-                            {option.label}
+                  <div className="divide-y divide-hairline border-t border-b border-hairline">
+                    {SIZE_OPTIONS[category].map((option) => {
+                      const isSelected = sizeId === option.id;
+                      return (
+                        <button
+                          key={option.id}
+                          type="button"
+                          aria-pressed={isSelected}
+                          onClick={() => setSizeId(option.id)}
+                          className={`flex w-full cursor-pointer items-center justify-between px-5 py-4 text-left transition-colors ${
+                            isSelected
+                              ? 'border-l-2 border-l-bronze bg-limestone-alt/80'
+                              : 'hover:bg-limestone-alt/40'
+                          }`}
+                        >
+                          <div>
+                            <span className="block font-serif text-2xl text-graphite">
+                              {option.label}
+                            </span>
+                            <span className="mt-0.5 block text-sm text-graphite-muted">
+                              {option.detail}
+                            </span>
+                          </div>
+                          <span className="ml-4 shrink-0 text-sm font-medium text-graphite">
+                            od {formatCurrency(option.basePrice)}
                           </span>
-                          <span className="mt-0.5 block text-sm text-graphite-muted">
-                            {option.detail}
-                          </span>
-                        </div>
-                        <span className="ml-4 shrink-0 text-sm font-medium text-graphite">
-                          od {formatCurrency(option.basePrice)}
-                        </span>
-                      </button>
-                    );
-                  })}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
-                <div className="space-y-3 border-t border-hairline pt-6">
+                <div className="space-y-3 pt-2">
                   <p className="text-xs font-medium tracking-[0.16em] uppercase text-bronze">
                     Styl wykończenia
                   </p>
@@ -315,6 +339,7 @@ export default function PricingCalculator() {
                         <button
                           key={styleOpt.id}
                           type="button"
+                          aria-pressed={isSelected}
                           onClick={() => setStyle(styleOpt.id)}
                           className={`cursor-pointer border p-5 text-left transition-colors ${
                             isSelected
@@ -365,7 +390,7 @@ export default function PricingCalculator() {
                 </div>
 
                 {selectedStoneName && (
-                  <div className="flex items-center justify-between border border-bronze bg-limestone-alt px-5 py-3 text-sm">
+                  <div className="flex items-center justify-between border-l-2 border-bronze bg-limestone-alt px-5 py-3.5 text-sm">
                     <span>
                       Wybrany granit ze wzornika:{' '}
                       <strong className="font-medium text-graphite">{selectedStoneName}</strong>
@@ -392,6 +417,7 @@ export default function PricingCalculator() {
                         <button
                           key={key}
                           type="button"
+                          aria-pressed={isSelected}
                           onClick={() => {
                             setTone(key);
                             if (key === 'consult') {
@@ -424,20 +450,20 @@ export default function PricingCalculator() {
                   </div>
                 </div>
 
-                <div className="space-y-3 border-t border-hairline pt-6">
+                <div className="space-y-3 pt-2">
                   <p className="text-xs font-medium tracking-[0.16em] uppercase text-bronze">
                     Prace i elementy dodatkowe
                   </p>
-                  <div className="space-y-3">
+                  <div className="divide-y divide-hairline border-t border-b border-hairline">
                     {availableAddons.map((addon) => {
                       const isChecked = selectedAddons.includes(addon.id);
                       return (
                         <label
                           key={addon.id}
-                          className={`flex cursor-pointer items-center justify-between border px-5 py-4 transition-colors ${
+                          className={`flex cursor-pointer items-center justify-between px-5 py-4 transition-colors ${
                             isChecked
-                              ? 'border-graphite bg-limestone-alt'
-                              : 'border-hairline hover:border-graphite'
+                              ? 'border-l-2 border-l-bronze bg-limestone-alt/80'
+                              : 'hover:bg-limestone-alt/40'
                           }`}
                         >
                           <span className="flex items-center gap-4">
@@ -478,8 +504,8 @@ export default function PricingCalculator() {
             )}
 
             {step === 4 && (
-              <div className="space-y-10">
-                <div className="border border-graphite bg-limestone-alt p-8">
+              <div className="space-y-12">
+                <div className="border-l-2 border-bronze bg-limestone-alt p-7 md:p-8">
                   <p className="text-xs font-medium tracking-[0.18em] uppercase text-bronze">
                     Orientacyjny koszt brutto
                   </p>
@@ -489,33 +515,6 @@ export default function PricingCalculator() {
                   <p className="mt-3 text-base leading-relaxed text-graphite-muted">
                     Wycena obejmuje tolerancję ±10% zaokrągloną do pełnych 100 zł. Ostateczną kwotę potwierdzamy po bezpłatnym pomiarze i obejrzeniu wybranych płyt w pracowni.
                   </p>
-                </div>
-
-                {/* Dopasowane realizacje z gallery.ts */}
-                <div>
-                  <h3 className="font-serif text-3xl text-graphite">
-                    Dopasowane realizacje z naszej pracowni
-                  </h3>
-                  <p className="mt-1 text-sm text-graphite-muted">
-                    Wybrane automatycznie na podstawie wybranej kategorii, stylu oraz tonacji kamienia.
-                  </p>
-                  <div className="mt-6 grid gap-6 sm:grid-cols-3">
-                    {matchedRealizations.map((item) => (
-                      <div key={item.id} className="border border-hairline p-4">
-                        <div
-                          className="mb-3 aspect-[4/3] w-full border border-hairline"
-                          style={{ background: item.placeholderTone }}
-                        />
-                        <p className="text-[11px] tracking-[0.14em] uppercase text-bronze">
-                          {item.location} · {item.style}
-                        </p>
-                        <h4 className="mt-1 font-serif text-xl text-graphite">{item.title}</h4>
-                        <p className="mt-1 text-xs text-graphite-muted">
-                          {item.stoneName} · {item.dimensions}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
                 </div>
 
                 {/* Doradca AI (Claude API) */}
@@ -535,13 +534,40 @@ export default function PricingCalculator() {
                   }}
                 />
 
+                {/* Dopasowane realizacje z gallery.ts */}
+                <div>
+                  <h3 className="font-serif text-3xl text-graphite">
+                    Dopasowane realizacje z pracowni
+                  </h3>
+                  <p className="mt-1 text-sm text-graphite-muted">
+                    Wybrane na podstawie wybranej kategorii, stylu oraz tonacji kamienia.
+                  </p>
+                  <div className="mt-6 grid gap-6 sm:grid-cols-3">
+                    {matchedRealizations.map((item) => (
+                      <div key={item.id} className="border-b border-hairline pb-4">
+                        <div
+                          className="mb-3 aspect-[4/3] w-full border border-hairline"
+                          style={{ background: item.placeholderTone }}
+                        />
+                        <p className="text-[11px] tracking-[0.14em] uppercase text-bronze">
+                          {item.location} · {item.style}
+                        </p>
+                        <h4 className="mt-1 font-serif text-xl text-graphite">{item.title}</h4>
+                        <p className="mt-1 text-xs text-graphite-muted">
+                          {item.stoneName} · {item.dimensions}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
                 {/* Formularz kontaktowy (tryb demo) */}
                 <div className="border-t border-hairline pt-8">
                   <h3 className="font-serif text-3xl text-graphite">
                     Wyślij zapytanie o dokładną wycenę
                   </h3>
                   <p className="mt-1 text-sm text-graphite-muted">
-                    Formularz działa obecnie w trybie demonstracyjnym — najszybciej skontaktujesz się telefonicznie pod numerem{' '}
+                    Formularz działa w trybie demonstracyjnym — najszybciej skontaktujesz się telefonicznie pod numerem{' '}
                     <a href={COMPANY.phoneHref} className="text-graphite underline">
                       {COMPANY.phone}
                     </a>
@@ -549,7 +575,7 @@ export default function PricingCalculator() {
                   </p>
 
                   {demoSubmitted ? (
-                    <div className="mt-6 border border-graphite bg-limestone-alt p-6">
+                    <div className="mt-6 border-l-2 border-bronze bg-limestone-alt p-6">
                       <p className="text-xs font-medium tracking-[0.16em] uppercase text-bronze">
                         Tryb demo · Podsumowanie zgłoszenia
                       </p>
@@ -575,10 +601,14 @@ export default function PricingCalculator() {
                   ) : (
                     <form onSubmit={handleDemoSubmit} className="mt-6 grid gap-4 sm:grid-cols-2">
                       <div>
-                        <label className="mb-1.5 block text-xs tracking-[0.14em] uppercase text-graphite-muted">
+                        <label
+                          htmlFor="calc-client-name"
+                          className="mb-1.5 block text-xs tracking-[0.14em] uppercase text-graphite-muted"
+                        >
                           Imię i nazwisko *
                         </label>
                         <input
+                          id="calc-client-name"
                           type="text"
                           required
                           value={clientName}
@@ -588,10 +618,14 @@ export default function PricingCalculator() {
                         />
                       </div>
                       <div>
-                        <label className="mb-1.5 block text-xs tracking-[0.14em] uppercase text-graphite-muted">
+                        <label
+                          htmlFor="calc-client-phone"
+                          className="mb-1.5 block text-xs tracking-[0.14em] uppercase text-graphite-muted"
+                        >
                           Telefon kontaktowy *
                         </label>
                         <input
+                          id="calc-client-phone"
                           type="tel"
                           required
                           value={clientPhone}
@@ -601,10 +635,14 @@ export default function PricingCalculator() {
                         />
                       </div>
                       <div className="sm:col-span-2">
-                        <label className="mb-1.5 block text-xs tracking-[0.14em] uppercase text-graphite-muted">
+                        <label
+                          htmlFor="calc-client-city"
+                          className="mb-1.5 block text-xs tracking-[0.14em] uppercase text-graphite-muted"
+                        >
                           Miejscowość (np. Lubomierz, Gryfów Śl., Jelenia Góra)
                         </label>
                         <input
+                          id="calc-client-city"
                           type="text"
                           value={clientCity}
                           onChange={(e) => setClientCity(e.target.value)}
@@ -613,10 +651,14 @@ export default function PricingCalculator() {
                         />
                       </div>
                       <div className="sm:col-span-2">
-                        <label className="mb-1.5 block text-xs tracking-[0.14em] uppercase text-graphite-muted">
+                        <label
+                          htmlFor="calc-client-note"
+                          className="mb-1.5 block text-xs tracking-[0.14em] uppercase text-graphite-muted"
+                        >
                           Dodatkowe uwagi
                         </label>
                         <textarea
+                          id="calc-client-note"
                           rows={3}
                           value={clientNote}
                           onChange={(e) => setClientNote(e.target.value)}
@@ -646,7 +688,7 @@ export default function PricingCalculator() {
             )}
           </div>
 
-          {/* Prawa kolumna: stałe podsumowanie i widełki brutto na żywo */}
+          {/* Prawa kolumna: stałe podsumowanie i widełki brutto na żywo (desktop) */}
           <aside className="lg:col-span-5">
             <div className="border border-hairline bg-limestone-alt p-8 lg:sticky lg:top-24">
               <p className="text-xs font-medium tracking-[0.18em] uppercase text-bronze">

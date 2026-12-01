@@ -3,110 +3,93 @@ const pillars = [
   {
     number: '01',
     title: 'Kamieniarstwo nagrobne',
-    subtitle: 'Pomniki pojedyncze, podwójne, grobowce i urnowe',
+    subtitle: 'Trwałość formy i spokój proporcji',
     description:
-      'Projektujemy i wykonujemy nagrobki o klasycznych oraz nowoczesnych proporcjach. Dbamy o każdy detal: od doboru trwałego bloku granitu, przez precyzyjną obróbkę krawędzi i liternictwo, aż po profesjonalny montaż na cmentarzu.',
-    highlights: [
-      'Nagrobki pojedyncze, podwójne, urnowe oraz grobowce rodzinne',
-      'Liternictwo piaskowane, złocone i aplikacje z brązu lub stali',
-      'Demontaż starych pomników oraz kompletne prace fundamentowe',
-    ],
+      'Projektujemy i wykonujemy nagrobki o klasycznych oraz współczesnych liniach. Każdy blok granitu dobieramy pod kątem zwartości struktury i odporności na podgórski klimat, dbając o precyzję fazowania, liternictwo oraz solidne fundamentowanie na cmentarzu.',
+    scope: 'Nagrobki pojedyncze · podwójne · grobowce rodzinne · urnowe · liternictwo i montaż',
     ctaLabel: 'Wyceń nagrobek',
     ctaHref: '#wycena',
     image: '/images/oferta-nagrobki.jpg',
     texture:
-      'linear-gradient(145deg, #d9d5cd 0%, #c6c1b7 55%, #b8b2a6 100%)',
+      'radial-gradient(circle at 24% 28%, rgba(255,255,255,0.28) 0%, transparent 48%), linear-gradient(145deg, #d8d4cc 0%, #c4bfb5 58%, #b3ada1 100%)',
   },
   {
     number: '02',
     title: 'Blaty, schody i parapety',
     subtitle: 'Kamień naturalny w architekturze domu',
     description:
-      'Wykonujemy elementy budowlane i wykończeniowe na indywidualny wymiar. Granit gwarantuje wieloletnią odporność na zarysowania, temperaturę oraz wilgoć zarówno we wnętrzach, jak i na zewnątrz budynku.',
-    highlights: [
-      'Blaty kuchenne z wyspą, otworami pod zlew i płytę indukcyjną',
-      'Schody zewnętrzne płomieniowane (antypoślizgowe) i polerowane wewnętrzne',
-      'Parapety okienne, okładziny kominkowe oraz dokładny pomiar na miejscu',
-    ],
+      'Wykonujemy elementy budowlane i wnętrzarskie docinane na dokładny wymiar po osobistym pomiarze. Naturalny granit zapewnia wieloletnią odporność na zarysowania, wysoką temperaturę i wilgoć — zarówno w polerowanych kuchniach, jak i na płomieniowanych schodach zewnętrznych.',
+    scope: 'Blaty kuchenne z wyspą · schody zewnętrzne i wewnętrzne · parapety · okładziny kominkowe',
     ctaLabel: 'Wyceń blaty lub schody',
     ctaHref: '#wycena',
     image: '/images/oferta-architektura.jpg',
     texture:
-      'linear-gradient(145deg, #4f5053 0%, #343538 60%, #242527 100%)',
+      'radial-gradient(circle at 72% 24%, rgba(255,255,255,0.08) 0%, transparent 45%), linear-gradient(145deg, #4b4c4f 0%, #303134 58%, #202123 100%)',
   },
 ];
 ---
 
-<section id="oferta" class="border-b border-hairline py-24">
+<section id="oferta" class="border-b border-hairline py-28 lg:py-36">
   <div class="mx-auto max-w-7xl px-6 md:px-10">
-    <div class="mb-16 flex flex-col justify-between gap-6 border-b border-hairline pb-10 md:flex-row md:items-end">
-      <div>
-        <p class="mb-3 text-xs font-medium tracking-[0.2em] uppercase text-bronze">
-          Zakres prac
-        </p>
-        <h2 class="font-serif text-4xl text-graphite md:text-5xl">
-          Dwa filary naszej pracowni
-        </h2>
-      </div>
-      <p class="max-w-md text-base leading-relaxed text-graphite-muted">
-        Łączymy tradycyjne rzemiosło kamieniarskie z precyzją współczesnej obróbki, obsługując klientów indywidualnych w promieniu całego regionu.
+    <div class="mb-20 max-w-2xl">
+      <p class="mb-4 text-xs font-medium tracking-[0.22em] uppercase text-bronze">
+        Zakres prac pracowni
       </p>
+      <h2 class="font-serif text-4xl leading-[1.08] text-graphite md:text-5xl lg:text-[3.5rem]">
+        Dwa filary rzemiosła w naturalnym granicie
+      </h2>
     </div>
 
-    <div class="grid gap-16 lg:grid-cols-2 lg:gap-12">
-      {pillars.map((pillar) => (
-        <article class="flex flex-col border-t border-hairline pt-8 lg:border-t-0 lg:pt-0">
-          <div class="stone-placeholder-frame mb-8 aspect-[16/10] w-full" style={`background: ${pillar.texture}`}>
-            <img
-              src={pillar.image}
-              alt={pillar.title}
-              class="absolute inset-0 h-full w-full object-cover"
-              loading="lazy"
-              onerror="this.style.display='none'"
-            />
-            <div class="flex h-full w-full items-end justify-between p-6">
-              <span class="border border-hairline bg-limestone/90 px-3 py-1.5 text-xs tracking-[0.14em] uppercase text-graphite">
-                Miejsce na zdjęcie z pracowni
-              </span>
-              <span class="font-serif text-2xl text-limestone/80 mix-blend-difference">
-                {pillar.number}
-              </span>
-            </div>
-          </div>
-
-          <div class="flex items-baseline justify-between gap-4">
-            <span class="text-xs font-medium tracking-[0.18em] uppercase text-bronze">
-              {pillar.number} · {pillar.subtitle}
-            </span>
-          </div>
-
-          <h3 class="mt-3 font-serif text-3xl text-graphite md:text-4xl">
-            {pillar.title}
-          </h3>
-
-          <p class="mt-4 text-base leading-relaxed text-graphite-muted">
-            {pillar.description}
-          </p>
-
-          <ul class="mt-6 space-y-2.5 border-t border-hairline pt-6 text-base text-graphite">
-            {pillar.highlights.map((item) => (
-              <li class="flex items-start gap-3">
-                <span class="mt-1.5 text-xs text-bronze">—</span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div class="mt-8 pt-2">
-            <a
-              href={pillar.ctaHref}
-              class="inline-block border-b border-graphite pb-1 text-sm font-medium tracking-[0.12em] uppercase text-graphite transition-colors hover:border-bronze hover:text-bronze"
+    <div class="space-y-24 lg:space-y-32">
+      {pillars.map((pillar, index) => {
+        const isReversed = index % 2 === 1;
+        return (
+          <article class="grid items-center gap-10 border-t border-hairline pt-12 lg:grid-cols-12 lg:gap-16 lg:pt-16">
+            <div
+              class={`group stone-placeholder-frame aspect-[16/10] w-full lg:col-span-7 ${
+                isReversed ? 'lg:order-2' : 'lg:order-1'
+              }`}
+              style={`background: ${pillar.texture}`}
             >
-              {pillar.ctaLabel} →
-            </a>
-          </div>
-        </article>
-      ))}
+              <img
+                src={pillar.image}
+                alt={pillar.title}
+                class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+            </div>
+
+            <div class={`lg:col-span-5 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
+              <p class="text-xs font-medium tracking-[0.2em] uppercase text-bronze">
+                {pillar.number} · {pillar.subtitle}
+              </p>
+
+              <h3 class="mt-4 font-serif text-3xl leading-[1.1] text-graphite md:text-4xl lg:text-[2.75rem]">
+                {pillar.title}
+              </h3>
+
+              <p class="mt-6 text-base leading-relaxed text-graphite-muted">
+                {pillar.description}
+              </p>
+
+              <p class="mt-8 border-t border-hairline pt-5 text-sm leading-relaxed text-graphite">
+                {pillar.scope}
+              </p>
+
+              <div class="mt-8">
+                <a
+                  href={pillar.ctaHref}
+                  class="editorial-link text-xs font-medium tracking-[0.16em] uppercase text-graphite transition-colors hover:text-bronze"
+                >
+                  <span>{pillar.ctaLabel}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
     </div>
   </div>
 </section>
