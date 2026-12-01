@@ -10,6 +10,8 @@
   --color-graphite-muted: #55524C;
   --color-bronze: #9E8259;
   --color-hairline: #D8D4CC;
+  --color-rygas-red: #FF0000;
+  --color-rygas-black: #000000;
 }
 
 @layer base {
