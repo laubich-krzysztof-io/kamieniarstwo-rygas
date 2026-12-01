@@ -110,7 +110,7 @@
 
 /* Architektoniczne cięcie skośne dla navbaru RYGAS */
 .diag-cut-left {
-  clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 36px) 100%, 0 100%);
 }
 
 @keyframes navDropIn {

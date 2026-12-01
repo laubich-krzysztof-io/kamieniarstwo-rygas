@@ -11,27 +11,27 @@ const navLinks = [
 ---
 
 <header class="sticky top-0 z-40 border-b border-hairline bg-limestone/95 text-graphite backdrop-blur-sm">
-  <div class="mx-auto flex max-w-7xl items-stretch justify-between">
+  <div class="mx-auto flex min-h-[72px] max-w-7xl items-stretch justify-between sm:min-h-[82px] md:min-h-[92px]">
     <!-- Lewy czerwony blok z oryginalnym logo cięty skośnie jak piłą diamentową -->
     <a
       href="#"
       style="background-color: #FF0000;"
-      class="diag-cut-left flex shrink-0 items-center py-2.5 pr-11 pl-6 md:pr-16 md:pl-10"
+      class="diag-cut-left flex shrink-0 items-center py-3 pr-12 pl-5 sm:py-3.5 sm:pr-16 sm:pl-8 md:py-4 md:pr-20 md:pl-10"
       aria-label={COMPANY.fullName}
     >
       <img
         src="/images/logo-rygas-clean.png"
         alt="RYGAS kamieniarstwo"
-        class="h-9 w-auto object-contain sm:h-10 md:h-11"
+        class="h-11 w-auto object-contain sm:h-12 md:h-14"
       />
     </a>
 
     <!-- Nawigacja desktopowa w oryginalnej palecie -->
-    <nav aria-label="Nawigacja główna" class="hidden items-center gap-7 px-4 lg:flex">
+    <nav aria-label="Nawigacja główna" class="hidden items-center gap-8 px-6 lg:flex">
       {navLinks.map((link) => (
         <a
           href={link.href}
-          class="relative py-2 text-xs font-semibold tracking-[0.14em] uppercase text-graphite-muted transition-colors hover:text-graphite after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#FF0000] after:transition-transform after:duration-200 hover:after:scale-x-100"
+          class="relative py-2.5 text-xs font-semibold tracking-[0.15em] uppercase text-graphite-muted transition-colors hover:text-graphite after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#FF0000] after:transition-transform after:duration-200 hover:after:scale-x-100"
         >
           {link.label}
         </a>
@@ -39,7 +39,7 @@ const navLinks = [
     </nav>
 
     <!-- Prawa strefa akcji: pulsująca wizytówka telefonu + menu mobilne -->
-    <div class="relative flex items-center gap-2.5 pr-4 sm:pr-6 md:pr-10">
+    <div class="relative flex items-center gap-3 py-3 pr-4 sm:pr-6 md:py-4 md:pr-10">
       <button
         type="button"
         id="nav-callback-toggle"
