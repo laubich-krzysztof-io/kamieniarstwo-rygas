@@ -1,0 +1,398 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { COMPANY } from '../data/company';
+
+const navLinks = [
+  { num: '01', label: 'Oferta', href: '#propozycje' },
+  { num: '02', label: 'Granity', href: '#propozycje' },
+  { num: '03', label: 'Realizacje', href: '#propozycje' },
+  { num: '04', label: 'Wycena', href: '#propozycje' },
+  { num: '05', label: 'Kontakt', href: '#propozycje' },
+];
+---
+
+<Layout title="5 propozycji bezszwowego navbaru w kolorze logo RYGAS">
+  <div class="min-h-screen bg-limestone text-graphite">
+    <!-- PODGLĄD NA ŻYWO: AKTYWNY NAVBAR NAD PRAWDZIWYM WIDEO KAMIENIA -->
+    <div id="live-nav-wrapper" class="sticky top-0 z-50">
+      <!-- LIVE 1: Wyśrodkowany Showroom #FF0000 -->
+      <header data-live-nav="1" class="border-b-2 border-[#0A0A0A] bg-[#FF0000] text-white">
+        <div class="mx-auto grid max-w-7xl grid-cols-2 items-center px-6 py-2.5 md:px-10 lg:grid-cols-12">
+          <nav class="hidden items-center gap-7 lg:col-span-4 lg:flex">
+            {navLinks.slice(0, 3).map((link) => (
+              <a href={link.href} class="flex items-baseline gap-1.5 text-xs font-medium tracking-[0.12em] uppercase text-white/90 transition-colors hover:text-black">
+                <span class="text-[10px] font-bold text-black">{link.num}</span>
+                <span>{link.label}</span>
+              </a>
+            ))}
+          </nav>
+          <div class="lg:col-span-4 lg:flex lg:justify-center">
+            <a href="#" class="inline-block">
+              <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-10 w-auto object-contain md:h-11" />
+            </a>
+          </div>
+          <div class="flex items-center justify-end gap-7 lg:col-span-4">
+            {navLinks.slice(3).map((link) => (
+              <a href={link.href} class="hidden items-baseline gap-1.5 text-xs font-medium tracking-[0.12em] uppercase text-white/90 transition-colors hover:text-black lg:flex">
+                <span class="text-[10px] font-bold text-black">{link.num}</span>
+                <span>{link.label}</span>
+              </a>
+            ))}
+            <a href={COMPANY.phoneHref} class="tabular-nums border border-black bg-black px-4 py-2 text-xs font-medium tracking-[0.12em] uppercase text-white transition-colors hover:bg-white hover:text-black">
+              {COMPANY.phone}
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- LIVE 2: Split Czerwień (#FF0000) + Czarny Blok Akcji po prawej -->
+      <header data-live-nav="2" class="hidden border-b border-black bg-[#FF0000] text-white">
+        <div class="mx-auto flex max-w-7xl items-stretch justify-between pl-6 md:pl-10">
+          <div class="flex items-center gap-10 py-2.5">
+            <a href="#" class="inline-block shrink-0">
+              <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-10 w-auto object-contain md:h-11" />
+            </a>
+            <nav class="hidden items-center gap-7 lg:flex">
+              {navLinks.map((link) => (
+                <a href={link.href} class="text-xs font-medium tracking-[0.13em] uppercase text-white/90 transition-colors hover:text-black">
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+          <div class="flex items-center gap-5 bg-[#0A0A0A] px-6 md:px-8">
+            <a href={COMPANY.phoneHref} class="tabular-nums hidden text-xs font-medium tracking-[0.12em] text-white/85 hover:text-white sm:inline">
+              {COMPANY.phone}
+            </a>
+            <a href="#propozycje" class="border border-white/30 px-4 py-2 text-xs font-medium tracking-[0.14em] uppercase text-white transition-colors hover:border-[#FF0000] hover:bg-[#FF0000]">
+              Wycena →
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- LIVE 3: Czarna Listwa Pracowni + Bezszwowy Czerwony Pas z Logo -->
+      <header data-live-nav="3" class="hidden border-b border-black/80 bg-[#FF0000] text-white">
+        <div class="hidden bg-[#0D0D0D] px-6 py-1.5 text-[11px] tracking-[0.14em] uppercase text-white/75 md:block md:px-10">
+          <div class="mx-auto flex max-w-7xl items-center justify-between">
+            <span>{COMPANY.address.street}, {COMPANY.address.commune} · {COMPANY.foundedLabel}</span>
+            <div class="flex items-center gap-6">
+              <span>Godziny: {COMPANY.hours}</span>
+              <a href={COMPANY.phoneHref} class="tabular-nums font-medium text-white hover:text-[#FF0000]">Tel. {COMPANY.phone}</a>
+            </div>
+          </div>
+        </div>
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2.5 md:px-10">
+          <a href="#" class="inline-block">
+            <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-9 w-auto object-contain md:h-10" />
+          </a>
+          <nav class="hidden items-center gap-8 lg:flex">
+            {navLinks.slice(0, 4).map((link) => (
+              <a href={link.href} class="text-xs font-medium tracking-[0.13em] uppercase text-white/95 hover:text-black">
+                {link.label}
+              </a>
+            ))}
+          </nav>
+          <a href="#propozycje" class="bg-[#0D0D0D] px-5 py-2.5 text-xs font-medium tracking-[0.14em] uppercase text-white transition-colors hover:bg-white hover:text-black">
+            Oblicz wycenę →
+          </a>
+        </div>
+      </header>
+
+      <!-- LIVE 4: Pływająca Czerwona Belka Architektoniczna nad wideo -->
+      <div data-live-nav="4" class="pointer-events-none hidden px-4 pt-3 md:px-8 md:pt-4">
+        <header class="pointer-events-auto mx-auto flex max-w-7xl items-center justify-between border-b-2 border-black bg-[#FF0000] px-5 py-2 text-white md:px-7">
+          <a href="#" class="inline-block">
+            <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-9 w-auto object-contain md:h-10" />
+          </a>
+          <nav class="hidden items-center gap-7 lg:flex">
+            {navLinks.map((link) => (
+              <a href={link.href} class="text-xs font-medium tracking-[0.13em] uppercase text-white/95 hover:text-black">
+                {link.label}
+              </a>
+            ))}
+          </nav>
+          <div class="flex items-center gap-3">
+            <a href={COMPANY.phoneHref} class="tabular-nums hidden text-xs font-semibold tracking-[0.1em] text-white hover:text-black sm:inline">
+              {COMPANY.phone}
+            </a>
+            <a href="#propozycje" class="bg-black px-4 py-2 text-xs font-medium tracking-[0.14em] uppercase text-white transition-colors hover:bg-white hover:text-black">
+              Wyceń
+            </a>
+          </div>
+        </header>
+      </div>
+
+      <!-- LIVE 5: Szwajcarski Minimalizm (#FF0000 + Logo + Czarny Indeks) -->
+      <header data-live-nav="5" class="hidden border-b-2 border-black bg-[#FF0000] text-white">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2.5 md:px-10">
+          <p class="hidden text-[11px] font-medium tracking-[0.2em] uppercase text-white/85 md:block">
+            Pasiecznik · {COMPANY.foundedLabel}
+          </p>
+          <a href="#" class="inline-block">
+            <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-10 w-auto object-contain md:h-11" />
+          </a>
+          <div class="flex items-center gap-5">
+            <a href={COMPANY.phoneHref} class="tabular-nums hidden text-xs font-semibold tracking-[0.12em] text-white hover:text-black sm:inline">
+              {COMPANY.phone}
+            </a>
+            <button
+              type="button"
+              id="live-5-toggle"
+              aria-expanded="false"
+              class="flex cursor-pointer items-center gap-3 bg-black px-4 py-2.5 text-xs font-medium tracking-[0.16em] uppercase text-white transition-colors hover:bg-white hover:text-black"
+            >
+              <span id="live-5-label">Indeks</span>
+              <span class="flex flex-col gap-1" aria-hidden="true">
+                <span class="block h-[1px] w-4 bg-current"></span>
+                <span class="block h-[1px] w-4 bg-current"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div id="live-5-drawer" class="hidden border-t border-black bg-limestone text-graphite">
+          <div class="mx-auto grid max-w-7xl gap-4 px-6 py-8 md:grid-cols-5 md:px-10">
+            {navLinks.map((link) => (
+              <a href={link.href} class="border-l border-hairline pl-4 hover:border-[#FF0000]">
+                <span class="block text-[10px] font-bold tracking-[0.16em] text-[#FF0000]">{link.num}</span>
+                <span class="mt-1 block font-serif text-2xl text-graphite">{link.label}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <!-- MINI HERO Z PRAWDZIWYM WIDEO KAMIENIA -->
+    <section class="relative flex min-h-[38vh] items-end overflow-hidden border-b border-hairline">
+      <video
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85 contrast-115 saturate-105"
+        poster="/images/hero-poster.jpg"
+        autoplay
+        muted
+        loop
+        playsinline
+        aria-hidden="true"
+      >
+        <source src="/images/hero.mp4" type="video/mp4" />
+      </video>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-limestone/95 via-limestone/35 to-limestone/10"></div>
+      <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-end justify-between gap-6 px-6 py-10 md:px-10">
+        <div>
+          <p class="text-xs font-medium tracking-[0.2em] uppercase text-bronze">
+            Gałąź: feat/navbar-original-logo · Kolor tła 1:1 (#FF0000)
+          </p>
+          <h1 class="mt-2 font-serif text-4xl text-graphite md:text-5xl">
+            5 propozycji bezszwowego navbaru w kolorze oryginalnego logo
+          </h1>
+        </div>
+        <a
+          href="/"
+          class="border border-graphite bg-limestone px-5 py-2.5 text-xs font-medium tracking-[0.14em] uppercase text-graphite hover:bg-graphite hover:text-limestone"
+        >
+          ← Strona główna
+        </a>
+      </div>
+    </section>
+
+    <!-- PORÓWNANIE WSZYSTKICH 5 PROPOZYCJI -->
+    <main id="propozycje" class="mx-auto max-w-7xl space-y-12 px-6 py-14 md:px-10">
+      <!-- 01 -->
+      <section class="border border-hairline bg-limestone-alt/50">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline px-6 py-5">
+          <div>
+            <p class="text-xs font-medium tracking-[0.16em] uppercase text-bronze">Propozycja 01 · Wyśrodkowany Showroom #FF0000</p>
+            <h2 class="mt-1 font-serif text-2xl text-graphite md:text-3xl">Oryginalne logo w osi + białe linki i czarna numeracja</h2>
+            <p class="mt-1 text-sm text-graphite-muted">
+              Idealnie wyczyszczone logo zlewa się 1:1 z czerwonym paskiem. Numery `01–05`, przycisk telefonu i dolna linia `2px` przejmują czerń z kwadratu za „R”.
+            </p>
+          </div>
+          <button type="button" data-select-live="1" class="live-btn shrink-0 cursor-pointer border border-graphite bg-graphite px-5 py-2.5 text-xs font-medium tracking-[0.14em] uppercase text-limestone">
+            Aktywny na górze ✓
+          </button>
+        </div>
+        <div class="bg-limestone py-6">
+          <div class="border-b-2 border-[#0A0A0A] bg-[#FF0000] text-white">
+            <div class="mx-auto grid max-w-7xl grid-cols-2 items-center px-6 py-2.5 md:px-10 lg:grid-cols-12">
+              <div class="hidden items-center gap-7 lg:col-span-4 lg:flex">
+                <span class="flex items-baseline gap-1.5 text-xs font-medium tracking-[0.12em] uppercase text-white/95"><span class="text-[10px] font-bold text-black">01</span>Oferta</span>
+                <span class="flex items-baseline gap-1.5 text-xs font-medium tracking-[0.12em] uppercase text-white/95"><span class="text-[10px] font-bold text-black">02</span>Granity</span>
+                <span class="flex items-baseline gap-1.5 text-xs font-medium tracking-[0.12em] uppercase text-white/95"><span class="text-[10px] font-bold text-black">03</span>Realizacje</span>
+              </div>
+              <div class="lg:col-span-4 lg:flex lg:justify-center">
+                <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-11 w-auto object-contain" />
+              </div>
+              <div class="flex items-center justify-end gap-7 lg:col-span-4">
+                <span class="hidden items-baseline gap-1.5 text-xs font-medium tracking-[0.12em] uppercase text-white/95 lg:flex"><span class="text-[10px] font-bold text-black">04</span>Wycena</span>
+                <span class="hidden items-baseline gap-1.5 text-xs font-medium tracking-[0.12em] uppercase text-white/95 lg:flex"><span class="text-[10px] font-bold text-black">05</span>Kontakt</span>
+                <span class="tabular-nums bg-black px-4 py-2 text-xs font-medium tracking-[0.12em] uppercase text-white">{COMPANY.phone}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="border border-hairline bg-limestone-alt/50">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline px-6 py-5">
+          <div>
+            <p class="text-xs font-medium tracking-[0.16em] uppercase text-bronze">Propozycja 02 · Split Czerwień + Czarny Blok (rekomendacja)</p>
+            <h2 class="mt-1 font-serif text-2xl text-graphite md:text-3xl">Bezszwowy czerwony lewy/środek + głęboko czarna strefa kontaktu po prawej</h2>
+            <p class="mt-1 text-sm text-graphite-muted">
+              Czarny prostokąt po prawej stronie równoważy czarny blok z literą „R” po lewej — cały pasek wygląda jak spójny system identyfikacji wizualnej.
+            </p>
+          </div>
+          <button type="button" data-select-live="2" class="live-btn shrink-0 cursor-pointer border border-graphite px-5 py-2.5 text-xs font-medium tracking-[0.14em] uppercase text-graphite hover:bg-graphite hover:text-limestone">
+            Pokaż na górze nad wideo
+          </button>
+        </div>
+        <div class="bg-limestone py-6">
+          <div class="border-b border-black bg-[#FF0000] text-white">
+            <div class="mx-auto flex max-w-7xl items-stretch justify-between pl-6 md:pl-10">
+              <div class="flex items-center gap-10 py-2.5">
+                <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-11 w-auto object-contain" />
+                <div class="hidden items-center gap-7 lg:flex">
+                  {navLinks.map((link) => (
+                    <span class="text-xs font-medium tracking-[0.13em] uppercase text-white/95">{link.label}</span>
+                  ))}
+                </div>
+              </div>
+              <div class="flex items-center gap-5 bg-[#0A0A0A] px-6 md:px-8">
+                <span class="tabular-nums hidden text-xs font-medium tracking-[0.12em] text-white/85 sm:inline">{COMPANY.phone}</span>
+                <span class="border border-white/30 px-4 py-2 text-xs font-medium tracking-[0.14em] uppercase text-white">Wycena →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="border border-hairline bg-limestone-alt/50">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline px-6 py-5">
+          <div>
+            <p class="text-xs font-medium tracking-[0.16em] uppercase text-bronze">Propozycja 03 · Dwupoziomowy (Czarna Listwa + Czerwony Pas)</p>
+            <h2 class="mt-1 font-serif text-2xl text-graphite md:text-3xl">Czarny pas informacyjny u góry + czerwony pas z wtopionym logo</h2>
+            <p class="mt-1 text-sm text-graphite-muted">
+              Czarna listwa z adresem i godzinami od razu „uspokaja” intensywną czerwień i daje klientowi komplet informacji bez przeciążania głównego menu.
+            </p>
+          </div>
+          <button type="button" data-select-live="3" class="live-btn shrink-0 cursor-pointer border border-graphite px-5 py-2.5 text-xs font-medium tracking-[0.14em] uppercase text-graphite hover:bg-graphite hover:text-limestone">
+            Pokaż na górze nad wideo
+          </button>
+        </div>
+        <div class="bg-limestone py-6">
+          <div class="border-b border-black bg-[#FF0000] text-white">
+            <div class="hidden bg-[#0D0D0D] px-6 py-1.5 text-[11px] tracking-[0.14em] uppercase text-white/75 md:block md:px-10">
+              <div class="mx-auto flex max-w-7xl items-center justify-between">
+                <span>{COMPANY.address.street}, {COMPANY.address.commune} · {COMPANY.foundedLabel}</span>
+                <span>Godziny: {COMPANY.hours} · Tel. {COMPANY.phone}</span>
+              </div>
+            </div>
+            <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2.5 md:px-10">
+              <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-10 w-auto object-contain" />
+              <div class="hidden items-center gap-8 lg:flex">
+                {navLinks.slice(0, 4).map((link) => (
+                  <span class="text-xs font-medium tracking-[0.13em] uppercase text-white/95">{link.label}</span>
+                ))}
+              </div>
+              <span class="bg-[#0D0D0D] px-5 py-2.5 text-xs font-medium tracking-[0.14em] uppercase text-white">Oblicz wycenę →</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="border border-hairline bg-limestone-alt/50">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline px-6 py-5">
+          <div>
+            <p class="text-xs font-medium tracking-[0.16em] uppercase text-bronze">Propozycja 04 · Pływająca Czerwona Belka (Floating Bar)</p>
+            <h2 class="mt-1 font-serif text-2xl text-graphite md:text-3xl">Oderwana od krawędzi czerwona belka z wtopionym logo</h2>
+            <p class="mt-1 text-sm text-graphite-muted">
+              Zostawia margines po bokach i u góry, dzięki czemu film kamienia w Hero oddycha, a czerwona belka działa jak wyrazisty baner architektoniczny.
+            </p>
+          </div>
+          <button type="button" data-select-live="4" class="live-btn shrink-0 cursor-pointer border border-graphite px-5 py-2.5 text-xs font-medium tracking-[0.14em] uppercase text-graphite hover:bg-graphite hover:text-limestone">
+            Pokaż na górze nad wideo
+          </button>
+        </div>
+        <div class="bg-limestone px-4 py-6 md:px-8">
+          <div class="mx-auto flex max-w-7xl items-center justify-between border-b-2 border-black bg-[#FF0000] px-5 py-2 text-white md:px-7">
+            <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-10 w-auto object-contain" />
+            <div class="hidden items-center gap-7 lg:flex">
+              {navLinks.map((link) => (
+                <span class="text-xs font-medium tracking-[0.13em] uppercase text-white/95">{link.label}</span>
+              ))}
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="tabular-nums hidden text-xs font-semibold tracking-[0.1em] text-white sm:inline">{COMPANY.phone}</span>
+              <span class="bg-black px-4 py-2 text-xs font-medium tracking-[0.14em] uppercase text-white">Wyceń</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="border border-hairline bg-limestone-alt/50">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline px-6 py-5">
+          <div>
+            <p class="text-xs font-medium tracking-[0.16em] uppercase text-bronze">Propozycja 05 · Szwajcarski Minimalizm (Czerwony Pas + Czarny Indeks)</p>
+            <h2 class="mt-1 font-serif text-2xl text-graphite md:text-3xl">Czysty czerwony pasek z logo na środku i rozwijanym indeksem</h2>
+            <p class="mt-1 text-sm text-graphite-muted">
+              Zero tłoku na czerwonym tle — tylko oryginalne logo, krótka informacja lokalna, telefon i czarny przycisk „Indeks” rozwijający jasne menu na wapiennym tle `#F4F2EE`.
+            </p>
+          </div>
+          <button type="button" data-select-live="5" class="live-btn shrink-0 cursor-pointer border border-graphite px-5 py-2.5 text-xs font-medium tracking-[0.14em] uppercase text-graphite hover:bg-graphite hover:text-limestone">
+            Pokaż na górze nad wideo
+          </button>
+        </div>
+        <div class="bg-limestone py-6">
+          <div class="border-b-2 border-black bg-[#FF0000] text-white">
+            <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2.5 md:px-10">
+              <span class="hidden text-[11px] font-medium tracking-[0.2em] uppercase text-white/85 md:inline">Pasiecznik · {COMPANY.foundedLabel}</span>
+              <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-11 w-auto object-contain" />
+              <div class="flex items-center gap-5">
+                <span class="tabular-nums hidden text-xs font-semibold tracking-[0.12em] text-white sm:inline">{COMPANY.phone}</span>
+                <span class="bg-black px-4 py-2.5 text-xs font-medium tracking-[0.16em] uppercase text-white">Indeks ≡</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</Layout>
+
+<script>
+  const liveNavs = document.querySelectorAll<HTMLElement>('[data-live-nav]');
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-select-live]');
+  const live5Toggle = document.getElementById('live-5-toggle');
+  const live5Label = document.getElementById('live-5-label');
+  const live5Drawer = document.getElementById('live-5-drawer');
+
+  function activateLive(id: string) {
+    liveNavs.forEach((nav) => {
+      nav.classList.toggle('hidden', nav.dataset.liveNav !== id);
+    });
+    btns.forEach((btn) => {
+      const isCurrent = btn.dataset.selectLive === id;
+      btn.textContent = isCurrent ? 'Aktywny na górze ✓' : 'Pokaż na górze nad wideo';
+      btn.classList.toggle('bg-graphite', isCurrent);
+      btn.classList.toggle('text-limestone', isCurrent);
+      btn.classList.toggle('text-graphite', !isCurrent);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activateLive(btn.dataset.selectLive ?? '1');
+    });
+  });
+
+  live5Toggle?.addEventListener('click', () => {
+    const isOpen = live5Toggle.getAttribute('aria-expanded') === 'true';
+    live5Toggle.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+    if (live5Label) live5Label.textContent = isOpen ? 'Indeks' : 'Zamknij';
+    live5Drawer?.classList.toggle('hidden', isOpen);
+  });
+</script>
