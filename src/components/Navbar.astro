@@ -10,10 +10,7 @@ const navLinks = [
 ];
 ---
 
-<header
-  class="sticky top-0 z-40 text-white"
-  style="background-color: #0A0A0A; border-bottom: 2px solid #FF0000;"
->
+<header class="sticky top-0 z-40 border-b border-hairline bg-limestone/95 text-graphite backdrop-blur-sm">
   <div class="mx-auto flex max-w-7xl items-stretch justify-between">
     <!-- Lewy czerwony blok z oryginalnym logo cięty skośnie jak piłą diamentową -->
     <a
@@ -29,12 +26,12 @@ const navLinks = [
       />
     </a>
 
-    <!-- Nawigacja desktopowa -->
+    <!-- Nawigacja desktopowa w oryginalnej palecie -->
     <nav aria-label="Nawigacja główna" class="hidden items-center gap-7 px-4 lg:flex">
       {navLinks.map((link) => (
         <a
           href={link.href}
-          class="relative py-2 text-xs font-semibold tracking-[0.14em] uppercase text-white/85 transition-colors hover:text-white after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#FF0000] after:transition-transform after:duration-200 hover:after:scale-x-100"
+          class="relative py-2 text-xs font-semibold tracking-[0.14em] uppercase text-graphite-muted transition-colors hover:text-graphite after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#FF0000] after:transition-transform after:duration-200 hover:after:scale-x-100"
         >
           {link.label}
         </a>
@@ -48,8 +45,7 @@ const navLinks = [
         id="nav-callback-toggle"
         aria-expanded="false"
         aria-controls="nav-callback-card"
-        style="border: 1px solid #FF0000;"
-        class="flex cursor-pointer items-center gap-2.5 bg-black px-3.5 py-2.5 text-xs font-bold tracking-[0.12em] uppercase text-white transition-colors hover:bg-[#FF0000] sm:px-4"
+        class="flex cursor-pointer items-center gap-2.5 border border-graphite bg-limestone px-3.5 py-2.5 text-xs font-bold tracking-[0.12em] uppercase text-graphite transition-colors hover:border-[#FF0000] hover:bg-[#FF0000] hover:text-white sm:px-4"
       >
         <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
           <span class="absolute inline-flex h-full w-full animate-ping bg-[#FF0000] opacity-75"></span>
@@ -65,7 +61,7 @@ const navLinks = [
         aria-expanded="false"
         aria-controls="nav-mobile-menu"
         aria-label="Otwórz menu nawigacji"
-        class="flex cursor-pointer items-center justify-center border border-white/25 px-3 py-2.5 text-xs font-bold tracking-[0.12em] uppercase text-white hover:border-white lg:hidden"
+        class="flex cursor-pointer items-center justify-center border border-hairline px-3 py-2.5 text-xs font-bold tracking-[0.12em] uppercase text-graphite hover:border-graphite lg:hidden"
       >
         <span id="nav-mobile-label">Menu</span>
       </button>
@@ -73,15 +69,14 @@ const navLinks = [
       <!-- Wysuwana karta sprzedażowa kontaktu + bezpłatnego pomiaru -->
       <div
         id="nav-callback-card"
-        style="background-color: #0D0D0D; border: 1px solid #FF0000;"
-        class="nav-drop-enter absolute top-full right-4 mt-2 hidden w-80 max-w-[calc(100vw-2rem)] p-5 text-left text-white shadow-2xl sm:right-6 md:right-10"
+        class="nav-drop-enter absolute top-full right-4 mt-2 hidden w-80 max-w-[calc(100vw-2rem)] border border-graphite bg-limestone p-5 text-left text-graphite shadow-lg sm:right-6 md:right-10"
       >
-        <p style="color: #FF0000;" class="text-[10px] font-bold tracking-[0.18em] uppercase">
+        <p style="color: #D90000;" class="text-[10px] font-bold tracking-[0.18em] uppercase">
           Bezpośredni kontakt z pracownią
         </p>
-        <p class="mt-1 font-serif text-2xl text-white">{COMPANY.fullName}</p>
-        <p class="mt-1.5 text-xs leading-relaxed text-white/70">
-          {COMPANY.address.full}. Godziny otwarcia: <strong class="text-white">{COMPANY.hours}</strong>.
+        <p class="mt-1 font-serif text-2xl text-graphite">{COMPANY.fullName}</p>
+        <p class="mt-1.5 text-xs leading-relaxed text-graphite-muted">
+          {COMPANY.address.full}. Godziny otwarcia: <strong class="text-graphite">{COMPANY.hours}</strong>.
           Bezpłatny pomiar w całym regionie.
         </p>
 
@@ -89,21 +84,21 @@ const navLinks = [
           <a
             href={COMPANY.phoneHref}
             style="background-color: #FF0000;"
-            class="tabular-nums py-2.5 text-center text-xs font-bold tracking-[0.14em] uppercase text-white transition-colors hover:bg-white hover:text-black"
+            class="tabular-nums py-2.5 text-center text-xs font-bold tracking-[0.14em] uppercase text-white transition-colors hover:bg-graphite"
           >
             Zadzwoń teraz: {COMPANY.phone}
           </a>
           <button
             type="button"
             id="nav-copy-phone"
-            class="cursor-pointer border border-white/25 py-2 text-center text-[11px] font-semibold tracking-[0.14em] uppercase text-white/85 transition-colors hover:border-white hover:text-white"
+            class="cursor-pointer border border-hairline py-2 text-center text-[11px] font-semibold tracking-[0.14em] uppercase text-graphite transition-colors hover:border-graphite"
           >
             Kopiuj numer telefonu
           </button>
           <a
             href="#wycena"
             id="nav-card-quote-link"
-            class="pt-1 text-center text-[11px] tracking-[0.14em] uppercase text-white/65 underline hover:text-white"
+            class="pt-1 text-center text-[11px] tracking-[0.14em] uppercase text-graphite-muted underline hover:text-graphite"
           >
             Lub oblicz wstępną wycenę online →
           </a>
@@ -116,17 +111,16 @@ const navLinks = [
   <nav
     id="nav-mobile-menu"
     aria-label="Nawigacja mobilna"
-    style="background-color: #0D0D0D; border-top: 1px solid rgba(255,255,255,0.12);"
-    class="nav-drop-enter hidden lg:hidden"
+    class="nav-drop-enter hidden border-t border-hairline bg-limestone lg:hidden"
   >
-    <div class="mx-auto flex max-w-7xl flex-col divide-y divide-white/10 px-6 py-2">
+    <div class="mx-auto flex max-w-7xl flex-col divide-y divide-hairline px-6 py-2">
       {navLinks.map((link, idx) => (
         <a
           href={link.href}
-          class="nav-mobile-link flex items-baseline justify-between py-3.5 text-sm font-semibold tracking-[0.14em] uppercase text-white/90 hover:text-white"
+          class="nav-mobile-link flex items-baseline justify-between py-3.5 text-sm font-semibold tracking-[0.14em] uppercase text-graphite hover:text-[#D90000]"
         >
           <span>{link.label}</span>
-          <span style="color: #FF0000;" class="text-xs font-bold">0{idx + 1}</span>
+          <span style="color: #D90000;" class="text-xs font-bold">0{idx + 1}</span>
         </a>
       ))}
     </div>
@@ -136,7 +130,8 @@ const navLinks = [
   <div
     id="scroll-progress-bar"
     aria-hidden="true"
-    class="h-[2px] w-full origin-left scale-x-0 bg-white/85 transition-transform duration-75"
+    style="background-color: #FF0000;"
+    class="h-[2px] w-full origin-left scale-x-0 transition-transform duration-75"
   ></div>
 </header>
 
