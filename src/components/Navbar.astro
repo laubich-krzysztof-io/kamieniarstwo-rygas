@@ -1,41 +1,65 @@
 ---
 import { COMPANY } from '../data/company';
-
-const navLinks = [
-  { label: 'Oferta', href: '#oferta' },
-  { label: 'Granity', href: '#granity' },
-  { label: 'Realizacje', href: '#realizacje' },
-  { label: 'Wycena', href: '#wycena' },
-  { label: 'Kontakt', href: '#kontakt' },
-];
 ---
 
 <header class="sticky top-0 z-40 border-b border-hairline bg-limestone/95 backdrop-blur-sm">
-  <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10">
-    <a href="#" class="group flex items-baseline gap-3 text-graphite">
-      <span class="font-serif text-xl font-medium tracking-[0.12em] uppercase">
-        {COMPANY.brandShort} <span class="text-bronze">|</span> {COMPANY.brandSubtitle}
-      </span>
-      <span class="hidden text-xs tracking-[0.14em] uppercase text-graphite-muted sm:inline">
-        {COMPANY.foundedLabel}
-      </span>
-    </a>
-
-    <nav aria-label="Nawigacja główna" class="hidden items-center gap-8 lg:flex">
-      {navLinks.map((link) => (
-        <a
-          href={link.href}
-          class="text-sm tracking-[0.08em] uppercase text-graphite-muted transition-colors hover:text-graphite"
-        >
-          {link.label}
-        </a>
-      ))}
+  <div class="mx-auto grid max-w-7xl grid-cols-2 items-center px-6 py-4 md:px-10 lg:grid-cols-12">
+    <!-- Lewa grupa linków -->
+    <nav aria-label="Nawigacja lewa" class="hidden items-center gap-7 lg:col-span-4 lg:flex">
+      <a
+        href="#oferta"
+        class="group flex items-baseline gap-1.5 text-xs tracking-[0.12em] uppercase text-graphite-muted transition-colors hover:text-graphite"
+      >
+        <span class="text-[10px] text-bronze">01</span>
+        <span>Oferta</span>
+      </a>
+      <a
+        href="#granity"
+        class="group flex items-baseline gap-1.5 text-xs tracking-[0.12em] uppercase text-graphite-muted transition-colors hover:text-graphite"
+      >
+        <span class="text-[10px] text-bronze">02</span>
+        <span>Granity</span>
+      </a>
+      <a
+        href="#realizacje"
+        class="group flex items-baseline gap-1.5 text-xs tracking-[0.12em] uppercase text-graphite-muted transition-colors hover:text-graphite"
+      >
+        <span class="text-[10px] text-bronze">03</span>
+        <span>Realizacje</span>
+      </a>
     </nav>
 
-    <div class="flex items-center gap-6">
+    <!-- Środek: wyśrodkowane logo redakcyjne -->
+    <div class="lg:col-span-4 lg:text-center">
+      <a href="#" class="inline-flex flex-col items-start lg:items-center">
+        <span class="font-serif text-xl font-medium tracking-[0.16em] uppercase text-graphite md:text-2xl">
+          {COMPANY.brandShort} <span class="text-bronze">|</span> {COMPANY.brandSubtitle}
+        </span>
+        <span class="text-[10px] tracking-[0.24em] uppercase text-graphite-muted">
+          Pasiecznik · {COMPANY.foundedLabel}
+        </span>
+      </a>
+    </div>
+
+    <!-- Prawa grupa: reszta sekcji + telefon -->
+    <div class="flex items-center justify-end gap-7 lg:col-span-4">
+      <a
+        href="#wycena"
+        class="hidden items-baseline gap-1.5 text-xs tracking-[0.12em] uppercase text-graphite-muted transition-colors hover:text-graphite lg:flex"
+      >
+        <span class="text-[10px] text-bronze">04</span>
+        <span>Wycena</span>
+      </a>
+      <a
+        href="#kontakt"
+        class="hidden items-baseline gap-1.5 text-xs tracking-[0.12em] uppercase text-graphite-muted transition-colors hover:text-graphite lg:flex"
+      >
+        <span class="text-[10px] text-bronze">05</span>
+        <span>Kontakt</span>
+      </a>
       <a
         href={COMPANY.phoneHref}
-        class="tabular-nums border border-hairline px-4 py-2 text-sm font-medium tracking-wide text-graphite transition-colors hover:border-graphite hover:bg-graphite hover:text-limestone"
+        class="editorial-link tabular-nums text-xs font-medium tracking-[0.12em] uppercase text-graphite transition-colors hover:text-bronze"
       >
         {COMPANY.phone}
       </a>
