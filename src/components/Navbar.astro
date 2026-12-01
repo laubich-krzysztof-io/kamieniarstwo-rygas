@@ -1,13 +1,5 @@
 ---
 import { COMPANY } from '../data/company';
-
-const navLinks = [
-  { label: 'Oferta', href: '#oferta' },
-  { label: 'Granity', href: '#granity' },
-  { label: 'Realizacje', href: '#realizacje' },
-  { label: 'Wycena', href: '#wycena' },
-  { label: 'Kontakt', href: '#kontakt' },
-];
 ---
 
 <header class="sticky top-0 z-40 border-b border-hairline bg-limestone/95 text-graphite backdrop-blur-sm">
@@ -32,108 +24,9 @@ const navLinks = [
         class="h-11 w-auto object-contain sm:h-12 md:h-14"
       />
     </a>
-
-    <!-- Nawigacja desktopowa w oryginalnej palecie -->
-    <nav aria-label="Nawigacja główna" class="hidden flex-1 items-center justify-center gap-8 px-6 lg:flex">
-      {navLinks.map((link) => (
-        <a
-          href={link.href}
-          class="relative py-2.5 text-xs font-semibold tracking-[0.15em] uppercase text-graphite-muted transition-colors hover:text-graphite after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#FF0000] after:transition-transform after:duration-200 hover:after:scale-x-100"
-        >
-          {link.label}
-        </a>
-      ))}
-    </nav>
-
-    <!-- Prawa strefa akcji: pulsująca wizytówka telefonu + menu mobilne -->
-    <div class="relative flex items-center gap-3 py-3 pr-4 pl-4 sm:pr-6 md:py-4 md:pr-10">
-      <button
-        type="button"
-        id="nav-callback-toggle"
-        aria-expanded="false"
-        aria-controls="nav-callback-card"
-        class="flex cursor-pointer items-center gap-2.5 border border-graphite bg-limestone px-3.5 py-2.5 text-xs font-bold tracking-[0.12em] uppercase text-graphite transition-colors hover:border-[#FF0000] hover:bg-[#FF0000] hover:text-white sm:px-4"
-      >
-        <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
-          <span class="absolute inline-flex h-full w-full animate-ping bg-[#FF0000] opacity-75"></span>
-          <span class="relative inline-flex h-2.5 w-2.5 bg-[#FF0000]"></span>
-        </span>
-        <span class="tabular-nums">{COMPANY.phone}</span>
-        <span id="nav-callback-arrow" class="text-[10px] transition-transform duration-200" aria-hidden="true">▾</span>
-      </button>
-
-      <button
-        type="button"
-        id="nav-mobile-toggle"
-        aria-expanded="false"
-        aria-controls="nav-mobile-menu"
-        aria-label="Otwórz menu nawigacji"
-        class="flex cursor-pointer items-center justify-center border border-hairline px-3 py-2.5 text-xs font-bold tracking-[0.12em] uppercase text-graphite hover:border-graphite lg:hidden"
-      >
-        <span id="nav-mobile-label">Menu</span>
-      </button>
-
-      <!-- Wysuwana karta sprzedażowa kontaktu + bezpłatnego pomiaru -->
-      <div
-        id="nav-callback-card"
-        class="nav-drop-enter absolute top-full right-4 mt-2 hidden w-80 max-w-[calc(100vw-2rem)] border border-graphite bg-limestone p-5 text-left text-graphite shadow-lg sm:right-6 md:right-10"
-      >
-        <p style="color: #D90000;" class="text-[10px] font-bold tracking-[0.18em] uppercase">
-          Bezpośredni kontakt z pracownią
-        </p>
-        <p class="mt-1 font-serif text-2xl text-graphite">{COMPANY.fullName}</p>
-        <p class="mt-1.5 text-xs leading-relaxed text-graphite-muted">
-          {COMPANY.address.full}. Godziny otwarcia: <strong class="text-graphite">{COMPANY.hours}</strong>.
-          Bezpłatny pomiar w całym regionie.
-        </p>
-
-        <div class="mt-4 flex flex-col gap-2">
-          <a
-            href={COMPANY.phoneHref}
-            style="background-color: #FF0000;"
-            class="tabular-nums py-2.5 text-center text-xs font-bold tracking-[0.14em] uppercase text-white transition-colors hover:bg-graphite"
-          >
-            Zadzwoń teraz: {COMPANY.phone}
-          </a>
-          <button
-            type="button"
-            id="nav-copy-phone"
-            class="cursor-pointer border border-hairline py-2 text-center text-[11px] font-semibold tracking-[0.14em] uppercase text-graphite transition-colors hover:border-graphite"
-          >
-            Kopiuj numer telefonu
-          </button>
-          <a
-            href="#wycena"
-            id="nav-card-quote-link"
-            class="pt-1 text-center text-[11px] tracking-[0.14em] uppercase text-graphite-muted underline hover:text-graphite"
-          >
-            Lub oblicz wstępną wycenę online →
-          </a>
-        </div>
-      </div>
-    </div>
   </div>
 
-  <!-- Rozwijane menu mobilne -->
-  <nav
-    id="nav-mobile-menu"
-    aria-label="Nawigacja mobilna"
-    class="nav-drop-enter hidden border-t border-hairline bg-limestone lg:hidden"
-  >
-    <div class="mx-auto flex max-w-7xl flex-col divide-y divide-hairline px-6 py-2">
-      {navLinks.map((link, idx) => (
-        <a
-          href={link.href}
-          class="nav-mobile-link flex items-baseline justify-between py-3.5 text-sm font-semibold tracking-[0.14em] uppercase text-graphite hover:text-[#D90000]"
-        >
-          <span>{link.label}</span>
-          <span style="color: #D90000;" class="text-xs font-bold">0{idx + 1}</span>
-        </a>
-      ))}
-    </div>
-  </nav>
-
-  <!-- Subtelny wskaźnik postępu czytania (pozycjonowany absolutnie, bez wypychania wysokości) -->
+  <!-- Subtelny wskaźnik postępu czytania -->
   <div
     id="scroll-progress-bar"
     aria-hidden="true"
@@ -143,70 +36,6 @@ const navLinks = [
 </header>
 
 <script>
-  const cbToggle = document.getElementById('nav-callback-toggle');
-  const cbCard = document.getElementById('nav-callback-card');
-  const cbArrow = document.getElementById('nav-callback-arrow');
-  const copyBtn = document.getElementById('nav-copy-phone');
-  const quoteLink = document.getElementById('nav-card-quote-link');
-
-  const mobToggle = document.getElementById('nav-mobile-toggle');
-  const mobLabel = document.getElementById('nav-mobile-label');
-  const mobMenu = document.getElementById('nav-mobile-menu');
-  const mobLinks = document.querySelectorAll('.nav-mobile-link');
-
-  function setCallbackOpen(open: boolean) {
-    cbCard?.classList.toggle('hidden', !open);
-    cbToggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (cbArrow) cbArrow.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
-  }
-
-  function setMobileOpen(open: boolean) {
-    mobMenu?.classList.toggle('hidden', !open);
-    mobToggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (mobLabel) mobLabel.textContent = open ? 'Zamknij' : 'Menu';
-  }
-
-  cbToggle?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const isOpen = cbToggle.getAttribute('aria-expanded') === 'true';
-    setMobileOpen(false);
-    setCallbackOpen(!isOpen);
-  });
-
-  mobToggle?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const isOpen = mobToggle.getAttribute('aria-expanded') === 'true';
-    setCallbackOpen(false);
-    setMobileOpen(!isOpen);
-  });
-
-  quoteLink?.addEventListener('click', () => setCallbackOpen(false));
-  mobLinks.forEach((link) => link.addEventListener('click', () => setMobileOpen(false)));
-
-  document.addEventListener('click', (e) => {
-    const target = e.target as Node | null;
-    if (cbCard && !cbCard.classList.contains('hidden') && target && !cbCard.contains(target) && !cbToggle?.contains(target)) {
-      setCallbackOpen(false);
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      setCallbackOpen(false);
-      setMobileOpen(false);
-    }
-  });
-
-  copyBtn?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText('691 172 604');
-      copyBtn.textContent = 'Skopiowano: 691 172 604 ✓';
-      setTimeout(() => {
-        copyBtn.textContent = 'Kopiuj numer telefonu';
-      }, 2200);
-    } catch {}
-  });
-
   const progressBar = document.getElementById('scroll-progress-bar');
   if (progressBar) {
     const updateProgress = () => {
