@@ -24,7 +24,8 @@ export const COMPANY = {
     'Świeradów-Zdrój',
   ],
   coordinates: {
-    lat: 50.9885,
-    lng: 15.5608,
+    lat: 50.949188,
+    lng: 15.584813,
   },
+  plusCode: 'WHXM+MW Pasiecznik',
 } as const;
