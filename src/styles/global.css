@@ -108,6 +108,26 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Architektoniczne cięcie skośne dla navbaru RYGAS */
+.diag-cut-left {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%);
+}
+
+@keyframes navDropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-drop-enter {
+  animation: navDropIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /* Optyczne wykończenia kamienia w wzorniku */
 .stone-finish-overlay {
   transition: opacity 0.4s ease, backdrop-filter 0.4s ease, background 0.4s ease;
