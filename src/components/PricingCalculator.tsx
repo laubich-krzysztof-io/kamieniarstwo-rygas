@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import AiAdvisorPanel from './AiAdvisorPanel';
 import { COMPANY } from '../data/company';
 import {
   GALLERY_ITEMS,
@@ -125,6 +124,25 @@ export default function PricingCalculator() {
     () => ADDON_OPTIONS.filter((addon) => addon.categories.includes(category)),
     [category]
   );
+
+  // Synchronizacja bieżącego wyboru z pływającym słupkiem po prawej stronie
+  useEffect(() => {
+    const payload = {
+      category,
+      categoryLabel: CATEGORY_LABELS[category],
+      sizeLabel: currentSize.label,
+      style,
+      stoneLabel: STONE_TONE_MULTIPLIERS[tone].label,
+      selectedStoneName,
+      addons: availableAddons
+        .filter((a) => selectedAddons.includes(a.id))
+        .map((a) => a.label),
+      priceMin: priceRange.min,
+      priceMax: priceRange.max,
+    };
+    (window as Window & { __rygasCalcContext?: typeof payload }).__rygasCalcContext = payload;
+    window.dispatchEvent(new CustomEvent('rygas:calc-updated', { detail: payload }));
+  }, [category, currentSize.label, style, tone, selectedStoneName, availableAddons, selectedAddons, priceRange]);
 
   const matchedRealizations = useMemo(() => {
     const scored = GALLERY_ITEMS.map((item) => {
@@ -517,22 +535,24 @@ export default function PricingCalculator() {
                   </p>
                 </div>
 
-                {/* Doradca AI (Claude API) */}
-                <AiAdvisorPanel
-                  context={{
-                    category,
-                    categoryLabel: CATEGORY_LABELS[category],
-                    sizeLabel: currentSize.label,
-                    style,
-                    stoneLabel: STONE_TONE_MULTIPLIERS[tone].label,
-                    selectedStoneName,
-                    addons: availableAddons
-                      .filter((a) => selectedAddons.includes(a.id))
-                      .map((a) => a.label),
-                    priceMin: priceRange.min,
-                    priceMax: priceRange.max,
-                  }}
-                />
+                {/* Skrót do wysuwanego Doradcy AI */}
+                <div className="flex flex-col justify-between gap-4 border-t border-b border-hairline py-6 sm:flex-row sm:items-center">
+                  <div>
+                    <p className="text-xs font-medium tracking-[0.16em] uppercase text-bronze">
+                      Konsultacja online
+                    </p>
+                    <p className="mt-1 font-serif text-2xl text-graphite">
+                      Masz pytania o ten kamień lub wykończenie?
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => window.dispatchEvent(new CustomEvent('rygas:open-advisor'))}
+                    className="shrink-0 cursor-pointer border border-graphite px-6 py-3 text-xs font-medium tracking-[0.14em] uppercase text-graphite transition-colors hover:bg-graphite hover:text-limestone"
+                  >
+                    Otwórz Doradcę AI →
+                  </button>
+                </div>
 
                 {/* Dopasowane realizacje z gallery.ts */}
                 <div>
