@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NavbarShowroom from '../components/navbars/NavbarShowroom.astro';
+import NavbarSplitBar from '../components/navbars/NavbarSplitBar.astro';
+import NavbarFloating from '../components/navbars/NavbarFloating.astro';
+import NavbarAtelierMenu from '../components/navbars/NavbarAtelierMenu.astro';
+
+const proposals = [
+  {
+    id: '1',
+    title: '01 · Showroom Margraf (wyśrodkowany)',
+    description:
+      'Logo na osi symetrii, po bokach numerowane linki (01–05), subtelny podpis „Pasiecznik · od 2004 r.” oraz 1px linia postępu przewijania.',
+  },
+  {
+    id: '2',
+    title: '02 · Pracownia Split-Bar (dwupoziomowy)',
+    description:
+      'Górny pas z adresem, godzinami i telefonem oraz dolny pas z czystą nawigacją i mocnym przyciskiem „Wstępna wycena →”.',
+  },
+  {
+    id: '3',
+    title: '03 · Pływająca tafla wapienia (Floating)',
+    description:
+      'Nagłówek delikatnie odcięty od krawędzi ekranu z efektem rozmycia tła, małym kwadratem brązu przy logo i dwiema akcjami po prawej.',
+  },
+  {
+    id: '4',
+    title: '04 · Szuflada Atelier + Indeks',
+    description:
+      'Maksymalnie czysty, przewiewny pasek na starcie. Kliknięcie „Indeks” rozwija pełną siatkę 5 sekcji z wizytówką pracowni (kliknij „Indeks”, żeby przetestować).',
+  },
+];
+---
+
+<Layout title="4 propozycje navbaru — Kamieniarstwo Marcin Rygas">
+  <div class="min-h-screen bg-limestone text-graphite">
+    <div class="border-b border-hairline bg-limestone px-6 py-8 md:px-10">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-medium tracking-[0.2em] uppercase text-bronze">
+            Gałąź: feat/navbar-proposals
+          </p>
+          <h1 class="mt-1 font-serif text-4xl text-graphite md:text-5xl">
+            Cztery propozycje nawigacji (Navbar)
+          </h1>
+          <p class="mt-2 max-w-2xl text-base text-graphite-muted">
+            Porównaj wszystkie cztery paski poniżej albo kliknij „Przetestuj na stronie głównej”, żeby sprawdzić wybrany wariant podczas scrollowania.
+          </p>
+        </div>
+        <a
+          href="/"
+          class="border border-graphite bg-graphite px-6 py-3 text-xs font-medium tracking-[0.14em] uppercase text-limestone transition-colors hover:border-bronze hover:bg-bronze"
+        >
+          ← Strona główna
+        </a>
+      </div>
+    </div>
+
+    <main class="mx-auto max-w-7xl space-y-16 px-6 py-14 md:px-10">
+      {proposals.map((item) => (
+        <section class="border border-hairline bg-limestone-alt/50">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline px-6 py-5">
+            <div>
+              <h2 class="font-serif text-2xl text-graphite md:text-3xl">{item.title}</h2>
+              <p class="mt-1 text-sm text-graphite-muted">{item.description}</p>
+            </div>
+            <a
+              href={`/?nav=${item.id}`}
+              class="shrink-0 border border-graphite px-5 py-2.5 text-xs font-medium tracking-[0.14em] uppercase text-graphite transition-colors hover:bg-graphite hover:text-limestone"
+            >
+              Przetestuj na stronie głównej →
+            </a>
+          </div>
+
+          <div class="bg-limestone py-6">
+            {item.id === '1' && <NavbarShowroom isSticky={false} />}
+            {item.id === '2' && <NavbarSplitBar isSticky={false} />}
+            {item.id === '3' && <NavbarFloating isSticky={false} />}
+            {item.id === '4' && <NavbarAtelierMenu isSticky={false} uid="compare-atelier" />}
+          </div>
+        </section>
+      ))}
+    </main>
+  </div>
+</Layout>

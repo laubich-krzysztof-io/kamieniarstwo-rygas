@@ -1,0 +1,100 @@
+---
+import NavbarShowroom from './navbars/NavbarShowroom.astro';
+import NavbarSplitBar from './navbars/NavbarSplitBar.astro';
+import NavbarFloating from './navbars/NavbarFloating.astro';
+import NavbarAtelierMenu from './navbars/NavbarAtelierMenu.astro';
+---
+
+<div id="navbar-proposals-root" class="sticky top-0 z-40">
+  <div data-nav-slot="1">
+    <NavbarShowroom isSticky={false} />
+  </div>
+  <div data-nav-slot="2" class="hidden">
+    <NavbarSplitBar isSticky={false} />
+  </div>
+  <div data-nav-slot="3" class="hidden">
+    <NavbarFloating isSticky={false} />
+  </div>
+  <div data-nav-slot="4" class="hidden">
+    <NavbarAtelierMenu isSticky={false} uid="home-atelier" />
+  </div>
+</div>
+
+<!-- Dyskretny przełącznik 4 propozycji na gałęzi feat/navbar-proposals -->
+<div
+  class="fixed bottom-20 left-4 z-50 flex flex-wrap items-center gap-1.5 border border-graphite bg-limestone/95 px-3 py-2 text-[11px] backdrop-blur-sm md:bottom-5 md:left-5"
+  aria-label="Przełącznik propozycji navbaru"
+>
+  <span class="mr-1 font-medium tracking-[0.14em] uppercase text-bronze">Navbar:</span>
+  {[
+    { id: '1', name: '01 Showroom' },
+    { id: '2', name: '02 Split' },
+    { id: '3', name: '03 Pływający' },
+    { id: '4', name: '04 Indeks' },
+  ].map((item) => (
+    <button
+      type="button"
+      data-switch-nav={item.id}
+      class="cursor-pointer border border-hairline px-2.5 py-1 tracking-[0.08em] uppercase text-graphite transition-colors hover:border-graphite"
+    >
+      {item.name}
+    </button>
+  ))}
+  <a
+    href="/propozycje-navbaru"
+    class="ml-1 border-l border-hairline pl-2.5 tracking-[0.08em] uppercase text-graphite-muted underline hover:text-graphite"
+  >
+    Porównaj 4 ↗
+  </a>
+</div>
+
+<script>
+  const slots = document.querySelectorAll<HTMLElement>('[data-nav-slot]');
+  const switchBtns = document.querySelectorAll<HTMLButtonElement>('[data-switch-nav]');
+
+  function applyNavProposal(id: string) {
+    slots.forEach((slot) => {
+      slot.classList.toggle('hidden', slot.dataset.navSlot !== id);
+    });
+    switchBtns.forEach((btn) => {
+      const active = btn.dataset.switchNav === id;
+      btn.classList.toggle('bg-graphite', active);
+      btn.classList.toggle('text-limestone', active);
+      btn.classList.toggle('border-graphite', active);
+      btn.classList.toggle('text-graphite', !active);
+    });
+    try {
+      localStorage.setItem('rygas_nav_proposal', id);
+    } catch {}
+  }
+
+  const urlNav = new URLSearchParams(window.location.search).get('nav');
+  let initialNav = '1';
+  if (urlNav && ['1', '2', '3', '4'].includes(urlNav)) {
+    initialNav = urlNav;
+  } else {
+    try {
+      const saved = localStorage.getItem('rygas_nav_proposal');
+      if (saved && ['1', '2', '3', '4'].includes(saved)) initialNav = saved;
+    } catch {}
+  }
+  applyNavProposal(initialNav);
+
+  switchBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyNavProposal(btn.dataset.switchNav ?? '1');
+    });
+  });
+
+  // Pasek postępu dla Propozycji 1
+  const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress]');
+  if (progressBar) {
+    const updateProgress = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      progressBar.style.transform = `scaleX(${ratio})`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+</script>
