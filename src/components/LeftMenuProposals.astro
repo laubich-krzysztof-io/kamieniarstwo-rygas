@@ -1,0 +1,382 @@
+---
+import { COMPANY } from '../data/company';
+
+const menuItems = [
+  { num: '01', label: 'Oferta pracowni', sub: 'Nagrobki · Blaty · Schody', href: '#oferta' },
+  { num: '02', label: 'Wzornik granitów', sub: '6 wyselekcjonowanych płyt', href: '#granity' },
+  { num: '03', label: 'Realizacje', sub: 'Dolny Śląsk i okolice', href: '#realizacje' },
+  { num: '04', label: 'Kalkulator wyceny', sub: 'Widełki brutto w 4 krokach', href: '#wycena' },
+  { num: '05', label: 'Kontakt i dojazd', sub: 'Pasiecznik 2 · Mapa', href: '#kontakt' },
+];
+---
+
+<!-- ==================== POMYSŁ 01: SZYNA KATALOGOWA OD BELKI DO DOŁU ==================== -->
+<aside
+  data-left-menu="1"
+  aria-label="Nawigacja boczna — Szyna katalogowa"
+  class="group/rail fixed top-[72px] bottom-0 left-0 z-30 hidden w-12 flex-col justify-between overflow-hidden border-r border-white/15 bg-[#121212]/92 text-white backdrop-blur-md transition-[width] duration-300 ease-out hover:w-64 sm:top-[82px] md:flex md:top-[92px]"
+>
+  <div style="background-color: #FF0000;" class="h-[3px] w-full shrink-0"></div>
+
+  <nav class="flex flex-1 flex-col justify-center divide-y divide-white/10">
+    {menuItems.map((item) => (
+      <a
+        href={item.href}
+        class="group/item flex items-center gap-4 px-3.5 py-4 transition-colors hover:bg-[#FF0000]"
+      >
+        <span class="tabular-nums w-5 shrink-0 text-center text-xs font-bold tracking-wider text-[#FF0000] transition-colors group-hover/item:text-white">
+          {item.num}
+        </span>
+        <span class="whitespace-nowrap opacity-0 transition-opacity duration-200 group-hover/rail:opacity-100">
+          <span class="block text-xs font-bold tracking-[0.14em] uppercase text-white">
+            {item.label}
+          </span>
+          <span class="block text-[10px] text-white/65 group-hover/item:text-white/90">
+            {item.sub}
+          </span>
+        </span>
+      </a>
+    ))}
+  </nav>
+
+  <a
+    href={COMPANY.phoneHref}
+    style="background-color: #000000;"
+    class="flex items-center gap-4 border-t border-white/15 px-3.5 py-4 transition-colors hover:bg-[#FF0000]"
+  >
+    <span class="w-5 shrink-0 text-center text-xs font-bold text-[#FF0000]">☎</span>
+    <span class="tabular-nums whitespace-nowrap text-xs font-bold tracking-[0.12em] text-white opacity-0 transition-opacity duration-200 group-hover/rail:opacity-100">
+      {COMPANY.phone}
+    </span>
+  </a>
+</aside>
+
+<!-- ==================== POMYSŁ 02: CZERWONO-CZARNA LITERA „L” SPOD LOGO ==================== -->
+<aside
+  data-left-menu="2"
+  aria-label="Nawigacja boczna — Kształt L spod belki"
+  class="group/lshape fixed top-[72px] left-0 z-30 hidden sm:top-[82px] md:block md:top-[92px]"
+>
+  <!-- Pionowy uchwyt wyrastający bezpośrednio z czerwonej belki logo -->
+  <div class="flex items-start">
+    <div
+      style="background-color: #FF0000;"
+      class="flex w-11 cursor-pointer flex-col items-center gap-3 border-r border-b border-black py-5 text-white shadow-md"
+    >
+      <span class="flex flex-col gap-1">
+        <span class="block h-[2px] w-4 bg-black"></span>
+        <span class="block h-[2px] w-4 bg-white"></span>
+        <span class="block h-[2px] w-4 bg-black"></span>
+      </span>
+      <span
+        class="text-[10px] font-extrabold tracking-[0.24em] uppercase"
+        style="writing-mode: vertical-rl; transform: rotate(180deg);"
+      >
+        Menu Rygas
+      </span>
+    </div>
+
+    <!-- Wysuwany kaskadowy blok ze skośnym dołem -->
+    <div
+      style="clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%);"
+      class="pointer-events-none w-64 -translate-x-6 bg-[#0D0D0D] p-5 text-white opacity-0 shadow-2xl transition-all duration-300 ease-out group-hover/lshape:pointer-events-auto group-hover/lshape:translate-x-0 group-hover/lshape:opacity-100"
+    >
+      <p style="color: #FF0000;" class="mb-3 text-[10px] font-bold tracking-[0.2em] uppercase">
+        Nawigacja pracowni
+      </p>
+      <nav class="divide-y divide-white/10">
+        {menuItems.map((item) => (
+          <a
+            href={item.href}
+            class="flex items-baseline justify-between py-3 text-xs font-semibold tracking-[0.13em] uppercase text-white/85 transition-all hover:pl-2 hover:text-[#FF0000]"
+          >
+            <span>{item.label}</span>
+            <span class="text-[10px] text-white/40">{item.num}</span>
+          </a>
+        ))}
+      </nav>
+      <a
+        href={COMPANY.phoneHref}
+        style="background-color: #FF0000;"
+        class="tabular-nums mt-4 block py-2.5 text-center text-xs font-bold tracking-[0.14em] uppercase text-white hover:bg-white hover:text-black"
+      >
+        Tel. {COMPANY.phone}
+      </a>
+    </div>
+  </div>
+</aside>
+
+<!-- ==================== POMYSŁ 03: WYSUWANE STOPNIE KAMIENNE (STAGGERED SLABS) ==================== -->
+<nav
+  data-left-menu="3"
+  aria-label="Nawigacja boczna — Stopnie kamienne"
+  class="fixed top-[88px] left-0 z-30 hidden flex-col gap-2 pt-3 md:flex md:top-[104px]"
+>
+  {menuItems.map((item) => (
+    <a
+      href={item.href}
+      class="group/slab flex w-11 items-center overflow-hidden border-y border-r border-hairline bg-limestone/95 text-graphite shadow-sm backdrop-blur-sm transition-all duration-300 ease-out hover:w-64 hover:border-graphite hover:bg-graphite hover:text-limestone"
+    >
+      <span
+        style="background-color: #FF0000;"
+        class="h-11 w-[4px] shrink-0"
+      ></span>
+      <span class="tabular-nums flex w-10 shrink-0 items-center justify-center text-xs font-bold">
+        {item.num}
+      </span>
+      <span class="whitespace-nowrap pr-5 opacity-0 transition-opacity duration-200 group-hover/slab:opacity-100">
+        <span class="block text-xs font-bold tracking-[0.13em] uppercase">{item.label}</span>
+        <span class="block text-[10px] opacity-65">{item.sub}</span>
+      </span>
+    </a>
+  ))}
+
+  <a
+    href={COMPANY.phoneHref}
+    style="background-color: #FF0000;"
+    class="group/slab mt-1 flex w-11 items-center overflow-hidden py-3 text-white shadow-sm transition-all duration-300 ease-out hover:w-64"
+  >
+    <span class="flex w-11 shrink-0 items-center justify-center text-xs font-bold">☎</span>
+    <span class="tabular-nums whitespace-nowrap pr-5 text-xs font-bold tracking-[0.14em] uppercase opacity-0 transition-opacity duration-200 group-hover/slab:opacity-100">
+      Zadzwoń: {COMPANY.phone}
+    </span>
+  </a>
+</nav>
+
+<!-- ==================== POMYSŁ 04: MIARKA ARCHITEKTONICZNA (SCROLL-SPY RULER) ==================== -->
+<aside
+  data-left-menu="4"
+  aria-label="Nawigacja boczna — Miarka architektoniczna"
+  class="group/ruler fixed top-[72px] bottom-0 left-0 z-30 hidden w-10 flex-col justify-between border-r border-hairline bg-limestone/85 text-graphite backdrop-blur-md transition-[width] duration-300 ease-out hover:w-72 sm:top-[82px] md:flex md:top-[92px]"
+>
+  <div class="px-3 pt-5">
+    <span class="block text-[9px] font-bold tracking-[0.18em] uppercase text-[#D90000]">
+      00
+    </span>
+  </div>
+
+  <nav class="relative flex flex-col gap-5 px-3">
+    {menuItems.map((item) => (
+      <a href={item.href} class="group/ritem flex items-center gap-4">
+        <span class="flex items-center gap-1.5">
+          <span class="block h-[2px] w-3 bg-graphite transition-all group-hover/ritem:w-5 group-hover/ritem:bg-[#FF0000]"></span>
+          <span class="tabular-nums text-[10px] font-bold text-graphite-muted group-hover/ritem:text-[#D90000]">
+            {item.num}
+          </span>
+        </span>
+        <span class="whitespace-nowrap opacity-0 transition-opacity duration-200 group-hover/ruler:opacity-100">
+          <span class="font-serif text-xl text-graphite transition-colors group-hover/ritem:text-[#D90000]">
+            {item.label}
+          </span>
+        </span>
+      </a>
+    ))}
+  </nav>
+
+  <div class="border-t border-hairline p-3">
+    <a
+      href={COMPANY.phoneHref}
+      class="flex items-center gap-3 overflow-hidden whitespace-nowrap text-xs font-bold tracking-[0.12em] text-graphite hover:text-[#D90000]"
+    >
+      <span style="background-color: #FF0000;" class="inline-block h-2.5 w-2.5 shrink-0"></span>
+      <span class="tabular-nums opacity-0 transition-opacity duration-200 group-hover/ruler:opacity-100">
+        Tel. {COMPANY.phone}
+      </span>
+    </a>
+  </div>
+</aside>
+
+<!-- ==================== POMYSŁ 05: PEŁNA KURTYNA BOCZNA SPOD BELKI (KLIK / HOVER) ==================== -->
+<div
+  data-left-menu="5"
+  class="fixed top-[72px] left-0 z-30 hidden sm:top-[82px] md:block md:top-[92px]"
+>
+  <button
+    type="button"
+    id="curtain-open-btn"
+    style="background-color: #0D0D0D; border-bottom: 2px solid #FF0000;"
+    class="flex cursor-pointer items-center gap-3 px-5 py-3.5 text-xs font-bold tracking-[0.18em] uppercase text-white shadow-lg transition-colors hover:bg-[#FF0000]"
+  >
+    <span style="background-color: #FF0000;" class="inline-block h-2 w-2"></span>
+    <span>Spis sekcji ≡</span>
+  </button>
+
+  <aside
+    id="curtain-drawer"
+    style="background-color: #0E0E0E; border-right: 2px solid #FF0000;"
+    class="fixed top-[72px] bottom-0 left-0 flex w-80 -translate-x-full flex-col justify-between p-8 text-white transition-transform duration-300 ease-out sm:top-[82px] md:top-[92px]"
+  >
+    <div>
+      <div class="flex items-center justify-between border-b border-white/15 pb-4">
+        <span style="color: #FF0000;" class="text-[11px] font-bold tracking-[0.2em] uppercase">
+          Menu pracowni
+        </span>
+        <button
+          type="button"
+          id="curtain-close-btn"
+          class="cursor-pointer border border-white/20 px-2.5 py-1 text-sm text-white hover:border-[#FF0000] hover:bg-[#FF0000]"
+        >
+          ×
+        </button>
+      </div>
+
+      <nav class="mt-6 space-y-4">
+        {menuItems.map((item) => (
+          <a
+            href={item.href}
+            class="curtain-link group block border-b border-white/10 pb-3.5 transition-colors hover:border-[#FF0000]"
+          >
+            <div class="flex items-baseline gap-3">
+              <span style="color: #FF0000;" class="tabular-nums text-xs font-bold">{item.num}</span>
+              <span class="font-serif text-2xl text-white transition-transform group-hover:translate-x-1.5">
+                {item.label}
+              </span>
+            </div>
+            <p class="mt-0.5 pl-7 text-xs text-white/55">{item.sub}</p>
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <div class="space-y-2.5 border-t border-white/15 pt-5">
+      <a
+        href="#wycena"
+        style="background-color: #FF0000;"
+        class="curtain-link block py-3 text-center text-xs font-bold tracking-[0.14em] uppercase text-white hover:bg-white hover:text-black"
+      >
+        Oblicz wstępną wycenę →
+      </a>
+      <a
+        href={COMPANY.phoneHref}
+        class="tabular-nums block border border-white/25 py-2.5 text-center text-xs font-semibold tracking-[0.12em] text-white hover:border-white"
+      >
+        Zadzwoń: {COMPANY.phone}
+      </a>
+    </div>
+  </aside>
+</div>
+
+<!-- ==================== POMYSŁ 06: SŁUPEK KRAWĘDZIOWY (SYMETRIA DO PRAWEGO DORADCY!) ==================== -->
+<aside
+  data-left-menu="6"
+  aria-label="Nawigacja boczna — Słupek krawędziowy"
+  class="group/pill fixed top-1/2 left-0 z-30 hidden -translate-y-1/2 items-center md:flex"
+>
+  <!-- Cienka linia łącząca wizualnie z górną belką -->
+  <div class="flex items-stretch shadow-lg">
+    <div
+      style="background-color: #141414; border-right: 2px solid #FF0000;"
+      class="flex w-11 cursor-pointer flex-col items-center justify-center gap-3 py-6 text-limestone"
+    >
+      <span style="background-color: #FF0000;" class="h-2 w-2"></span>
+      <span
+        class="text-[11px] font-medium tracking-[0.22em] uppercase"
+        style="writing-mode: vertical-rl; transform: rotate(180deg);"
+      >
+        Nawigacja
+      </span>
+    </div>
+
+    <!-- Wysuwana karta spisu treści w prawo -->
+    <div class="max-w-0 overflow-hidden border-y border-r border-transparent bg-limestone/98 transition-all duration-300 ease-out group-hover/pill:max-w-[270px] group-hover/pill:border-graphite">
+      <div class="w-[260px] p-5">
+        <p style="color: #D90000;" class="text-[10px] font-bold tracking-[0.18em] uppercase">
+          Przejdź do sekcji
+        </p>
+        <nav class="mt-3 divide-y divide-hairline">
+          {menuItems.map((item) => (
+            <a
+              href={item.href}
+              class="flex items-baseline justify-between py-2.5 text-xs font-semibold tracking-[0.12em] uppercase text-graphite transition-colors hover:text-[#D90000]"
+            >
+              <span>{item.label}</span>
+              <span class="tabular-nums text-[10px] text-bronze">{item.num}</span>
+            </a>
+          ))}
+        </nav>
+        <a
+          href={COMPANY.phoneHref}
+          style="background-color: #FF0000;"
+          class="tabular-nums mt-3 block py-2.5 text-center text-xs font-bold tracking-[0.14em] uppercase text-white hover:bg-graphite"
+        >
+          {COMPANY.phone}
+        </a>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- PASEK PRZEŁĄCZNIKA 6 POMYSŁÓW NA LEWE MENU (NA DOLE EKRANU) -->
+<div
+  class="fixed bottom-4 left-1/2 z-50 hidden -translate-x-1/2 items-center gap-1.5 border border-graphite bg-limestone/95 px-4 py-2 text-[11px] shadow-lg backdrop-blur-sm md:flex"
+  aria-label="Przełącznik 6 pomysłów na lewe menu"
+>
+  <span style="color: #D90000;" class="mr-1.5 font-bold tracking-[0.14em] uppercase">
+    Lewe menu:
+  </span>
+  {[
+    { id: '1', label: '01 Szyna' },
+    { id: '2', label: '02 Litera L' },
+    { id: '3', label: '03 Stopnie' },
+    { id: '4', label: '04 Miarka' },
+    { id: '5', label: '05 Kurtyna' },
+    { id: '6', label: '06 Słupek' },
+  ].map((opt) => (
+    <button
+      type="button"
+      data-switch-left={opt.id}
+      class="cursor-pointer border border-hairline px-2.5 py-1 font-semibold tracking-[0.08em] uppercase text-graphite transition-colors hover:border-graphite"
+    >
+      {opt.label}
+    </button>
+  ))}
+</div>
+
+<script>
+  const leftMenus = document.querySelectorAll<HTMLElement>('[data-left-menu]');
+  const switchBtns = document.querySelectorAll<HTMLButtonElement>('[data-switch-left]');
+
+  function setLeftMenu(id: string) {
+    leftMenus.forEach((el) => {
+      const elId = el.dataset.leftMenu;
+      const match = elId === id;
+      const usesFlex = elId === '1' || elId === '3' || elId === '4' || elId === '6';
+
+      el.classList.remove('md:flex', 'md:block', 'md:hidden');
+      if (match) {
+        el.classList.add(usesFlex ? 'md:flex' : 'md:block');
+      } else {
+        el.classList.add('md:hidden');
+      }
+    });
+
+    switchBtns.forEach((btn) => {
+      const active = btn.dataset.switchLeft === id;
+      btn.style.backgroundColor = active ? '#141414' : 'transparent';
+      btn.style.color = active ? '#F4F2EE' : '#141414';
+      btn.style.borderColor = active ? '#141414' : '#D8D4CC';
+    });
+  }
+
+  setLeftMenu('1');
+
+  switchBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setLeftMenu(btn.dataset.switchLeft ?? '1');
+    });
+  });
+
+  // Obsługa Pomysłu 05 (Kurtyna)
+  const cOpen = document.getElementById('curtain-open-btn');
+  const cClose = document.getElementById('curtain-close-btn');
+  const cDrawer = document.getElementById('curtain-drawer');
+  cOpen?.addEventListener('click', () => {
+    cDrawer?.classList.remove('-translate-x-full');
+  });
+  cClose?.addEventListener('click', () => {
+    cDrawer?.classList.add('-translate-x-full');
+  });
+  document.querySelectorAll('.curtain-link').forEach((link) => {
+    link.addEventListener('click', () => cDrawer?.classList.add('-translate-x-full'));
+  });
+</script>
