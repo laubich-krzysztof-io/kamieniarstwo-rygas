@@ -101,7 +101,7 @@ export const POST: APIRoute = async ({ request }) => {
   const model =
     import.meta.env.ANTHROPIC_MODEL ||
     process.env.ANTHROPIC_MODEL ||
-    'claude-sonnet-4-20250514';
+    'claude-sonnet-5-5';
 
   try {
     const response = await fetch('https://api.anthropic.com/v1/messages', {
