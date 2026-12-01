@@ -113,7 +113,7 @@ export const POST: APIRoute = async ({ request }) => {
       },
       body: JSON.stringify({
         model,
-        max_tokens: 650,
+        max_tokens: 1200,
         system: buildSystemPrompt(body.context),
         messages: messages.map((m) => ({
           role: m.role,
