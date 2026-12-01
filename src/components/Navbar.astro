@@ -35,10 +35,30 @@ const navLinks = [
     <div class="flex items-center gap-6">
       <a
         href={COMPANY.phoneHref}
-        class="border border-hairline px-4 py-2 text-sm font-medium tracking-wide text-graphite transition-colors hover:border-graphite hover:bg-graphite hover:text-limestone"
+        class="tabular-nums border border-hairline px-4 py-2 text-sm font-medium tracking-wide text-graphite transition-colors hover:border-graphite hover:bg-graphite hover:text-limestone"
       >
         {COMPANY.phone}
       </a>
     </div>
   </div>
+
+  <!-- Subtelny wskaźnik postępu czytania 1px -->
+  <div
+    id="scroll-progress-bar"
+    aria-hidden="true"
+    class="h-[1px] w-full origin-left scale-x-0 bg-bronze transition-transform duration-75"
+  ></div>
 </header>
+
+<script>
+  const progressBar = document.getElementById('scroll-progress-bar');
+  if (progressBar) {
+    const updateProgress = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      progressBar.style.transform = `scaleX(${ratio})`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+</script>

@@ -189,7 +189,7 @@ export default function PricingCalculator() {
             <span className="block text-[11px] tracking-[0.16em] uppercase text-bronze">
               Widełki na żywo
             </span>
-            <span className="font-serif text-2xl text-graphite">
+            <span className="tabular-nums font-serif text-2xl text-graphite">
               {formatCurrency(priceRange.min)} – {formatCurrency(priceRange.max)}
             </span>
           </div>
@@ -728,7 +728,7 @@ export default function PricingCalculator() {
                 <span className="block text-sm text-graphite-muted">
                   Szacowane widełki brutto
                 </span>
-                <p className="mt-2 font-serif text-4xl text-graphite md:text-[2.65rem]">
+                <p className="tabular-nums mt-2 font-serif text-4xl text-graphite md:text-[2.65rem]">
                   {formatCurrency(priceRange.min)} – {formatCurrency(priceRange.max)}
                 </p>
               </div>

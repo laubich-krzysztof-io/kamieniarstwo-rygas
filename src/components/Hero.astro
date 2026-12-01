@@ -1,8 +1,15 @@
 ---
 import { COMPANY } from '../data/company';
+
+const heroIndex = [
+  { num: '01', label: 'Zakres prac', href: '#oferta' },
+  { num: '02', label: 'Wzornik płyt', href: '#granity' },
+  { num: '03', label: 'Realizacje', href: '#realizacje' },
+  { num: '04', label: 'Kalkulator wyceny', href: '#wycena' },
+];
 ---
 
-<section class="relative flex min-h-screen items-end border-b border-hairline hero-stone-backdrop overflow-hidden">
+<section class="relative flex min-h-screen flex-col justify-between border-b border-hairline hero-stone-backdrop overflow-hidden">
   <!-- Gotowe gniazdo na wideo z pracowni (/images/hero.mp4) z płynnym fallbackiem CSS -->
   <video
     class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
@@ -17,12 +24,18 @@ import { COMPANY } from '../data/company';
 
   <!-- Odchudzony gradient odsłaniający fakturę kamienia i wideo w górnej części kadru -->
   <div
-    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-limestone/90 via-limestone/30 to-transparent"
+    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-limestone/92 via-limestone/30 to-transparent"
     aria-hidden="true"
   ></div>
 
-  <div class="hero-enter relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-36 md:px-10 md:pb-28">
-    <p class="mb-7 text-xs font-medium tracking-[0.24em] uppercase text-bronze">
+  <!-- Dyskretne znaczniki architektoniczne kadru -->
+  <div class="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-6 pt-10 text-[11px] tracking-[0.22em] uppercase text-graphite-muted/80 md:px-10">
+    <span>Pasiecznik · Dolny Śląsk</span>
+    <span class="hidden sm:inline">Granit naturalny · {COMPANY.foundedLabel}</span>
+  </div>
+
+  <div class="hero-enter relative z-10 mx-auto w-full max-w-7xl px-6 pb-12 pt-20 md:px-10 md:pb-16">
+    <p class="mb-6 text-xs font-medium tracking-[0.24em] uppercase text-bronze">
       {COMPANY.address.street} · {COMPANY.address.region} · {COMPANY.foundedLabel}
     </p>
 
@@ -46,12 +59,30 @@ import { COMPANY } from '../data/company';
 
         <a
           href={COMPANY.phoneHref}
-          class="editorial-link text-sm font-medium tracking-[0.06em] text-graphite transition-colors hover:text-bronze"
+          class="editorial-link tabular-nums text-sm font-medium tracking-[0.06em] text-graphite transition-colors hover:text-bronze"
         >
           <span class="text-xs tracking-[0.14em] uppercase text-graphite-muted">Telefon</span>
           <span>{COMPANY.phone}</span>
         </a>
       </div>
     </div>
+
+    <!-- Architektoniczny pasek indeksu na dolnej krawędzi ekranu powitalnego -->
+    <nav
+      aria-label="Spis sekcji"
+      class="mt-14 hidden grid-cols-4 border-t border-hairline/90 pt-5 md:grid"
+    >
+      {heroIndex.map((item) => (
+        <a
+          href={item.href}
+          class="group flex items-baseline gap-3 text-xs tracking-[0.16em] uppercase text-graphite-muted transition-colors hover:text-graphite"
+        >
+          <span class="text-bronze transition-transform duration-200 group-hover:translate-x-0.5">
+            {item.num}
+          </span>
+          <span>{item.label}</span>
+        </a>
+      ))}
+    </nav>
   </div>
 </section>

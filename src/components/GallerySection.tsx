@@ -132,10 +132,15 @@ export default function GallerySection() {
                   </div>
 
                   <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-hairline pb-4">
-                    <h3 className="font-serif text-2xl text-graphite transition-colors group-hover:text-bronze md:text-3xl">
-                      {item.title}
-                    </h3>
-                    <span className="shrink-0 text-xs tracking-[0.12em] uppercase text-graphite-muted">
+                    <div className="flex items-baseline gap-3">
+                      <span className="tabular-nums text-xs tracking-[0.16em] text-bronze">
+                        No. 0{index + 1}
+                      </span>
+                      <h3 className="font-serif text-2xl text-graphite transition-colors group-hover:text-bronze md:text-3xl">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <span className="tabular-nums shrink-0 text-xs tracking-[0.12em] uppercase text-graphite-muted">
                       {item.year}
                     </span>
                   </div>
@@ -183,7 +188,7 @@ export default function GallerySection() {
                 type="button"
                 onClick={() => setSelectedItem(null)}
                 aria-label="Zamknij podgląd"
-                className="cursor-pointer border border-hairline px-3 py-1.5 text-lg leading-none text-graphite transition-colors hover:border-graphite hover:bg-graphite hover:text-limestone"
+                className="min-h-[44px] min-w-[44px] cursor-pointer border border-hairline px-3 py-1.5 text-lg leading-none text-graphite transition-colors hover:border-graphite hover:bg-graphite hover:text-limestone"
               >
                 ×
               </button>

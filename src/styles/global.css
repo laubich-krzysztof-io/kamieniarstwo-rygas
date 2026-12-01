@@ -100,3 +100,40 @@
 .editorial-link:hover::after {
   transform: scaleX(1);
 }
+
+/* Cyfry tabelaryczne dla cen i wymiarów — zero skakania szerokości */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Optyczne wykończenia kamienia w wzorniku */
+.stone-finish-overlay {
+  transition: opacity 0.4s ease, backdrop-filter 0.4s ease, background 0.4s ease;
+}
+
+[data-stone-finish="poler"] .stone-finish-overlay {
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 38%, transparent 55%, rgba(255, 255, 255, 0.14) 100%);
+}
+
+[data-stone-finish="satyna"] .stone-finish-overlay {
+  background: rgba(244, 242, 238, 0.14);
+  backdrop-filter: contrast(0.92) saturate(0.92);
+}
+
+[data-stone-finish="plomieniowanie"] .stone-finish-overlay {
+  background-image: radial-gradient(rgba(20, 20, 20, 0.16) 1px, transparent 1px);
+  background-size: 4px 4px;
+  backdrop-filter: contrast(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-enter {
+    animation: none;
+  }
+  .animate-ping {
+    animation: none;
+  }
+}
