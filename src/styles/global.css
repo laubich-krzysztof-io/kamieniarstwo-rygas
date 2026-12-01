@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-limestone: #F4F2EE;
+  --color-limestone-alt: #ECE9E2;
+  --color-graphite: #141414;
+  --color-graphite-muted: #55524C;
+  --color-bronze: #9E8259;
+  --color-hairline: #D8D4CC;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F4F2EE;
+    color: #141414;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F4F2EE;
+    color: #141414;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: #9E8259;
+    color: #F4F2EE;
+  }
+}
+
+/* Subtelne architektoniczne tło wideo fallback (Margraf-inspired) */
+.hero-stone-backdrop {
+  background-color: #E7E3DA;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 25%, rgba(255, 255, 255, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 55% at 82% 72%, rgba(158, 130, 89, 0.14) 0%, transparent 60%),
+    linear-gradient(125deg, #EAE6DD 0%, #DCD7CC 48%, #E6E2D8 100%);
+}
+
+/* Delikatna faktura kamienia dla kadrów zastępczych */
+.stone-placeholder-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #D8D4CC;
+  background-color: #E8E4DB;
+}

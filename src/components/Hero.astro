@@ -1,0 +1,53 @@
+---
+import { COMPANY } from '../data/company';
+---
+
+<section class="relative flex min-h-screen items-end border-b border-hairline hero-stone-backdrop overflow-hidden">
+  <!-- Gotowe gniazdo na wideo z pracowni (/images/hero.mp4) z płynnym fallbackiem CSS -->
+  <video
+    class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
+    autoplay
+    muted
+    loop
+    playsinline
+    aria-hidden="true"
+  >
+    <source src="/images/hero.mp4" type="video/mp4" />
+  </video>
+
+  <!-- Subtelna warstwa rozjaśniająca dla czytelności typografii -->
+  <div
+    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-limestone via-limestone/70 to-limestone/30"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-32 md:px-10 md:pb-28">
+    <p class="mb-6 text-xs font-medium tracking-[0.22em] uppercase text-bronze">
+      {COMPANY.address.street} · {COMPANY.address.region} · {COMPANY.foundedLabel}
+    </p>
+
+    <h1 class="max-w-4xl font-serif text-5xl leading-[1.03] font-normal text-graphite sm:text-6xl md:text-7xl lg:text-[5.25rem]">
+      Rzemiosło w kamieniu naturalnym od 2004 roku.
+    </h1>
+
+    <p class="mt-8 max-w-2xl text-base leading-relaxed text-graphite-muted md:text-lg">
+      Pracownia kamieniarska Marcina Rygasa w Pasieczniku. Tworzymy trwałe nagrobki, blaty kuchenne,
+      schody oraz parapety z wyselekcjonowanych granitów z Dolnego Śląska i świata.
+    </p>
+
+    <div class="mt-10 flex flex-wrap items-center gap-4">
+      <a
+        href="#wycena"
+        class="border border-graphite bg-graphite px-8 py-4 text-sm font-medium tracking-[0.1em] uppercase text-limestone transition-colors hover:bg-bronze hover:border-bronze"
+      >
+        Oblicz wstępną wycenę
+      </a>
+      <a
+        href={COMPANY.phoneHref}
+        class="border border-graphite px-8 py-4 text-sm font-medium tracking-[0.1em] uppercase text-graphite transition-colors hover:bg-graphite hover:text-limestone"
+      >
+        Zadzwoń: {COMPANY.phone}
+      </a>
+    </div>
+  </div>
+</section>

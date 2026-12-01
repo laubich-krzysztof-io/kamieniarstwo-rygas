@@ -1,0 +1,44 @@
+---
+import { COMPANY } from '../data/company';
+
+const navLinks = [
+  { label: 'Oferta', href: '#oferta' },
+  { label: 'Granity', href: '#granity' },
+  { label: 'Realizacje', href: '#realizacje' },
+  { label: 'Wycena', href: '#wycena' },
+  { label: 'Kontakt', href: '#kontakt' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-hairline bg-limestone/95 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10">
+    <a href="#" class="group flex items-baseline gap-3 text-graphite">
+      <span class="font-serif text-xl font-medium tracking-[0.12em] uppercase">
+        {COMPANY.brandShort} <span class="text-bronze">|</span> {COMPANY.brandSubtitle}
+      </span>
+      <span class="hidden text-xs tracking-[0.14em] uppercase text-graphite-muted sm:inline">
+        {COMPANY.foundedLabel}
+      </span>
+    </a>
+
+    <nav aria-label="Nawigacja główna" class="hidden items-center gap-8 lg:flex">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm tracking-[0.08em] uppercase text-graphite-muted transition-colors hover:text-graphite"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-6">
+      <a
+        href={COMPANY.phoneHref}
+        class="border border-hairline px-4 py-2 text-sm font-medium tracking-wide text-graphite transition-colors hover:border-graphite hover:bg-graphite hover:text-limestone"
+      >
+        {COMPANY.phone}
+      </a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,107 @@
+---
+import { GRANITES } from '../data/granites';
+---
+
+<section id="granity" class="border-b border-hairline py-24">
+  <div class="mx-auto max-w-7xl px-6 md:px-10">
+    <div class="mb-16 flex flex-col justify-between gap-6 border-b border-hairline pb-10 md:flex-row md:items-end">
+      <div>
+        <p class="mb-3 text-xs font-medium tracking-[0.2em] uppercase text-bronze">
+          Wzornik kamienia naturalnego
+        </p>
+        <h2 class="font-serif text-4xl text-graphite md:text-5xl">
+          Wyselekcjonowane granity
+        </h2>
+      </div>
+      <p class="max-w-md text-base leading-relaxed text-graphite-muted">
+        Pracujemy na sprawdzonych blokach kamienia odpornych na dolnośląski klimat. Wybierz kamień, aby automatycznie uwzględnić go we wstępnej wycenie.
+      </p>
+    </div>
+
+    <div class="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+      {GRANITES.map((stone, idx) => (
+        <article class="flex flex-col border-b border-hairline pb-10">
+          <div
+            class="stone-placeholder-frame mb-6 aspect-[4/3] w-full"
+            style={`background: ${stone.textureStyle}`}
+          >
+            <img
+              src={stone.image}
+              alt={`Granit ${stone.name}`}
+              class="absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+            <div class="flex h-full w-full flex-col justify-between p-5">
+              <div class="flex items-center justify-between">
+                <span class="border border-hairline bg-limestone/90 px-2.5 py-1 text-[11px] tracking-[0.14em] uppercase text-graphite">
+                  0{idx + 1} · {stone.tone}
+                </span>
+              </div>
+              <span class="self-start border border-hairline bg-limestone/90 px-3 py-1 text-xs tracking-[0.1em] uppercase text-graphite">
+                Miejsce na zdjęcie z pracowni
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-3">
+            <h3 class="font-serif text-3xl text-graphite">{stone.name}</h3>
+            <span class="text-xs font-medium tracking-[0.12em] uppercase text-bronze">
+              {stone.priceClass}
+            </span>
+          </div>
+
+          <p class="mt-1 text-sm tracking-wide text-graphite-muted">
+            Pochodzenie: {stone.origin}
+          </p>
+
+          <p class="mt-4 text-base leading-relaxed text-graphite-muted">
+            {stone.description}
+          </p>
+
+          <ul class="mt-5 space-y-1.5 text-sm text-graphite">
+            {stone.properties.map((prop) => (
+              <li class="flex items-center gap-2.5">
+                <span class="text-bronze">·</span>
+                <span>{prop}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-7 pt-2">
+            <button
+              type="button"
+              data-select-stone={stone.id}
+              data-tone-key={stone.toneKey}
+              data-stone-name={stone.name}
+              class="w-full cursor-pointer border border-graphite px-5 py-3 text-center text-xs font-medium tracking-[0.14em] uppercase text-graphite transition-colors hover:bg-graphite hover:text-limestone"
+            >
+              Wyceń ten kamień
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-select-stone]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const stoneId = btn.dataset.stoneId ?? btn.dataset.selectStone ?? '';
+      const toneKey = btn.dataset.toneKey ?? 'light';
+      const stoneName = btn.dataset.stoneName ?? '';
+
+      window.dispatchEvent(
+        new CustomEvent('rygas:select-stone', {
+          detail: { stoneId, toneKey, stoneName },
+        })
+      );
+
+      const target = document.getElementById('wycena');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>

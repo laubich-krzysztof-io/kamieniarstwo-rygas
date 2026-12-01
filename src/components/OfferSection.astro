@@ -1,0 +1,112 @@
+---
+const pillars = [
+  {
+    number: '01',
+    title: 'Kamieniarstwo nagrobne',
+    subtitle: 'Pomniki pojedyncze, podwójne, grobowce i urnowe',
+    description:
+      'Projektujemy i wykonujemy nagrobki o klasycznych oraz nowoczesnych proporcjach. Dbamy o każdy detal: od doboru trwałego bloku granitu, przez precyzyjną obróbkę krawędzi i liternictwo, aż po profesjonalny montaż na cmentarzu.',
+    highlights: [
+      'Nagrobki pojedyncze, podwójne, urnowe oraz grobowce rodzinne',
+      'Liternictwo piaskowane, złocone i aplikacje z brązu lub stali',
+      'Demontaż starych pomników oraz kompletne prace fundamentowe',
+    ],
+    ctaLabel: 'Wyceń nagrobek',
+    ctaHref: '#wycena',
+    image: '/images/oferta-nagrobki.jpg',
+    texture:
+      'linear-gradient(145deg, #d9d5cd 0%, #c6c1b7 55%, #b8b2a6 100%)',
+  },
+  {
+    number: '02',
+    title: 'Blaty, schody i parapety',
+    subtitle: 'Kamień naturalny w architekturze domu',
+    description:
+      'Wykonujemy elementy budowlane i wykończeniowe na indywidualny wymiar. Granit gwarantuje wieloletnią odporność na zarysowania, temperaturę oraz wilgoć zarówno we wnętrzach, jak i na zewnątrz budynku.',
+    highlights: [
+      'Blaty kuchenne z wyspą, otworami pod zlew i płytę indukcyjną',
+      'Schody zewnętrzne płomieniowane (antypoślizgowe) i polerowane wewnętrzne',
+      'Parapety okienne, okładziny kominkowe oraz dokładny pomiar na miejscu',
+    ],
+    ctaLabel: 'Wyceń blaty lub schody',
+    ctaHref: '#wycena',
+    image: '/images/oferta-architektura.jpg',
+    texture:
+      'linear-gradient(145deg, #4f5053 0%, #343538 60%, #242527 100%)',
+  },
+];
+---
+
+<section id="oferta" class="border-b border-hairline py-24">
+  <div class="mx-auto max-w-7xl px-6 md:px-10">
+    <div class="mb-16 flex flex-col justify-between gap-6 border-b border-hairline pb-10 md:flex-row md:items-end">
+      <div>
+        <p class="mb-3 text-xs font-medium tracking-[0.2em] uppercase text-bronze">
+          Zakres prac
+        </p>
+        <h2 class="font-serif text-4xl text-graphite md:text-5xl">
+          Dwa filary naszej pracowni
+        </h2>
+      </div>
+      <p class="max-w-md text-base leading-relaxed text-graphite-muted">
+        Łączymy tradycyjne rzemiosło kamieniarskie z precyzją współczesnej obróbki, obsługując klientów indywidualnych w promieniu całego regionu.
+      </p>
+    </div>
+
+    <div class="grid gap-16 lg:grid-cols-2 lg:gap-12">
+      {pillars.map((pillar) => (
+        <article class="flex flex-col border-t border-hairline pt-8 lg:border-t-0 lg:pt-0">
+          <div class="stone-placeholder-frame mb-8 aspect-[16/10] w-full" style={`background: ${pillar.texture}`}>
+            <img
+              src={pillar.image}
+              alt={pillar.title}
+              class="absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+            <div class="flex h-full w-full items-end justify-between p-6">
+              <span class="border border-hairline bg-limestone/90 px-3 py-1.5 text-xs tracking-[0.14em] uppercase text-graphite">
+                Miejsce na zdjęcie z pracowni
+              </span>
+              <span class="font-serif text-2xl text-limestone/80 mix-blend-difference">
+                {pillar.number}
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-4">
+            <span class="text-xs font-medium tracking-[0.18em] uppercase text-bronze">
+              {pillar.number} · {pillar.subtitle}
+            </span>
+          </div>
+
+          <h3 class="mt-3 font-serif text-3xl text-graphite md:text-4xl">
+            {pillar.title}
+          </h3>
+
+          <p class="mt-4 text-base leading-relaxed text-graphite-muted">
+            {pillar.description}
+          </p>
+
+          <ul class="mt-6 space-y-2.5 border-t border-hairline pt-6 text-base text-graphite">
+            {pillar.highlights.map((item) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 text-xs text-bronze">—</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-8 pt-2">
+            <a
+              href={pillar.ctaHref}
+              class="inline-block border-b border-graphite pb-1 text-sm font-medium tracking-[0.12em] uppercase text-graphite transition-colors hover:border-bronze hover:text-bronze"
+            >
+              {pillar.ctaLabel} →
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
