@@ -11,7 +11,14 @@ const navLinks = [
 ---
 
 <header class="sticky top-0 z-40 border-b border-hairline bg-limestone/95 text-graphite backdrop-blur-sm">
-  <div class="mx-auto flex min-h-[72px] max-w-7xl items-stretch justify-between sm:min-h-[82px] md:min-h-[92px]">
+  <!-- Bezszwowe przedłużenie czerwonego tła do samej lewej krawędzi ekranu na szerokich monitorach -->
+  <div
+    aria-hidden="true"
+    style="background-color: #FF0000; width: max(0px, calc(50% - 36rem));"
+    class="pointer-events-none absolute inset-y-0 left-0"
+  ></div>
+
+  <div class="relative z-10 mx-auto flex min-h-[72px] max-w-7xl items-stretch justify-between sm:min-h-[82px] md:min-h-[92px]">
     <!-- Lewy czerwony blok z oryginalnym logo cięty skośnie jak piłą diamentową -->
     <a
       href="#"
@@ -27,7 +34,7 @@ const navLinks = [
     </a>
 
     <!-- Nawigacja desktopowa w oryginalnej palecie -->
-    <nav aria-label="Nawigacja główna" class="hidden items-center gap-8 px-6 lg:flex">
+    <nav aria-label="Nawigacja główna" class="hidden flex-1 items-center justify-center gap-8 px-6 lg:flex">
       {navLinks.map((link) => (
         <a
           href={link.href}
@@ -39,7 +46,7 @@ const navLinks = [
     </nav>
 
     <!-- Prawa strefa akcji: pulsująca wizytówka telefonu + menu mobilne -->
-    <div class="relative flex items-center gap-3 py-3 pr-4 sm:pr-6 md:py-4 md:pr-10">
+    <div class="relative flex items-center gap-3 py-3 pr-4 pl-4 sm:pr-6 md:py-4 md:pr-10">
       <button
         type="button"
         id="nav-callback-toggle"
@@ -126,12 +133,12 @@ const navLinks = [
     </div>
   </nav>
 
-  <!-- Subtelny wskaźnik postępu czytania -->
+  <!-- Subtelny wskaźnik postępu czytania (pozycjonowany absolutnie, bez wypychania wysokości) -->
   <div
     id="scroll-progress-bar"
     aria-hidden="true"
     style="background-color: #FF0000;"
-    class="h-[2px] w-full origin-left scale-x-0 transition-transform duration-75"
+    class="pointer-events-none absolute bottom-0 left-0 z-20 h-[2px] w-full origin-left scale-x-0 transition-transform duration-75"
   ></div>
 </header>
 
