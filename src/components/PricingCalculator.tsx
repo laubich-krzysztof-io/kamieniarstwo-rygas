@@ -424,9 +424,18 @@ export default function PricingCalculator() {
                 )}
 
                 <div className="space-y-3">
-                  <p className="text-xs font-medium tracking-[0.16em] uppercase text-bronze">
-                    Klasa kolorystyczna granitu
-                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-medium tracking-[0.16em] uppercase text-bronze">
+                      Klasa kolorystyczna granitu
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new CustomEvent('rygas:open-advisor'))}
+                      className="cursor-pointer text-xs tracking-[0.12em] uppercase text-graphite-muted underline hover:text-bronze"
+                    >
+                      Porównaj kamienie z Doradcą AI →
+                    </button>
+                  </div>
                   <div className="grid gap-3 sm:grid-cols-2">
                     {(Object.keys(STONE_TONE_MULTIPLIERS) as StoneSelectionKey[]).map((key) => {
                       const item = STONE_TONE_MULTIPLIERS[key];

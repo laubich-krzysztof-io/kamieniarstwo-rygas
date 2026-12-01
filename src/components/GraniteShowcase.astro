@@ -46,21 +46,31 @@ import { GRANITES } from '../data/granites';
             {stone.description}
           </p>
 
-          <div class="mt-6 flex items-center justify-between gap-4">
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
             <span class="text-xs tracking-[0.14em] uppercase text-bronze">
               {stone.priceClass}
             </span>
 
-            <button
-              type="button"
-              data-select-stone={stone.id}
-              data-tone-key={stone.toneKey}
-              data-stone-name={stone.name}
-              class="editorial-link cursor-pointer text-xs font-medium tracking-[0.16em] uppercase text-graphite transition-colors hover:text-bronze"
-            >
-              <span>Wyceń ten kamień</span>
-              <span aria-hidden="true">→</span>
-            </button>
+            <div class="flex flex-wrap items-center gap-6">
+              <button
+                type="button"
+                data-ask-stone={stone.name}
+                class="cursor-pointer text-xs tracking-[0.12em] uppercase text-graphite-muted transition-colors hover:text-bronze"
+              >
+                Zapytaj Doradcę
+              </button>
+
+              <button
+                type="button"
+                data-select-stone={stone.id}
+                data-tone-key={stone.toneKey}
+                data-stone-name={stone.name}
+                class="editorial-link cursor-pointer text-xs font-medium tracking-[0.16em] uppercase text-graphite transition-colors hover:text-bronze"
+              >
+                <span>Wyceń ten kamień</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
           </div>
         </article>
       ))}
@@ -85,6 +95,17 @@ import { GRANITES } from '../data/granites';
       if (target) {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-ask-stone]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const stoneName = btn.dataset.askStone ?? '';
+      window.dispatchEvent(
+        new CustomEvent('rygas:ask-about-stone', {
+          detail: { stoneName },
+        })
+      );
     });
   });
 </script>
