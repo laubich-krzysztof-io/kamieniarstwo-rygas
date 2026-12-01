@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import AiAdvisorPanel from './AiAdvisorPanel';
 import { COMPANY } from '../data/company';
 import {
   GALLERY_ITEMS,
@@ -517,32 +518,22 @@ export default function PricingCalculator() {
                   </div>
                 </div>
 
-                {/* Slot pod jutrzejsze podpięcie Doradcy AI (Poziom 2) */}
-                <div
-                  data-ai-advisor-slot="poziom-2"
-                  className="flex flex-col justify-between gap-4 border border-hairline bg-limestone p-6 sm:flex-row sm:items-center"
-                >
-                  <div>
-                    <p className="text-xs font-medium tracking-[0.16em] uppercase text-bronze">
-                      Moduł przygotowany · Poziom 2
-                    </p>
-                    <h4 className="mt-1 font-serif text-2xl text-graphite">
-                      Doradca AI ds. doboru kamienia i wymiarów
-                    </h4>
-                    <p className="mt-1 text-sm text-graphite-muted">
-                      Miejsce zarezerwowane na interaktywną konsultację z asystentem pracowni.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    id="ai-advisor-trigger"
-                    disabled
-                    title="Moduł zostanie aktywowany w kolejnym etapie"
-                    className="shrink-0 cursor-not-allowed border border-hairline px-5 py-3 text-xs font-medium tracking-[0.14em] uppercase text-graphite-muted opacity-75"
-                  >
-                    Doradca AI (wkrótce)
-                  </button>
-                </div>
+                {/* Doradca AI (Claude API) */}
+                <AiAdvisorPanel
+                  context={{
+                    category,
+                    categoryLabel: CATEGORY_LABELS[category],
+                    sizeLabel: currentSize.label,
+                    style,
+                    stoneLabel: STONE_TONE_MULTIPLIERS[tone].label,
+                    selectedStoneName,
+                    addons: availableAddons
+                      .filter((a) => selectedAddons.includes(a.id))
+                      .map((a) => a.label),
+                    priceMin: priceRange.min,
+                    priceMax: priceRange.max,
+                  }}
+                />
 
                 {/* Formularz kontaktowy (tryb demo) */}
                 <div className="border-t border-hairline pt-8">
