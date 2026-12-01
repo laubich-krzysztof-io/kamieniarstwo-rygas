@@ -1,230 +1,515 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { COMPANY } from '../data/company';
-
-const navLinks = [
-  { num: '01', label: 'Oferta', href: '#propozycje' },
-  { num: '02', label: 'Granity', href: '#propozycje' },
-  { num: '03', label: 'Realizacje', href: '#propozycje' },
-  { num: '04', label: 'Wycena', href: '#propozycje' },
-  { num: '05', label: 'Kontakt', href: '#propozycje' },
-];
+import { GRANITES } from '../data/granites';
 ---
 
-<Layout title="4 kreatywne warianty Pomysłu 03 — RYGAS">
+<Layout title="5 sprzedażowych navbarów z efektem WOW — RYGAS">
+  <style>
+    @keyframes sheenSweep {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      45%, 100% { transform: translateX(260%) skewX(-22deg); }
+    }
+    .btn-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-sheen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      animation: sheenSweep 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .rygas-ticker {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 26s linear infinite;
+    }
+    .rygas-ticker:hover {
+      animation-play-state: paused;
+    }
+    .diag-cut-left {
+      clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%);
+    }
+    .sliding-nav-bar {
+      position: relative;
+    }
+    .sliding-pill {
+      position: absolute;
+      bottom: 0;
+      height: 100%;
+      background-color: #000000;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 0;
+    }
+    .mega-enter {
+      animation: megaDrop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes megaDrop {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
   <div class="min-h-screen bg-limestone text-graphite">
-    <!-- PODGLĄD NA ŻYWO NAD WIDEO KAMIENIA -->
+    <!-- AKTYWNY, INTERAKTYWNY NAVBAR Z BAJEREM NAD WIDEO HERO -->
     <div id="live-nav-wrapper" class="sticky top-0 z-50">
-      <!-- LIVE 03-A: Szwajcarski Monolit (Wyśrodkowane Logo + Czarny Górny Pas + Pełnowysokościowy Blok CTA) -->
-      <header data-live-nav="A" class="text-white">
-        <div
-          style="background-color: #000000;"
-          class="hidden px-6 py-2 text-[11px] tracking-[0.14em] uppercase text-white/75 md:block md:px-10"
-        >
-          <div class="mx-auto grid max-w-7xl grid-cols-3 items-center">
-            <span>{COMPANY.address.street}, {COMPANY.address.commune}</span>
-            <span class="flex items-center justify-center gap-2 text-white">
-              <span style="background-color: #FF0000;" class="inline-block h-1.5 w-1.5"></span>
-              <span>Kamieniarstwo {COMPANY.foundedLabel}</span>
+
+      <!-- ==================== BAJER 01: MEGA-MENU Z PRÓBKAMI GRANITÓW ==================== -->
+      <header data-live-nav="1" class="relative text-white">
+        <div style="background-color: #000000;" class="px-6 py-2 text-[11px] tracking-[0.14em] uppercase text-white/80 md:px-10">
+          <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+            <span class="flex items-center gap-2.5">
+              <span style="background-color: #FF0000;" class="inline-block h-2 w-2 animate-pulse"></span>
+              <span>Bezpłatny pomiar na miejscu w 48h · 22 lata doświadczenia ({COMPANY.foundedLabel})</span>
             </span>
-            <span class="text-right">
-              Godziny: {COMPANY.hours} ·{' '}
-              <a href={COMPANY.phoneHref} class="tabular-nums font-semibold text-white">
-                {COMPANY.phone}
-              </a>
-            </span>
+            <a href={COMPANY.phoneHref} class="tabular-nums font-bold text-white hover:text-[#FF0000]">
+              Bezpośrednio do pracowni: {COMPANY.phone}
+            </a>
           </div>
         </div>
+
         <div style="background-color: #FF0000; border-bottom: 2px solid #000000;">
-          <div class="mx-auto grid max-w-7xl grid-cols-2 items-stretch pl-6 md:pl-10 lg:grid-cols-12">
-            <nav class="hidden items-center gap-7 py-3 lg:col-span-4 lg:flex">
-              {navLinks.slice(0, 3).map((link) => (
-                <a href={link.href} class="flex items-baseline gap-1.5 text-xs font-semibold tracking-[0.12em] uppercase text-white transition-colors hover:text-black">
-                  <span class="text-[10px] font-bold text-black">{link.num}</span>
-                  <span>{link.label}</span>
+          <div class="mx-auto flex max-w-7xl items-stretch justify-between px-6 md:px-10">
+            <a href="#" class="flex items-center py-2.5 pr-6">
+              <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-10 w-auto object-contain md:h-11" />
+            </a>
+
+            <nav class="hidden items-stretch lg:flex">
+              <button
+                type="button"
+                id="mega-trigger-1"
+                aria-expanded="false"
+                class="flex cursor-pointer items-center gap-2 px-5 text-xs font-bold tracking-[0.14em] uppercase text-white transition-colors hover:bg-black"
+              >
+                <span>Oferta i Granity</span>
+                <span id="mega-arrow-1" class="text-[10px] transition-transform duration-200">▼</span>
+              </button>
+              <a href="#propozycje" class="flex items-center px-5 text-xs font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:bg-black">
+                Realizacje
+              </a>
+              <a href="#propozycje" class="flex items-center px-5 text-xs font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:bg-black">
+                Kontakt
+              </a>
+            </nav>
+
+            <div class="flex items-center gap-3 py-2">
+              <button
+                type="button"
+                id="mega-trigger-mobile-1"
+                class="cursor-pointer border border-black bg-black px-3 py-2 text-[11px] font-bold uppercase text-white lg:hidden"
+              >
+                Granity ▼
+              </button>
+              <a
+                href="#propozycje"
+                style="background-color: #000000;"
+                class="btn-sheen px-5 py-2.5 text-xs font-bold tracking-[0.14em] uppercase text-white transition-colors hover:bg-white hover:text-black"
+              >
+                Wycena w 30 sek →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rozwijane Mega-Menu z prawdziwymi próbkami 6 granitów i cenami startowymi -->
+        <div
+          id="mega-panel-1"
+          style="background-color: #0B0B0B; border-bottom: 3px solid #FF0000;"
+          class="mega-enter hidden text-white"
+        >
+          <div class="mx-auto grid max-w-7xl gap-8 px-6 py-8 md:px-10 lg:grid-cols-12">
+            <div class="space-y-4 lg:col-span-4 lg:border-r lg:border-white/15 lg:pr-8">
+              <p style="color: #FF0000;" class="text-[11px] font-bold tracking-[0.2em] uppercase">
+                Główna oferta · Pasiecznik 2
+              </p>
+              <div class="space-y-3">
+                <a href="#propozycje" class="group block border border-white/15 p-3.5 transition-colors hover:border-[#FF0000] hover:bg-white/5">
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-serif text-xl text-white">Nagrobki i grobowce</span>
+                    <span style="color: #FF0000;" class="text-xs font-bold">od 3 200 zł</span>
+                  </div>
+                  <p class="mt-1 text-xs text-white/60">Pojedyncze, podwójne, urnowe, liternictwo i montaż.</p>
+                </a>
+                <a href="#propozycje" class="group block border border-white/15 p-3.5 transition-colors hover:border-[#FF0000] hover:bg-white/5">
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-serif text-xl text-white">Blaty kuchenne z granitu</span>
+                    <span style="color: #FF0000;" class="text-xs font-bold">od 950 zł/mb</span>
+                  </div>
+                  <p class="mt-1 text-xs text-white/60">Otwory pod zlew podwieszany, płytę i pomiar na miejscu.</p>
+                </a>
+                <a href="#propozycje" class="group block border border-white/15 p-3.5 transition-colors hover:border-[#FF0000] hover:bg-white/5">
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-serif text-xl text-white">Schody i parapety</span>
+                    <span style="color: #FF0000;" class="text-xs font-bold">od 270 zł/szt.</span>
+                  </div>
+                  <p class="mt-1 text-xs text-white/60">Płomieniowane antypoślizgowe i polerowane.</p>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-8">
+              <div class="mb-4 flex items-center justify-between">
+                <p class="text-[11px] font-bold tracking-[0.2em] uppercase text-white/60">
+                  Kliknij płytę z naszego placu, aby wycenić
+                </p>
+                <span class="text-xs text-white/50">6 wyselekcjonowanych granitów</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {GRANITES.map((stone) => (
+                  <a
+                    href="#propozycje"
+                    class="group flex items-center gap-3 border border-white/15 bg-white/[0.03] p-2.5 transition-all hover:border-[#FF0000] hover:bg-white/10"
+                  >
+                    <span
+                      class="h-12 w-12 shrink-0 border border-white/20 transition-transform duration-300 group-hover:scale-105"
+                      style={`background: ${stone.textureStyle}`}
+                    ></span>
+                    <span class="min-w-0">
+                      <span class="block truncate font-serif text-lg text-white">{stone.name}</span>
+                      <span class="block text-[10px] tracking-[0.12em] uppercase text-white/55">
+                        {stone.tone} · {stone.origin.split(' · ')[0]}
+                      </span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== BAJER 02: INSTANT QUOTE DROP-BAR + ŚLIZGAJĄCY SIĘ HOVER ==================== -->
+      <header data-live-nav="2" class="relative hidden text-white">
+        <div style="background-color: #000000;" class="px-6 py-1.5 text-[11px] tracking-[0.14em] uppercase text-white/75 md:px-10">
+          <div class="mx-auto flex max-w-7xl items-center justify-between">
+            <span>{COMPANY.address.street} · Dolny Śląsk · {COMPANY.foundedLabel}</span>
+            <a href={COMPANY.phoneHref} class="tabular-nums font-bold text-white">Tel. {COMPANY.phone}</a>
+          </div>
+        </div>
+
+        <div style="background-color: #FF0000; border-bottom: 2px solid #000000;">
+          <div class="mx-auto flex max-w-7xl items-stretch justify-between px-6 md:px-10">
+            <a href="#" class="flex items-center py-2.5 pr-6">
+              <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-10 w-auto object-contain" />
+            </a>
+
+            <!-- Ślizgający się czarny kursor pod linkami -->
+            <nav id="sliding-nav-2" class="sliding-nav-bar hidden items-stretch lg:flex">
+              <div id="sliding-pill-2" class="sliding-pill"></div>
+              {['Oferta', 'Granity', 'Realizacje', 'Kontakt'].map((label) => (
+                <a
+                  href="#propozycje"
+                  data-slide-item
+                  class="relative z-10 flex items-center px-6 text-xs font-bold tracking-[0.14em] uppercase text-white"
+                >
+                  {label}
                 </a>
               ))}
             </nav>
 
-            <div class="flex items-center py-2 lg:col-span-4 lg:justify-center">
-              <a href="#" class="inline-block">
-                <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-10 w-auto object-contain md:h-11" />
-              </a>
+            <div class="flex items-center py-2">
+              <button
+                type="button"
+                id="quick-calc-toggle"
+                aria-expanded="false"
+                style="background-color: #000000;"
+                class="btn-sheen flex cursor-pointer items-center gap-2.5 px-5 py-2.5 text-xs font-bold tracking-[0.14em] uppercase text-white transition-colors hover:bg-white hover:text-black"
+              >
+                <span style="background-color: #FF0000;" class="inline-block h-2 w-2"></span>
+                <span>Szybka wycena w pasku ▼</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interaktywny MINI-KALKULATOR wysuwany wprost z navbaru! -->
+        <div
+          id="quick-calc-bar"
+          style="background-color: #0A0A0A; border-bottom: 3px solid #FF0000;"
+          class="mega-enter hidden text-white"
+        >
+          <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-6 py-5 md:px-10">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-white/55">1. Co wyceniamy:</span>
+              <button type="button" data-qcat="nagrobek" class="qcat-btn cursor-pointer border border-[#FF0000] bg-[#FF0000] px-3.5 py-2 text-xs font-bold uppercase text-white">Nagrobek</button>
+              <button type="button" data-qcat="blat" class="qcat-btn cursor-pointer border border-white/25 px-3.5 py-2 text-xs font-semibold uppercase text-white/80 hover:border-white">Blat kuchenny</button>
+              <button type="button" data-qcat="schody" class="qcat-btn cursor-pointer border border-white/25 px-3.5 py-2 text-xs font-semibold uppercase text-white/80 hover:border-white">Schody</button>
             </div>
 
-            <div class="flex items-stretch justify-end gap-6 lg:col-span-4">
-              <a href="#propozycje" class="hidden items-center gap-1.5 text-xs font-semibold tracking-[0.12em] uppercase text-white transition-colors hover:text-black lg:flex">
-                <span class="text-[10px] font-bold text-black">05</span>
-                <span>Kontakt</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-white/55">2. Kamień:</span>
+              <button type="button" data-qtone="1.0" class="qtone-btn cursor-pointer border border-white bg-white px-3 py-2 text-xs font-bold uppercase text-black">Jasny</button>
+              <button type="button" data-qtone="1.2" class="qtone-btn cursor-pointer border border-white/25 px-3 py-2 text-xs font-semibold uppercase text-white/80 hover:border-white">Średni</button>
+              <button type="button" data-qtone="1.4" class="qtone-btn cursor-pointer border border-white/25 px-3 py-2 text-xs font-semibold uppercase text-white/80 hover:border-white">Ciemny</button>
+            </div>
+
+            <div class="flex items-center gap-5 border-l border-white/15 pl-5">
+              <div>
+                <span class="block text-[10px] tracking-[0.16em] uppercase text-white/55">Szacunkowo brutto</span>
+                <span id="quick-calc-result" class="tabular-nums font-serif text-2xl text-white">4 300 – 5 300 zł</span>
+              </div>
+              <a
+                href={COMPANY.phoneHref}
+                style="background-color: #FF0000;"
+                class="px-4 py-2.5 text-xs font-bold tracking-[0.12em] uppercase text-white hover:bg-white hover:text-black"
+              >
+                Zadzwoń →
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== BAJER 03: SKOŚNE CIĘCIE GRANITOWE + WIZYTÓWKA „ODDZWANIAMY” ==================== -->
+      <header data-live-nav="3" class="relative hidden text-white" style="background-color: #0A0A0A; border-bottom: 2px solid #FF0000;">
+        <div class="mx-auto flex max-w-7xl items-stretch justify-between">
+          <!-- Skośnie ścięty czerwony blok jak cięcie diamentową piłą -->
+          <div style="background-color: #FF0000;" class="diag-cut-left flex shrink-0 items-center py-2.5 pr-12 pl-6 md:pr-16 md:pl-10">
+            <a href="#" class="inline-block">
+              <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-10 w-auto object-contain md:h-11" />
+            </a>
+          </div>
+
+          <nav class="hidden items-center gap-7 px-4 lg:flex">
+            {['Oferta', 'Granity', 'Realizacje', 'Wycena', 'Kontakt'].map((label) => (
+              <a
+                href="#propozycje"
+                class="relative py-2 text-xs font-semibold tracking-[0.14em] uppercase text-white/85 transition-colors hover:text-white after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#FF0000] after:transition-transform hover:after:scale-x-100"
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+
+          <div class="relative flex items-center gap-3 pr-6 md:pr-10">
+            <button
+              type="button"
+              id="callback-toggle-3"
+              aria-expanded="false"
+              style="border: 1px solid #FF0000;"
+              class="flex cursor-pointer items-center gap-2.5 bg-black px-4 py-2.5 text-xs font-bold tracking-[0.12em] uppercase text-white transition-colors hover:bg-[#FF0000]"
+            >
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="absolute inline-flex h-full w-full animate-ping bg-[#FF0000] opacity-75"></span>
+                <span class="relative inline-flex h-2.5 w-2.5 bg-[#FF0000]"></span>
+              </span>
+              <span class="tabular-nums">{COMPANY.phone} ▾</span>
+            </button>
+
+            <!-- Wysuwana karta sprzedażowa kontaktu + pomiaru -->
+            <div
+              id="callback-card-3"
+              style="background-color: #0D0D0D; border: 1px solid #FF0000;"
+              class="mega-enter absolute top-full right-6 mt-2 hidden w-80 p-5 text-left text-white shadow-2xl md:right-10"
+            >
+              <p style="color: #FF0000;" class="text-[10px] font-bold tracking-[0.18em] uppercase">
+                Bezpośredni kontakt z pracownią
+              </p>
+              <p class="mt-1 font-serif text-2xl text-white">{COMPANY.fullName}</p>
+              <p class="mt-1 text-xs leading-relaxed text-white/65">
+                {COMPANY.address.full}. Pomiar na cmentarzu lub budowie w promieniu Jeleniej Góry, Lwówka i Gryfowa jest bezpłatny.
+              </p>
+              <div class="mt-4 flex flex-col gap-2">
+                <a
+                  href={COMPANY.phoneHref}
+                  style="background-color: #FF0000;"
+                  class="py-2.5 text-center text-xs font-bold tracking-[0.14em] uppercase text-white hover:bg-white hover:text-black"
+                >
+                  Połącz teraz: {COMPANY.phone}
+                </a>
+                <button
+                  type="button"
+                  id="copy-phone-btn-3"
+                  class="cursor-pointer border border-white/25 py-2 text-center text-[11px] font-semibold tracking-[0.14em] uppercase text-white/85 hover:border-white hover:text-white"
+                >
+                  Kopiuj numer telefonu
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== BAJER 04: SUB-BAR SPRZEDAŻOWY Z CENAMI + SHEEN CTA ==================== -->
+      <header data-live-nav="4" class="relative hidden text-white">
+        <div style="background-color: #FF0000;">
+          <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2.5 md:px-10">
+            <a href="#" class="inline-block">
+              <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-10 w-auto object-contain md:h-11" />
+            </a>
+
+            <nav class="hidden items-center gap-8 lg:flex">
+              {['Oferta', 'Granity', 'Realizacje', 'Kontakt'].map((label) => (
+                <a href="#propozycje" class="text-xs font-bold tracking-[0.14em] uppercase text-white transition-colors hover:text-black">
+                  {label}
+                </a>
+              ))}
+            </nav>
+
+            <div class="flex items-center gap-3">
+              <a href={COMPANY.phoneHref} class="tabular-nums hidden text-xs font-bold tracking-[0.1em] text-white hover:text-black sm:inline">
+                {COMPANY.phone}
               </a>
               <a
                 href="#propozycje"
                 style="background-color: #000000;"
-                class="flex items-center px-6 text-xs font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:bg-white hover:text-black md:px-7"
+                class="btn-sheen px-5 py-2.5 text-xs font-bold tracking-[0.14em] uppercase text-white transition-colors hover:bg-white hover:text-black"
               >
-                Oblicz wycenę →
+                Bezpłatna wycena →
               </a>
             </div>
           </div>
         </div>
-      </header>
 
-      <!-- LIVE 03-B: Architektoniczny Przekrój (Logo obejmuje oba pasy od góry do dołu) -->
-      <header data-live-nav="B" class="hidden text-white" style="border-bottom: 2px solid #000000; background-color: #FF0000;">
-        <div class="mx-auto flex max-w-7xl items-stretch">
-          <!-- Lewa kolumna: czerwony blok logo sięgający przez oba poziomy -->
-          <a
-            href="#"
-            style="background-color: #FF0000; border-right: 2px solid #000000;"
-            class="flex shrink-0 items-center px-6 py-3 md:px-8"
-          >
-            <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-11 w-auto object-contain md:h-12" />
-          </a>
-
-          <!-- Prawa strona: podzielona poziomo na czarną górę i czerwony dół -->
-          <div class="flex flex-1 flex-col">
-            <div
-              style="background-color: #000000;"
-              class="hidden items-center justify-between px-6 py-1.5 text-[11px] tracking-[0.14em] uppercase text-white/75 md:flex md:px-8"
-            >
-              <span>{COMPANY.address.street} · {COMPANY.address.commune} · {COMPANY.foundedLabel}</span>
-              <div class="flex items-center gap-6">
-                <span>{COMPANY.hours}</span>
-                <a href={COMPANY.phoneHref} class="tabular-nums font-semibold text-white">Tel. {COMPANY.phone}</a>
-              </div>
+        <!-- Dolny czarny pasek szybkiego wyboru produktów z cenami (natychmiastowa sprzedaż!) -->
+        <div style="background-color: #0D0D0D; border-bottom: 1px solid #262626;" class="overflow-x-auto">
+          <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 whitespace-nowrap px-6 py-2 text-[11px] md:px-10">
+            <div class="flex items-center gap-3">
+              <span style="color: #FF0000;" class="font-bold tracking-[0.16em] uppercase">Szybki wybór:</span>
+              <a href="#propozycje" class="border border-white/15 px-3 py-1 text-white/85 transition-colors hover:border-[#FF0000] hover:bg-[#FF0000] hover:text-white">
+                Nagrobek pojedynczy · od 4 800 zł
+              </a>
+              <a href="#propozycje" class="border border-white/15 px-3 py-1 text-white/85 transition-colors hover:border-[#FF0000] hover:bg-[#FF0000] hover:text-white">
+                Podwójny · od 7 600 zł
+              </a>
+              <a href="#propozycje" class="border border-white/15 px-3 py-1 text-white/85 transition-colors hover:border-[#FF0000] hover:bg-[#FF0000] hover:text-white">
+                Blat kuchenny · od 950 zł/mb
+              </a>
+              <a href="#propozycje" class="border border-white/15 px-3 py-1 text-white/85 transition-colors hover:border-[#FF0000] hover:bg-[#FF0000] hover:text-white">
+                Schody · od 270 zł/szt.
+              </a>
             </div>
-
-            <div
-              style="background-color: #FF0000;"
-              class="flex flex-1 items-center justify-between px-6 py-2.5 md:px-8"
-            >
-              <nav class="hidden items-center gap-7 lg:flex">
-                {navLinks.slice(0, 4).map((link) => (
-                  <a href={link.href} class="text-xs font-semibold tracking-[0.13em] uppercase text-white transition-colors hover:text-black">
-                    {link.label}
-                  </a>
-                ))}
-                <a href="#propozycje" class="text-xs font-semibold tracking-[0.13em] uppercase text-white transition-colors hover:text-black">
-                  Kontakt
-                </a>
-              </nav>
-
-              <div class="ml-auto flex items-center gap-4">
-                <a href={COMPANY.phoneHref} class="tabular-nums text-xs font-semibold text-white md:hidden">
-                  {COMPANY.phone}
-                </a>
-                <a
-                  href="#propozycje"
-                  style="background-color: #000000;"
-                  class="px-5 py-2 text-xs font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:bg-white hover:text-black"
-                >
-                  Wstępna wycena →
-                </a>
-              </div>
-            </div>
+            <span class="hidden text-white/50 xl:inline">Pasiecznik 2 · od 2004 r.</span>
           </div>
         </div>
       </header>
 
-      <!-- LIVE 03-C: Czarny Pas z Regionem i Doradcą AI + Czerwona Belka z Ukośnikami i Białym Przyciskiem CTA -->
-      <header data-live-nav="C" class="hidden text-white">
-        <div
-          style="background-color: #0D0D0D; border-bottom: 1px solid #222222;"
-          class="hidden px-6 py-2 text-[11px] tracking-[0.13em] uppercase text-white/70 md:block md:px-10"
-        >
-          <div class="mx-auto flex max-w-7xl items-center justify-between">
-            <span>Pasiecznik · Lubomierz · Gryfów Śl. · Jelenia Góra</span>
-            <div class="flex items-center gap-6">
-              <span class="flex items-center gap-2 text-white">
-                <span style="background-color: #FF0000;" class="inline-block h-2 w-2"></span>
-                <span>Doradca AI dostępny</span>
-              </span>
-              <a href={COMPANY.phoneHref} class="tabular-nums font-semibold text-white">
-                {COMPANY.phone}
-              </a>
-            </div>
+      <!-- ==================== BAJER 05: LIVE TICKER REALIZACJI + FULLSCREEN SHOWROOM MENU ==================== -->
+      <header data-live-nav="5" class="relative hidden text-white">
+        <!-- Płynący czarny ticker z miejscowościami i zaufaniem -->
+        <div style="background-color: #000000;" class="overflow-hidden border-b border-white/10 py-1.5 text-[11px] tracking-[0.16em] uppercase text-white/80">
+          <div class="rygas-ticker">
+            <span class="px-6">★ Kamieniarstwo Marcin Rygas od 2004 r.</span>
+            <span style="color: #FF0000;">●</span>
+            <span class="px-6">Realizacje: Pasiecznik · Lubomierz · Gryfów Śląski · Lwówek Śląski · Jelenia Góra · Świeradów-Zdrój</span>
+            <span style="color: #FF0000;">●</span>
+            <span class="px-6">Bezpłatny pomiar na miejscu i bezpośredni montaż</span>
+            <span style="color: #FF0000;">●</span>
+            <span class="px-6">★ Kamieniarstwo Marcin Rygas od 2004 r.</span>
+            <span style="color: #FF0000;">●</span>
+            <span class="px-6">Realizacje: Pasiecznik · Lubomierz · Gryfów Śląski · Lwówek Śląski · Jelenia Góra · Świeradów-Zdrój</span>
+            <span style="color: #FF0000;">●</span>
+            <span class="px-6">Bezpłatny pomiar na miejscu i bezpośredni montaż</span>
           </div>
         </div>
 
         <div style="background-color: #FF0000; border-bottom: 2px solid #000000;">
           <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2.5 md:px-10">
             <a href="#" class="inline-block">
-              <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-10 w-auto object-contain" />
+              <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-10 w-auto object-contain md:h-11" />
             </a>
 
-            <nav class="hidden items-center gap-4 lg:flex">
-              {navLinks.map((link, idx) => (
-                <>
-                  {idx > 0 && <span class="text-xs font-bold text-black/45">/</span>}
-                  <a href={link.href} class="text-xs font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:text-black">
-                    {link.label}
-                  </a>
-                </>
-              ))}
-            </nav>
-
-            <a
-              href="#propozycje"
-              style="background-color: #FFFFFF; color: #000000; border: 1px solid #000000;"
-              class="px-5 py-2.5 text-xs font-bold tracking-[0.14em] uppercase transition-colors hover:bg-black hover:text-white"
-            >
-              Wycena online →
-            </a>
-          </div>
-        </div>
-      </header>
-
-      <!-- LIVE 03-D: Czarny Pasek z Kwotą Startową + Czerwona Siatka z Zakładkowym Hoverem -->
-      <header data-live-nav="D" class="hidden text-white">
-        <div
-          style="background-color: #000000;"
-          class="hidden px-6 py-2 text-[11px] tracking-[0.14em] uppercase text-white/75 md:block md:px-10"
-        >
-          <div class="mx-auto flex max-w-7xl items-center justify-between">
-            <span>{COMPANY.fullName} · {COMPANY.address.street} ({COMPANY.foundedLabel})</span>
-            <div class="flex items-center gap-6">
-              <span class="text-white/90">Nagrobki od <strong class="text-white">3 200 zł</strong> · Blaty od <strong class="text-white">950 zł/mb</strong></span>
-              <a href={COMPANY.phoneHref} class="tabular-nums font-semibold text-white">
-                {COMPANY.phone}
+            <div class="flex items-center gap-4">
+              <a href={COMPANY.phoneHref} class="tabular-nums hidden text-xs font-bold tracking-[0.12em] text-white hover:text-black sm:inline">
+                Tel. {COMPANY.phone}
               </a>
-            </div>
-          </div>
-        </div>
-
-        <div style="background-color: #FF0000; border-bottom: 2px solid #000000;">
-          <div class="mx-auto flex max-w-7xl items-stretch justify-between px-6 md:px-10">
-            <a href="#" class="flex items-center py-2.5 pr-8">
-              <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-10 w-auto object-contain" />
-            </a>
-
-            <nav class="hidden flex-1 items-stretch justify-center lg:flex">
-              {navLinks.map((link) => (
-                <a
-                  href={link.href}
-                  class="flex items-center border-t-[3px] border-transparent px-5 text-xs font-semibold tracking-[0.14em] uppercase text-white transition-all hover:border-black hover:bg-black/15"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-
-            <div class="flex items-center py-2">
-              <a
-                href="#propozycje"
+              <button
+                type="button"
+                id="fullscreen-menu-open"
                 style="background-color: #000000;"
-                class="flex items-center gap-2 px-5 py-2.5 text-xs font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:bg-white hover:text-black"
+                class="btn-sheen flex cursor-pointer items-center gap-3 px-5 py-2.5 text-xs font-bold tracking-[0.16em] uppercase text-white transition-colors hover:bg-white hover:text-black"
               >
-                <span>Oblicz wycenę</span>
-                <span>↗</span>
-              </a>
+                <span>Odkryj pracownię</span>
+                <span>☰</span>
+              </button>
             </div>
           </div>
         </div>
       </header>
     </div>
 
+    <!-- FULLSCREEN SHOWROOM OVERLAY DLA BAJERU 05 -->
+    <div
+      id="fullscreen-menu-overlay"
+      style="background-color: #090909;"
+      class="fixed inset-0 z-[60] hidden flex-col justify-between overflow-y-auto p-6 text-white md:p-12"
+    >
+      <div class="mx-auto flex w-full max-w-7xl items-center justify-between border-b border-white/15 pb-6">
+        <span style="background-color: #FF0000;" class="inline-block px-3 py-1">
+          <img src="/images/logo-rygas-clean.png" alt="RYGAS" class="h-9 w-auto object-contain" />
+        </span>
+        <button
+          type="button"
+          id="fullscreen-menu-close"
+          style="border: 1px solid #FF0000;"
+          class="cursor-pointer px-5 py-2.5 text-xs font-bold tracking-[0.16em] uppercase text-white hover:bg-[#FF0000]"
+        >
+          Zamknij ×
+        </button>
+      </div>
+
+      <div class="mx-auto my-10 grid w-full max-w-7xl gap-12 lg:grid-cols-12">
+        <div class="space-y-4 lg:col-span-7">
+          {[
+            { num: '01', name: 'Kamieniarstwo nagrobne & blaty', sub: 'Oferta pracowni' },
+            { num: '02', name: 'Wzornik 6 granitów', sub: 'Poler · Satyna · Płomieniowanie' },
+            { num: '03', name: 'Realizacje z Dolnego Śląska', sub: 'Lubomierz · Jelenia Góra · Gryfów Śl.' },
+            { num: '04', name: 'Kreator wstępnej wyceny', sub: 'Widełki brutto w 4 krokach' },
+            { num: '05', name: 'Kontakt i dojazd do Pasiecznika', sub: 'Pasiecznik 2 · Ustalamy telefonicznie' },
+          ].map((item) => (
+            <a
+              href="#propozycje"
+              class="fullscreen-close-link group flex items-baseline justify-between border-b border-white/10 pb-4 transition-colors hover:border-[#FF0000]"
+            >
+              <span class="flex items-baseline gap-5">
+                <span style="color: #FF0000;" class="text-xs font-bold tracking-[0.18em]">{item.num}</span>
+                <span class="font-serif text-3xl text-white transition-transform duration-200 group-hover:translate-x-2 md:text-5xl">
+                  {item.name}
+                </span>
+              </span>
+              <span class="hidden text-xs tracking-[0.12em] uppercase text-white/50 sm:inline">{item.sub}</span>
+            </a>
+          ))}
+        </div>
+
+        <div class="flex flex-col justify-between border border-white/15 bg-white/[0.03] p-8 lg:col-span-5">
+          <div>
+            <p style="color: #FF0000;" class="text-xs font-bold tracking-[0.2em] uppercase">
+              Szybka ścieżka dla klienta
+            </p>
+            <p class="mt-4 font-serif text-4xl text-white">
+              Masz pytania o kamień lub termin?
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-white/65">
+              Zadzwoń bezpośrednio do Marcina Rygasa lub przetestuj nasz kalkulator online z Doradcą AI.
+            </p>
+          </div>
+          <div class="mt-8 space-y-3">
+            <a
+              href={COMPANY.phoneHref}
+              style="background-color: #FF0000;"
+              class="tabular-nums block py-4 text-center text-sm font-bold tracking-[0.14em] uppercase text-white hover:bg-white hover:text-black"
+            >
+              Zadzwoń: {COMPANY.phone}
+            </a>
+            <p class="text-center text-xs text-white/50">{COMPANY.address.full}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- MINI HERO Z PRAWDZIWYM WIDEO KAMIENIA -->
-    <section class="relative flex min-h-[38vh] items-end overflow-hidden border-b border-hairline">
+    <section class="relative flex min-h-[42vh] items-end overflow-hidden border-b border-hairline">
       <video
         class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85 contrast-115 saturate-105"
         poster="/images/hero-poster.jpg"
@@ -239,12 +524,15 @@ const navLinks = [
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-limestone/95 via-limestone/35 to-limestone/10"></div>
       <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-end justify-between gap-6 px-6 py-10 md:px-10">
         <div>
-          <p class="text-xs font-medium tracking-[0.2em] uppercase text-bronze">
-            Rozwinięcie Pomysłu 03 · 4 kreatywne warianty (#000000 + #FF0000)
+          <p class="text-xs font-bold tracking-[0.2em] uppercase text-[#D90000]">
+            Wersje sprzedażowe z interaktywnym bajerem (#FF0000 + #000000 + #FFFFFF)
           </p>
           <h1 class="mt-2 font-serif text-4xl text-graphite md:text-5xl">
-            Wybierz najlepszą wersję Pomysłu 03
+            5 sprzedażowych navbarów z efektem WOW — testuj klikając na górze!
           </h1>
+          <p class="mt-2 max-w-2xl text-sm text-graphite-muted">
+            Przełączaj warianty poniżej, a potem <strong>klikaj przyciski w aktywnym navbarze na górze ekranu</strong> (Mega-Menu z granitami, mini-kalkulator w pasku, karta „Zadzwoń”, pasek szybkich cen albo pełnoekranowe menu!).
+          </p>
         </div>
         <a
           href="/"
@@ -255,183 +543,69 @@ const navLinks = [
       </div>
     </section>
 
-    <!-- 4 KREATYWNE WARIANTY POMYSŁU 03 -->
-    <main id="propozycje" class="mx-auto max-w-7xl space-y-12 px-6 py-14 md:px-10">
-      <!-- 03-A -->
-      <section class="border border-hairline bg-limestone-alt/50">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline px-6 py-5">
-          <div>
-            <p class="text-xs font-medium tracking-[0.16em] uppercase text-bronze">Wariant 03-A · Szwajcarski Monolit (Wyśrodkowane Logo)</p>
-            <h2 class="mt-1 font-serif text-2xl text-graphite md:text-3xl">Czarny pas 3-kolumnowy u góry + symetryczne logo na środku i pełnowysokościowy czarny blok CTA</h2>
-            <p class="mt-1 text-sm text-graphite-muted">
-              Łączy Twoją ulubioną symetrię z Opcji 01 z dwupoziomowym układem Pomysłu 03. Przycisk „Oblicz wycenę →” wypełnia 100% wysokości czerwonego paska po prawej.
-            </p>
-          </div>
-          <button type="button" data-select-live="A" class="live-btn shrink-0 cursor-pointer border border-graphite bg-graphite px-5 py-2.5 text-xs font-medium tracking-[0.14em] uppercase text-limestone">
-            Aktywny na górze ✓
-          </button>
-        </div>
-        <div class="bg-limestone py-6">
-          <div class="text-white">
-            <div style="background-color: #000000;" class="hidden px-6 py-2 text-[11px] tracking-[0.14em] uppercase text-white/75 md:block md:px-10">
-              <div class="mx-auto grid max-w-7xl grid-cols-3 items-center">
-                <span>{COMPANY.address.street}, {COMPANY.address.commune}</span>
-                <span class="flex items-center justify-center gap-2 text-white">
-                  <span style="background-color: #FF0000;" class="inline-block h-1.5 w-1.5"></span>
-                  <span>Kamieniarstwo {COMPANY.foundedLabel}</span>
-                </span>
-                <span class="text-right">Godziny: {COMPANY.hours} · <strong class="text-white">{COMPANY.phone}</strong></span>
-              </div>
+    <!-- KARTY WYBORU 5 SPRZEDAŻOWYCH PROPOZYCJI -->
+    <main id="propozycje" class="mx-auto max-w-7xl px-6 py-14 md:px-10">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {[
+          {
+            id: '1',
+            tag: 'Bajer 01 · Showroom Mega-Menu',
+            title: 'Rozwijane Mega-Menu z 6 płytami granitów i cenami startowymi',
+            desc: 'Kliknij „Oferta i Granity ▼” u góry: wysuwa się czarne Mega-Menu z teksturami 6 granitów z placu, cenami startowymi oraz połyskującym przyciskiem „Wycena w 30 sek →”.',
+          },
+          {
+            id: '2',
+            tag: 'Bajer 02 · Szybka wycena w pasku',
+            title: 'Mini-kalkulator w navbarze + ślizgający się czarny kursor pod linkami',
+            desc: 'Najedź na linki menu (czarny blok płynnie ślizga się za kursorem!), a potem kliknij „Szybka wycena w pasku ▼” — klient wylicza widełki w 3 sekundy bez schodzenia w dół strony!',
+          },
+          {
+            id: '3',
+            tag: 'Bajer 03 · Cięcie piłą diamentową',
+            title: 'Skośnie ścięty czerwony blok RYGAS + pulsująca karta „Zadzwoń / Kopiuj”',
+            desc: 'Dynamiczne skośne cięcie między czerwienią a głęboką czernią + przycisk telefonu z żywym pulsem i wysuwaną wizytówką do 1-klikowego kopiowania numeru.',
+          },
+          {
+            id: '4',
+            tag: 'Bajer 04 · Pasek szybkich cen',
+            title: 'Bezszwowa czerwona belka + czarny sub-bar „Szybki wybór” z cenami',
+            desc: 'Maksymalnie sprzedażowy: pod czerwoną belką z połyskującym CTA jadą gotowe pigułki cenowe (Pojedynczy od 4 800 zł, Blat od 950 zł/mb, Schody od 270 zł).',
+          },
+          {
+            id: '5',
+            tag: 'Bajer 05 · Ticker + Fullscreen Menu',
+            title: 'Płynący pasek realizacji regionu + pełnoekranowe menu „Odkryj pracownię”',
+            desc: 'Na samej górze płynący czarny pasek z miejscowościami Dolnego Śląska, a kliknięcie „Odkryj pracownię ☰” odpala pełnoekranowe menu klasy premium.',
+          },
+        ].map((card, i) => (
+          <article class="flex flex-col justify-between border border-hairline bg-limestone-alt/60 p-6">
+            <div>
+              <p class="text-xs font-bold tracking-[0.16em] uppercase text-[#D90000]">
+                {card.tag}
+              </p>
+              <h2 class="mt-2 font-serif text-2xl text-graphite">{card.title}</h2>
+              <p class="mt-3 text-sm leading-relaxed text-graphite-muted">{card.desc}</p>
             </div>
-            <div style="background-color: #FF0000; border-bottom: 2px solid #000000;">
-              <div class="mx-auto grid max-w-7xl grid-cols-2 items-stretch pl-6 md:pl-10 lg:grid-cols-12">
-                <div class="hidden items-center gap-7 py-3 lg:col-span-4 lg:flex">
-                  {navLinks.slice(0, 3).map((link) => (
-                    <span class="flex items-baseline gap-1.5 text-xs font-semibold tracking-[0.12em] uppercase text-white"><span class="text-[10px] font-bold text-black">{link.num}</span>{link.label}</span>
-                  ))}
-                </div>
-                <div class="flex items-center py-2 lg:col-span-4 lg:justify-center">
-                  <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-11 w-auto object-contain" />
-                </div>
-                <div class="flex items-stretch justify-end gap-6 lg:col-span-4">
-                  <span class="hidden items-center gap-1.5 text-xs font-semibold tracking-[0.12em] uppercase text-white lg:flex"><span class="text-[10px] font-bold text-black">05</span>Kontakt</span>
-                  <span style="background-color: #000000;" class="flex items-center px-6 text-xs font-semibold tracking-[0.14em] uppercase text-white md:px-7">Oblicz wycenę →</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 03-B -->
-      <section class="border border-hairline bg-limestone-alt/50">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline px-6 py-5">
-          <div>
-            <p class="text-xs font-medium tracking-[0.16em] uppercase text-bronze">Wariant 03-B · Architektoniczny Przekrój (Najbardziej oryginalny!)</p>
-            <h2 class="mt-1 font-serif text-2xl text-graphite md:text-3xl">Lewa strefa z oryginalnym logo spina OBA poziomy — po prawej czarna góra i czerwony dół</h2>
-            <p class="mt-1 text-sm text-graphite-muted">
-              Znak RYGAS zyskuje monumentalną obecność jak firmowy szyld na pracowni (przez całą wysokość obu pasków), a po prawej mamy czysty podział na informacje (czerń) i menu (czerwień).
-            </p>
-          </div>
-          <button type="button" data-select-live="B" class="live-btn shrink-0 cursor-pointer border border-graphite px-5 py-2.5 text-xs font-medium tracking-[0.14em] uppercase text-graphite hover:bg-graphite hover:text-limestone">
-            Pokaż na górze nad wideo
-          </button>
-        </div>
-        <div class="bg-limestone py-6">
-          <div style="border-bottom: 2px solid #000000; background-color: #FF0000;" class="text-white">
-            <div class="mx-auto flex max-w-7xl items-stretch">
-              <div style="background-color: #FF0000; border-right: 2px solid #000000;" class="flex shrink-0 items-center px-6 py-3 md:px-8">
-                <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-12 w-auto object-contain" />
-              </div>
-              <div class="flex flex-1 flex-col">
-                <div style="background-color: #000000;" class="hidden items-center justify-between px-6 py-1.5 text-[11px] tracking-[0.14em] uppercase text-white/75 md:flex md:px-8">
-                  <span>{COMPANY.address.street} · {COMPANY.address.commune} · {COMPANY.foundedLabel}</span>
-                  <span>{COMPANY.hours} · <strong class="text-white">Tel. {COMPANY.phone}</strong></span>
-                </div>
-                <div style="background-color: #FF0000;" class="flex flex-1 items-center justify-between px-6 py-2.5 md:px-8">
-                  <div class="hidden items-center gap-7 lg:flex">
-                    {navLinks.map((link) => (
-                      <span class="text-xs font-semibold tracking-[0.13em] uppercase text-white">{link.label}</span>
-                    ))}
-                  </div>
-                  <span style="background-color: #000000;" class="ml-auto px-5 py-2 text-xs font-semibold tracking-[0.14em] uppercase text-white">Wstępna wycena →</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 03-C -->
-      <section class="border border-hairline bg-limestone-alt/50">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline px-6 py-5">
-          <div>
-            <p class="text-xs font-medium tracking-[0.16em] uppercase text-bronze">Wariant 03-C · Region + Status Doradcy AI + Biały Kontrastowy Przycisk</p>
-            <h2 class="mt-1 font-serif text-2xl text-graphite md:text-3xl">Górna listwa z miejscowościami i Doradcą AI, linki rozdzielone ukośnikami `/` i biały przycisk CTA</h2>
-            <p class="mt-1 text-sm text-graphite-muted">
-              Odwrócenie przycisku CTA na czysty biały z czarną obwódką dodaje belce lekkości i elegancko nawiązuje do białych liter RYGAS.
-            </p>
-          </div>
-          <button type="button" data-select-live="C" class="live-btn shrink-0 cursor-pointer border border-graphite px-5 py-2.5 text-xs font-medium tracking-[0.14em] uppercase text-graphite hover:bg-graphite hover:text-limestone">
-            Pokaż na górze nad wideo
-          </button>
-        </div>
-        <div class="bg-limestone py-6">
-          <div class="text-white">
-            <div style="background-color: #0D0D0D; border-bottom: 1px solid #222222;" class="hidden px-6 py-2 text-[11px] tracking-[0.13em] uppercase text-white/70 md:block md:px-10">
-              <div class="mx-auto flex max-w-7xl items-center justify-between">
-                <span>Pasiecznik · Lubomierz · Gryfów Śl. · Jelenia Góra</span>
-                <span class="flex items-center gap-6">
-                  <span class="flex items-center gap-2 text-white"><span style="background-color: #FF0000;" class="inline-block h-2 w-2"></span>Doradca AI dostępny</span>
-                  <strong class="text-white">{COMPANY.phone}</strong>
-                </span>
-              </div>
-            </div>
-            <div style="background-color: #FF0000; border-bottom: 2px solid #000000;">
-              <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2.5 md:px-10">
-                <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-10 w-auto object-contain" />
-                <div class="hidden items-center gap-4 lg:flex">
-                  {navLinks.map((link, idx) => (
-                    <>
-                      {idx > 0 && <span class="text-xs font-bold text-black/45">/</span>}
-                      <span class="text-xs font-semibold tracking-[0.14em] uppercase text-white">{link.label}</span>
-                    </>
-                  ))}
-                </div>
-                <span style="background-color: #FFFFFF; color: #000000; border: 1px solid #000000;" class="px-5 py-2.5 text-xs font-bold tracking-[0.14em] uppercase">Wycena online →</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 03-D -->
-      <section class="border border-hairline bg-limestone-alt/50">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline px-6 py-5">
-          <div>
-            <p class="text-xs font-medium tracking-[0.16em] uppercase text-bronze">Wariant 03-D · Konkretny Pasek Cenowy + Zakładkowy Hover Katalogowy</p>
-            <h2 class="mt-1 font-serif text-2xl text-graphite md:text-3xl">Czarny pasek z cenami startowymi (od 3 200 zł / 950 zł/mb) + czerwone menu z czarną zakładką na hover</h2>
-            <p class="mt-1 text-sm text-graphite-muted">
-              Już w pierwszym wierszu klient dostaje konkret cenowy i telefon, a najechanie na pozycję menu w czerwonej belce rysuje u góry wyraźną `3px` czarną zakładkę.
-            </p>
-          </div>
-          <button type="button" data-select-live="D" class="live-btn shrink-0 cursor-pointer border border-graphite px-5 py-2.5 text-xs font-medium tracking-[0.14em] uppercase text-graphite hover:bg-graphite hover:text-limestone">
-            Pokaż na górze nad wideo
-          </button>
-        </div>
-        <div class="bg-limestone py-6">
-          <div class="text-white">
-            <div style="background-color: #000000;" class="hidden px-6 py-2 text-[11px] tracking-[0.14em] uppercase text-white/75 md:block md:px-10">
-              <div class="mx-auto flex max-w-7xl items-center justify-between">
-                <span>{COMPANY.fullName} · {COMPANY.address.street} ({COMPANY.foundedLabel})</span>
-                <span>Nagrobki od <strong class="text-white">3 200 zł</strong> · Blaty od <strong class="text-white">950 zł/mb</strong> · <strong class="text-white">{COMPANY.phone}</strong></span>
-              </div>
-            </div>
-            <div style="background-color: #FF0000; border-bottom: 2px solid #000000;">
-              <div class="mx-auto flex max-w-7xl items-stretch justify-between px-6 md:px-10">
-                <div class="flex items-center py-2.5 pr-8">
-                  <img src="/images/logo-rygas-clean.png" alt="RYGAS kamieniarstwo" class="h-10 w-auto object-contain" />
-                </div>
-                <div class="hidden flex-1 items-stretch justify-center lg:flex">
-                  {navLinks.map((link) => (
-                    <span class="flex items-center border-t-[3px] border-transparent px-5 text-xs font-semibold tracking-[0.14em] uppercase text-white">
-                      {link.label}
-                    </span>
-                  ))}
-                </div>
-                <div class="flex items-center py-2">
-                  <span style="background-color: #000000;" class="px-5 py-2.5 text-xs font-semibold tracking-[0.14em] uppercase text-white">Oblicz wycenę ↗</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+            <button
+              type="button"
+              data-select-live={card.id}
+              class={`live-btn mt-6 w-full cursor-pointer border border-graphite px-5 py-3 text-xs font-bold tracking-[0.14em] uppercase transition-colors ${
+                i === 0
+                  ? 'bg-graphite text-limestone'
+                  : 'bg-limestone text-graphite hover:bg-graphite hover:text-limestone'
+              }`}
+            >
+              {i === 0 ? 'Aktywny na górze — przetestuj ↑' : 'Włącz na górze i przetestuj ↑'}
+            </button>
+          </article>
+        ))}
+      </div>
     </main>
   </div>
 </Layout>
 
 <script>
+  // Przełączanie aktywnego navbaru 1..5
   const liveNavs = document.querySelectorAll<HTMLElement>('[data-live-nav]');
   const btns = document.querySelectorAll<HTMLButtonElement>('[data-select-live]');
 
@@ -441,17 +615,130 @@ const navLinks = [
     });
     btns.forEach((btn) => {
       const isCurrent = btn.dataset.selectLive === id;
-      btn.textContent = isCurrent ? 'Aktywny na górze ✓' : 'Pokaż na górze nad wideo';
+      btn.textContent = isCurrent
+        ? 'Aktywny na górze — przetestuj ↑'
+        : 'Włącz na górze i przetestuj ↑';
       btn.classList.toggle('bg-graphite', isCurrent);
       btn.classList.toggle('text-limestone', isCurrent);
+      btn.classList.toggle('bg-limestone', !isCurrent);
       btn.classList.toggle('text-graphite', !isCurrent);
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   btns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activateLive(btn.dataset.selectLive ?? 'A');
+    btn.addEventListener('click', () => activateLive(btn.dataset.selectLive ?? '1'));
+  });
+
+  // BAJER 01: Mega-Menu z próbkami granitów
+  const megaTrigger = document.getElementById('mega-trigger-1');
+  const megaTriggerMob = document.getElementById('mega-trigger-mobile-1');
+  const megaPanel = document.getElementById('mega-panel-1');
+  const megaArrow = document.getElementById('mega-arrow-1');
+  function toggleMega() {
+    if (!megaPanel) return;
+    const willOpen = megaPanel.classList.contains('hidden');
+    megaPanel.classList.toggle('hidden', !willOpen);
+    megaTrigger?.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    if (megaArrow) megaArrow.style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+  }
+  megaTrigger?.addEventListener('click', toggleMega);
+  megaTriggerMob?.addEventListener('click', toggleMega);
+
+  // BAJER 02: Ślizgający się czarny blok za kursorem + Mini-kalkulator
+  const slideNav = document.getElementById('sliding-nav-2');
+  const slidePill = document.getElementById('sliding-pill-2');
+  const slideItems = slideNav?.querySelectorAll<HTMLElement>('[data-slide-item]') ?? [];
+  slideItems.forEach((item) => {
+    item.addEventListener('mouseenter', () => {
+      if (!slidePill) return;
+      slidePill.style.width = `${item.offsetWidth}px`;
+      slidePill.style.transform = `translateX(${item.offsetLeft}px)`;
+      slidePill.style.opacity = '1';
     });
+  });
+  slideNav?.addEventListener('mouseleave', () => {
+    if (slidePill) slidePill.style.opacity = '0';
+  });
+
+  const qToggle = document.getElementById('quick-calc-toggle');
+  const qBar = document.getElementById('quick-calc-bar');
+  const qResult = document.getElementById('quick-calc-result');
+  let qBase = 4800;
+  let qMult = 1.0;
+
+  function updateQuickCalc() {
+    if (!qResult) return;
+    const raw = qBase * qMult;
+    const min = Math.round((raw * 0.9) / 100) * 100;
+    const max = Math.round((raw * 1.1) / 100) * 100;
+    qResult.textContent = `${min.toLocaleString('pl-PL')} – ${max.toLocaleString('pl-PL')} zł`;
+  }
+
+  qToggle?.addEventListener('click', () => {
+    const open = qBar?.classList.contains('hidden');
+    qBar?.classList.toggle('hidden', !open);
+    qToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.qcat-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      const cat = b.dataset.qcat;
+      qBase = cat === 'blat' ? 3570 : cat === 'schody' ? 2610 : 4800;
+      document.querySelectorAll<HTMLButtonElement>('.qcat-btn').forEach((x) => {
+        const active = x === b;
+        x.style.backgroundColor = active ? '#FF0000' : 'transparent';
+        x.style.borderColor = active ? '#FF0000' : 'rgba(255,255,255,0.25)';
+      });
+      updateQuickCalc();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.qtone-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      qMult = Number(b.dataset.qtone ?? '1.0');
+      document.querySelectorAll<HTMLButtonElement>('.qtone-btn').forEach((x) => {
+        const active = x === b;
+        x.style.backgroundColor = active ? '#FFFFFF' : 'transparent';
+        x.style.color = active ? '#000000' : 'rgba(255,255,255,0.85)';
+      });
+      updateQuickCalc();
+    });
+  });
+
+  // BAJER 03: Karta kontaktu + kopiowanie numeru
+  const cbToggle = document.getElementById('callback-toggle-3');
+  const cbCard = document.getElementById('callback-card-3');
+  const copyBtn = document.getElementById('copy-phone-btn-3');
+  cbToggle?.addEventListener('click', () => {
+    const open = cbCard?.classList.contains('hidden');
+    cbCard?.classList.toggle('hidden', !open);
+    cbToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('691 172 604');
+      copyBtn.textContent = 'Skopiowano: 691 172 604 ✓';
+      setTimeout(() => {
+        copyBtn.textContent = 'Kopiuj numer telefonu';
+      }, 2000);
+    } catch {}
+  });
+
+  // BAJER 05: Fullscreen Showroom Overlay
+  const fsOpen = document.getElementById('fullscreen-menu-open');
+  const fsClose = document.getElementById('fullscreen-menu-close');
+  const fsOverlay = document.getElementById('fullscreen-menu-overlay');
+  fsOpen?.addEventListener('click', () => {
+    fsOverlay?.classList.remove('hidden');
+    fsOverlay?.classList.add('flex');
+  });
+  const closeFs = () => {
+    fsOverlay?.classList.add('hidden');
+    fsOverlay?.classList.remove('flex');
+  };
+  fsClose?.addEventListener('click', closeFs);
+  document.querySelectorAll('.fullscreen-close-link').forEach((el) => {
+    el.addEventListener('click', closeFs);
   });
 </script>
