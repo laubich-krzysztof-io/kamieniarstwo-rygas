@@ -2,8 +2,10 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { COMPANY } from '../data/company';
 import type { RealizationCategory } from '../data/gallery';
 import { GRANITES } from '../data/granites';
-import { CATEGORY_LABELS, SIZE_OPTIONS, STONE_TONE_MULTIPLIERS } from '../data/pricingConfig';
+import { CATEGORY_LABELS, PRICE_DISCLAIMER, SIZE_OPTIONS, STONE_TONE_MULTIPLIERS } from '../data/pricingConfig';
 import type { AdvisorContextPayload } from './AiAdvisorPanel';
+import LeadForm from './LeadForm';
+import { useLeadFollowUp } from './useLeadFollowUp';
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -62,6 +64,8 @@ export default function FloatingAdvisorWidget() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showLead, setShowLead] = useState(false);
+  const rememberLead = useLeadFollowUp(messages);
   const [pricePulse, setPricePulse] = useState(false);
   const prevPriceRef = useRef<string>(`${DEFAULT_CONTEXT.priceMin}-${DEFAULT_CONTEXT.priceMax}`);
 
@@ -94,7 +98,7 @@ export default function FloatingAdvisorWidget() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          messages: nextMessages,
+          messages: nextMessages.slice(-12),
           context: {
             categoryLabel: activeCtx.categoryLabel,
             sizeLabel: activeCtx.sizeLabel,
@@ -117,7 +121,7 @@ export default function FloatingAdvisorWidget() {
 
       setMessages((prev) => [...prev, { role: 'assistant', content: data.reply! }]);
     } catch {
-      setError('Błąd połączenia z serwerem. Spróbuj ponownie lub zadzwoń: 691 172 604.');
+      setError(`Błąd połączenia z serwerem. Spróbuj ponownie lub zadzwoń: ${COMPANY.phone}.`);
     } finally {
       setIsLoading(false);
     }
@@ -272,6 +276,7 @@ export default function FloatingAdvisorWidget() {
       {/* Wysuwany panel boczny (Drawer) z Doradcą AI */}
       <aside
         role="dialog"
+        inert={!isOpen}
         aria-modal="true"
         aria-label="Doradca AI Kamieniarstwo Marcin Rygas"
         className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col justify-between border-l border-graphite bg-limestone transition-transform duration-300 ease-out ${
@@ -358,6 +363,12 @@ export default function FloatingAdvisorWidget() {
             </div>
           </div>
 
+          <div className="border-l-2 border-graphite bg-limestone-alt p-4 text-sm leading-relaxed text-graphite">
+            Jestem wirtualnym doradcą AI, nie człowiekiem. Mogę się mylić, a podane kwoty są
+            orientacyjne i nie stanowią oferty. Nie wpisuj w czacie danych osobowych.{' '}
+            <a href="/polityka-prywatnosci" target="_blank" className="underline">Prywatność</a>
+          </div>
+
           {messages.length === 0 && !isLoading && (
             <div className="border-l-2 border-bronze bg-limestone-alt p-4 text-sm leading-relaxed text-graphite-muted">
               Zapytaj o dobór granitu z naszego wzornika, odporność na mróz, wykończenie (poler, satyna, płomieniowanie) lub szczegóły montażu.
@@ -378,7 +389,7 @@ export default function FloatingAdvisorWidget() {
                     }`}
                   >
                     <p className="mb-1 text-[11px] font-medium tracking-[0.14em] uppercase text-bronze">
-                      {msg.role === 'user' ? 'Twoje pytanie' : 'Doradca pracowni Rygas'}
+                      {msg.role === 'user' ? 'Twoje pytanie' : 'Doradca AI'}
                     </p>
                     <p className="whitespace-pre-line text-sm leading-relaxed">{msg.content}</p>
                   </div>
@@ -423,6 +434,25 @@ export default function FloatingAdvisorWidget() {
               {error}
             </div>
           )}
+
+          <div className="border-t border-hairline pt-4">
+            <button
+              type="button"
+              aria-expanded={showLead}
+              onClick={() => setShowLead((prev) => !prev)}
+              className="w-full cursor-pointer border border-graphite px-4 py-3 text-xs font-medium tracking-[0.14em] uppercase text-graphite transition-colors hover:bg-graphite hover:text-limestone"
+            >
+              {showLead ? 'Ukryj formularz' : 'Zostaw kontakt →'}
+            </button>
+            <div className={showLead ? 'mt-4' : 'hidden'}>
+              <LeadForm
+                idPrefix="advisor-lead"
+                messages={messages}
+                configuration={`${context.categoryLabel}, ${context.sizeLabel}, ${context.selectedStoneName ?? context.stoneLabel}, ${formatCurrency(context.priceMin)} – ${formatCurrency(context.priceMax)}`}
+                onSent={rememberLead}
+              />
+            </div>
+          </div>
         </div>
 
         <div className="border-t border-hairline bg-limestone p-5">
@@ -434,6 +464,7 @@ export default function FloatingAdvisorWidget() {
               <input
                 id="drawer-ai-input"
                 type="text"
+                maxLength={1000}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 disabled={isLoading}
@@ -449,6 +480,8 @@ export default function FloatingAdvisorWidget() {
               </button>
             </div>
           </form>
+
+          <p className="mt-2 text-[11px] leading-snug text-graphite-muted">{PRICE_DISCLAIMER}</p>
 
           <div className="mt-3 flex items-center justify-between text-[11px] text-graphite-muted">
             <a

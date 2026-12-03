@@ -9,12 +9,14 @@ import { GRANITES } from '../data/granites';
 import {
   ADDON_OPTIONS,
   CATEGORY_LABELS,
+  PRICE_DISCLAIMER,
   SIZE_OPTIONS,
   STONE_TONE_MULTIPLIERS,
   STYLE_OPTIONS,
   calculatePriceRange,
   type StoneSelectionKey,
 } from '../data/pricingConfig';
+import LeadForm from './LeadForm';
 
 type StepNumber = 1 | 2 | 3 | 4;
 
@@ -37,13 +39,6 @@ export default function PricingCalculator() {
   const [selectedStoneName, setSelectedStoneName] = useState<string | null>(null);
   const [selectedAddons, setSelectedAddons] = useState<string[]>(['pomiar-montaz']);
 
-  // Formularz kontaktowy (tryb demo)
-  const [clientName, setClientName] = useState('');
-  const [clientPhone, setClientPhone] = useState('');
-  const [clientCity, setClientCity] = useState('');
-  const [clientNote, setClientNote] = useState('');
-  const [demoSubmitted, setDemoSubmitted] = useState(false);
-
   const handleCategoryChange = (nextCategory: RealizationCategory) => {
     setCategory(nextCategory);
     setSizeId(SIZE_OPTIONS[nextCategory][0].id);
@@ -53,7 +48,6 @@ export default function PricingCalculator() {
         return addon ? addon.categories.includes(nextCategory) : false;
       })
     );
-    setDemoSubmitted(false);
   };
 
   useEffect(() => {
@@ -71,8 +65,7 @@ export default function PricingCalculator() {
         setSelectedStoneName(stoneName);
       }
       setStep(3);
-      setDemoSubmitted(false);
-    };
+      };
 
     const onSelectRealization = (event: Event) => {
       const customEvent = event as CustomEvent<{
@@ -95,8 +88,7 @@ export default function PricingCalculator() {
         setSelectedStoneName(detail.stoneName);
       }
       setStep(2);
-      setDemoSubmitted(false);
-    };
+      };
 
     window.addEventListener('rygas:select-stone', onSelectStone);
     window.addEventListener('rygas:select-realization', onSelectRealization);
@@ -159,12 +151,6 @@ export default function PricingCalculator() {
     scored.sort((a, b) => b.score - a.score);
     return scored.slice(0, 3).map((entry) => entry.item);
   }, [category, style, tone, selectedStoneName]);
-
-  const handleDemoSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!clientName.trim() || !clientPhone.trim()) return;
-    setDemoSubmitted(true);
-  };
 
   return (
     <section id="wycena" className="border-b border-hairline py-24 lg:py-32">
@@ -590,128 +576,29 @@ export default function PricingCalculator() {
                   </div>
                 </div>
 
-                {/* Formularz kontaktowy (tryb demo) */}
+                {/* Formularz kontaktowy */}
                 <div className="border-t border-hairline pt-8">
                   <h3 className="font-serif text-3xl text-graphite">
                     Wyślij zapytanie o dokładną wycenę
                   </h3>
-                  <p className="mt-1 text-sm text-graphite-muted">
-                    Formularz działa w trybie demonstracyjnym — najszybciej skontaktujesz się telefonicznie pod numerem{' '}
+                  <p className="mt-1 mb-6 text-sm text-graphite-muted">
+                    Wybrana konfiguracja trafi do pracowni razem z formularzem. Możesz też zadzwonić:{' '}
                     <a href={COMPANY.phoneHref} className="text-graphite underline">
                       {COMPANY.phone}
                     </a>
                     .
                   </p>
-
-                  {demoSubmitted ? (
-                    <div className="mt-6 border-l-2 border-bronze bg-limestone-alt p-6">
-                      <p className="text-xs font-medium tracking-[0.16em] uppercase text-bronze">
-                        Tryb demo · Podsumowanie zgłoszenia
-                      </p>
-                      <p className="mt-2 font-serif text-2xl text-graphite">
-                        Dziękujemy, {clientName}.
-                      </p>
-                      <p className="mt-2 text-base text-graphite-muted">
-                        Twoja konfiguracja ({CATEGORY_LABELS[category]}, {currentSize.label}, widełki{' '}
-                        {formatCurrency(priceRange.min)} – {formatCurrency(priceRange.max)}) jest gotowa. W wersji produkcyjnej trafi bezpośrednio do pracowni — teraz zadzwoń pod{' '}
-                        <a href={COMPANY.phoneHref} className="font-medium text-graphite underline">
-                          {COMPANY.phone}
-                        </a>
-                        , aby umówić pomiar.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setDemoSubmitted(false)}
-                        className="mt-4 cursor-pointer border border-graphite px-4 py-2 text-xs tracking-[0.12em] uppercase text-graphite"
-                      >
-                        Edytuj dane
-                      </button>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleDemoSubmit} className="mt-6 grid gap-4 sm:grid-cols-2">
-                      <div>
-                        <label
-                          htmlFor="calc-client-name"
-                          className="mb-1.5 block text-xs tracking-[0.14em] uppercase text-graphite-muted"
-                        >
-                          Imię i nazwisko *
-                        </label>
-                        <input
-                          id="calc-client-name"
-                          type="text"
-                          required
-                          value={clientName}
-                          onChange={(e) => setClientName(e.target.value)}
-                          placeholder="np. Jan Kowalski"
-                          className="w-full border border-hairline bg-limestone px-4 py-3 text-base text-graphite focus:border-graphite focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label
-                          htmlFor="calc-client-phone"
-                          className="mb-1.5 block text-xs tracking-[0.14em] uppercase text-graphite-muted"
-                        >
-                          Telefon kontaktowy *
-                        </label>
-                        <input
-                          id="calc-client-phone"
-                          type="tel"
-                          required
-                          value={clientPhone}
-                          onChange={(e) => setClientPhone(e.target.value)}
-                          placeholder="np. 600 000 000"
-                          className="w-full border border-hairline bg-limestone px-4 py-3 text-base text-graphite focus:border-graphite focus:outline-none"
-                        />
-                      </div>
-                      <div className="sm:col-span-2">
-                        <label
-                          htmlFor="calc-client-city"
-                          className="mb-1.5 block text-xs tracking-[0.14em] uppercase text-graphite-muted"
-                        >
-                          Miejscowość (np. Lubomierz, Gryfów Śl., Jelenia Góra)
-                        </label>
-                        <input
-                          id="calc-client-city"
-                          type="text"
-                          value={clientCity}
-                          onChange={(e) => setClientCity(e.target.value)}
-                          placeholder="Gdzie planowana jest realizacja?"
-                          className="w-full border border-hairline bg-limestone px-4 py-3 text-base text-graphite focus:border-graphite focus:outline-none"
-                        />
-                      </div>
-                      <div className="sm:col-span-2">
-                        <label
-                          htmlFor="calc-client-note"
-                          className="mb-1.5 block text-xs tracking-[0.14em] uppercase text-graphite-muted"
-                        >
-                          Dodatkowe uwagi
-                        </label>
-                        <textarea
-                          id="calc-client-note"
-                          rows={3}
-                          value={clientNote}
-                          onChange={(e) => setClientNote(e.target.value)}
-                          placeholder="Np. preferowany termin montażu, kształt tablicy lub grubość blatu..."
-                          className="w-full border border-hairline bg-limestone px-4 py-3 text-base text-graphite focus:border-graphite focus:outline-none"
-                        />
-                      </div>
-                      <div className="flex flex-wrap items-center justify-between gap-4 pt-2 sm:col-span-2">
-                        <button
-                          type="button"
-                          onClick={() => setStep(3)}
-                          className="cursor-pointer border border-hairline px-6 py-4 text-xs font-medium tracking-[0.14em] uppercase text-graphite hover:border-graphite"
-                        >
-                          ← Wstecz
-                        </button>
-                        <button
-                          type="submit"
-                          className="cursor-pointer border border-graphite bg-graphite px-8 py-4 text-xs font-medium tracking-[0.14em] uppercase text-limestone transition-colors hover:border-bronze hover:bg-bronze"
-                        >
-                          Wyślij zapytanie (tryb demo)
-                        </button>
-                      </div>
-                    </form>
-                  )}
+                  <LeadForm
+                    idPrefix="calc-lead"
+                    configuration={`${CATEGORY_LABELS[category]}, ${currentSize.label}, styl ${style}, ${selectedStoneName ?? STONE_TONE_MULTIPLIERS[tone].label}, dodatki: ${availableAddons.filter((a) => selectedAddons.includes(a.id)).map((a) => a.label).join(', ') || 'brak'}, ${formatCurrency(priceRange.min)} – ${formatCurrency(priceRange.max)}`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setStep(3)}
+                    className="mt-4 cursor-pointer border border-hairline px-6 py-3 text-xs font-medium tracking-[0.14em] uppercase text-graphite hover:border-graphite"
+                  >
+                    ← Wstecz
+                  </button>
                 </div>
               </div>
             )}
@@ -731,6 +618,7 @@ export default function PricingCalculator() {
                 <p className="tabular-nums mt-2 font-serif text-4xl text-graphite md:text-[2.65rem]">
                   {formatCurrency(priceRange.min)} – {formatCurrency(priceRange.max)}
                 </p>
+                <p className="mt-3 text-xs leading-relaxed text-graphite-muted">{PRICE_DISCLAIMER}</p>
               </div>
 
               <dl className="mt-6 space-y-4 text-sm">
