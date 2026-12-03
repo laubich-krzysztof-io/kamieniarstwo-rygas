@@ -261,8 +261,8 @@ const PILLARS: { id: PillarId; label: string; subItems: SubNavItem[] }[] = [
         ],
         facetTitle: "Lokalizacja",
         facetItems: [
-          { label: COMPANY.address.street, note: `${COMPANY.address.postalCode} ${COMPANY.address.city}`, href: "#kontakt" },
-          { label: "Obszar działania", note: COMPANY.address.serviceArea, href: "#kontakt" },
+          { label: COMPANY.address.street, note: COMPANY.address.postalCity, href: "#kontakt" },
+          { label: "Obszar działania", note: COMPANY.serviceArea.slice(0, 4).join(", "), href: "#kontakt" },
           { label: "Godziny pracy", note: COMPANY.hours, href: "#kontakt" },
         ],
         featuredImage: "/images/realizacja-04.jpg",
@@ -276,7 +276,7 @@ const PILLARS: { id: PillarId; label: string; subItems: SubNavItem[] }[] = [
         categoryTitle: "Porozmawiajmy o projekcie",
         quickLinks: [
           { label: `Telefon: ${COMPANY.phone}`, href: COMPANY.phoneHref },
-          { label: `E-mail: ${COMPANY.email}`, href: COMPANY.emailHref },
+          { label: `Adres: ${COMPANY.address.street}`, href: "#kontakt" },
           { label: "Formularz wyceny", href: "#wycena" },
         ],
         facetTitle: "Bezpośrednie wsparcie",
@@ -523,7 +523,7 @@ export default function RygasNavbar() {
           </ul>
 
           <span className="text-[11px] tracking-[0.14em] uppercase text-graphite-muted">
-            Pasiecznik 2 · Pon–Pt 8:00–17:00
+            {COMPANY.address.street} · {COMPANY.hours}
           </span>
         </div>
       </div>

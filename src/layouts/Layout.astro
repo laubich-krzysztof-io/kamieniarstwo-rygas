@@ -7,10 +7,41 @@ interface Props {
   description?: string;
 }
 
+const SITE_URL = 'https://kamieniarstwo-rygas.vercel.app';
 const {
   title = `${COMPANY.fullName} — Rzemiosło w kamieniu naturalnym od 2004 r.`,
-  description = 'Kamieniarstwo Marcin Rygas, Pasiecznik (gm. Lubomierz). Nagrobki, blaty kuchenne, schody i parapety z granitu. Wstępna wycena online.',
+  description = 'Kamieniarstwo Marcin Rygas, Pasiecznik (gm. Lubomierz, Dolny Śląsk). Nagrobki, blaty kuchenne, schody i parapety z naturalnego granitu. Wstępna wycena online.',
 } = Astro.props;
+
+const ogImage = `${SITE_URL}/images/realizacja-02.jpg`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: COMPANY.fullName,
+  description,
+  url: SITE_URL,
+  telephone: '+48 691 172 604',
+  image: ogImage,
+  foundingDate: String(COMPANY.foundedYear),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: COMPANY.address.street,
+    postalCode: '59-623',
+    addressLocality: 'Pasiecznik',
+    addressRegion: 'Dolnośląskie',
+    addressCountry: 'PL',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: COMPANY.coordinates.lat,
+    longitude: COMPANY.coordinates.lng,
+  },
+  areaServed: COMPANY.serviceArea.map((city) => ({
+    '@type': 'City',
+    name: city,
+  })),
+  priceRange: '$$',
+};
 ---
 
 <!doctype html>
@@ -19,15 +50,39 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#707458" />
     <title>{title}</title>
+
+    <link rel="canonical" href={`${SITE_URL}/`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content={COMPANY.fullName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`${SITE_URL}/`} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Structured Data (LocalBusiness / HomeAndConstructionBusiness) -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-limestone text-graphite antialiased pb-16 md:pb-0">
+  <body class="bg-limestone text-graphite antialiased">
     <slot />
   </body>
 </html>

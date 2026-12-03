@@ -49,6 +49,17 @@ const HOVER_HINTS: Record<RealizationCategory, string> = {
 const formatCurrency = (value: number) =>
   value.toLocaleString('pl-PL').replace(/\s/g, ' ') + ' zł';
 
+const renderInlineBold = (text: string) =>
+  text.split(/(\*\*[^*]+\*\*)/g).map((part, idx) =>
+    part.startsWith('**') && part.endsWith('**') ? (
+      <strong key={idx} className="font-semibold text-graphite">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    )
+  );
+
 declare global {
   interface Window {
     __rygasCalcContext?: AdvisorContextPayload;
@@ -380,7 +391,9 @@ export default function FloatingAdvisorWidget() {
                     <p className="mb-1 text-[11px] font-medium tracking-[0.14em] uppercase text-bronze">
                       {msg.role === 'user' ? 'Twoje pytanie' : 'Doradca pracowni Rygas'}
                     </p>
-                    <p className="whitespace-pre-line text-sm leading-relaxed">{msg.content}</p>
+                    <p className="whitespace-pre-line text-sm leading-relaxed">
+                      {renderInlineBold(msg.content)}
+                    </p>
                   </div>
 
                   {isLastAssistant && (
