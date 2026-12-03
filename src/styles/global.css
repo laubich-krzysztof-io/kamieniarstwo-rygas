@@ -22,7 +22,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 8.5rem;
+    scroll-padding-top: 10rem;
     background-color: #FEFBF7;
     color: #2C2F2B;
     font-family: var(--font-sans);
@@ -208,12 +208,34 @@
   backdrop-filter: contrast(1.12);
 }
 
+/* Płynący pasek wersji demonstracyjnej na samej górze strony */
+@keyframes demoMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.demo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: demoMarquee 38s linear infinite;
+  will-change: transform;
+}
+
+.demo-marquee-wrapper:hover .demo-marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .hero-enter,
-  .nav-drop-enter {
+  .nav-drop-enter,
+  .demo-marquee-track {
     animation: none;
   }
 }
