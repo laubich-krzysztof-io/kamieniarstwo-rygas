@@ -77,6 +77,13 @@ const finishes = [
             class="stone-placeholder-frame relative aspect-[4/5] w-full"
             style={`background: ${stone.textureStyle}`}
           >
+            <img
+              src={stone.image}
+              alt={`Granit ${stone.name} (${stone.origin}) — naturalna faktura kamienia`}
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            />
             <div class="stone-finish-overlay pointer-events-none absolute inset-0"></div>
 
             <!-- Subtelny znacznik pochodzenia (Quorn parchment badge) -->
@@ -107,18 +114,18 @@ const finishes = [
           <div class="mt-4 flex items-center justify-between border-t border-hairline pt-4">
             <div class="flex items-center gap-1.5" aria-label="Dostępne wykończenia">
               <span
-                class="h-4 w-4 border border-hairline"
-                style={`background: ${stone.textureStyle}`}
+                class="h-4 w-4 border border-hairline bg-cover bg-center"
+                style={`background-image: url('${stone.image}');`}
                 title="Poler"
               ></span>
               <span
-                class="h-4 w-4 border border-hairline opacity-80"
-                style={`background: ${stone.textureStyle}`}
+                class="h-4 w-4 border border-hairline bg-cover bg-center opacity-80"
+                style={`background-image: url('${stone.image}');`}
                 title="Satyna"
               ></span>
               <span
-                class="h-4 w-4 border border-hairline contrast-125"
-                style={`background: ${stone.textureStyle}`}
+                class="h-4 w-4 border border-hairline bg-cover bg-center contrast-125"
+                style={`background-image: url('${stone.image}');`}
                 title="Płomieniowanie"
               ></span>
               <span class="ml-1.5 font-serif text-xs italic text-graphite-muted">

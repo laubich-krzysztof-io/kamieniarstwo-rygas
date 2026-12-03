@@ -396,6 +396,12 @@ export default function GallerySection() {
                       ) : (
                         /* Widok makro kamienia (Quorn "PRODUCT" view) */
                         <div className="relative flex h-full w-full flex-col justify-end p-5">
+                          <img
+                            src={stone.image}
+                            alt={`Granit ${stone.name} (${stone.origin})`}
+                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                            loading="lazy"
+                          />
                           <div className="stone-finish-overlay pointer-events-none absolute inset-0" />
                           <div className="relative z-10 border border-limestone/25 bg-graphite/75 p-3.5 text-limestone backdrop-blur-xs">
                             <p className="text-[10px] tracking-[0.18em] uppercase text-limestone/80">
