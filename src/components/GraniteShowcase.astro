@@ -23,24 +23,27 @@ const finishes = [
 <section
   id="granity"
   data-stone-finish="poler"
-  class="border-b border-hairline bg-limestone-alt/55 py-28 lg:py-36"
+  class="border-b border-hairline bg-limestone py-24 lg:py-32"
 >
   <div class="mx-auto max-w-7xl px-6 md:px-10">
-    <div class="mb-20 border-b border-hairline pb-12 text-center">
-      <p class="mb-4 text-xs font-medium tracking-[0.22em] uppercase text-bronze">
-        Wzornik kamienia naturalnego
-      </p>
-      <h2 class="mx-auto max-w-2xl font-serif text-4xl leading-[1.08] text-graphite md:text-5xl lg:text-[3.5rem]">
-        Wyselekcjonowane granity
-      </h2>
-      <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-graphite-muted">
-        Sześć sprawdzonych kamieni odpornych na dolnośląski klimat. Przełącz wykończenie powierzchni poniżej lub wybierz płytę do wstępnej wyceny.
-      </p>
+    <!-- Asymetryczny nagłówek kolekcji (Quorn Curated Collections header) -->
+    <div class="mb-14 flex flex-col justify-between gap-8 border-b border-hairline pb-10 lg:flex-row lg:items-end">
+      <div class="max-w-2xl">
+        <p class="mb-3 text-[11px] font-medium tracking-[0.22em] uppercase text-sage">
+          Wzornik kamienia naturalnego
+        </p>
+        <h2 class="font-serif text-4xl leading-[1.06] text-graphite md:text-5xl lg:text-[3.5rem]">
+          Wyselekcjonowane <em>granity</em> z Polski i świata
+        </h2>
+        <p class="mt-4 max-w-xl text-sm leading-relaxed text-graphite-muted md:text-base">
+          Sześć sprawdzonych kamieni odpornych na dolnośląski klimat. Przełącz wykończenie powierzchni poniżej lub wybierz płytę do wstępnej wyceny.
+        </p>
+      </div>
 
       <!-- Przełącznik wykończenia powierzchni płyty -->
-      <div class="mt-9 inline-flex flex-col items-center gap-3">
+      <div class="flex flex-col items-start gap-2.5 lg:items-end">
         <div
-          class="inline-flex border border-hairline bg-limestone"
+          class="inline-flex border border-hairline bg-limestone-alt/60 p-1"
           role="group"
           aria-label="Podgląd wykończenia kamienia"
         >
@@ -50,78 +53,88 @@ const finishes = [
               data-finish-btn={finish.id}
               data-finish-note={finish.note}
               aria-pressed={idx === 0 ? 'true' : 'false'}
-              class={`cursor-pointer px-5 py-2.5 text-xs font-medium tracking-[0.14em] uppercase transition-colors ${
+              class={`cursor-pointer px-4 py-2 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors ${
                 idx === 0
-                  ? 'bg-graphite text-limestone'
+                  ? 'bg-sage text-limestone'
                   : 'text-graphite-muted hover:text-graphite'
-              } ${idx > 0 ? 'border-l border-hairline' : ''}`}
+              }`}
             >
               {finish.label}
             </button>
           ))}
         </div>
-        <p id="stone-finish-note" class="max-w-lg text-xs text-graphite-muted">
+        <p id="stone-finish-note" class="max-w-md text-xs text-graphite-muted lg:text-right">
           {finishes[0].note}
         </p>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 gap-x-14 gap-y-20 md:grid-cols-2 lg:gap-x-20 lg:gap-y-24">
+    <!-- Równa, 3-kolumnowa siatka portretowa 4:5 (Quorn Collections Grid) -->
+    <div class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {GRANITES.map((stone, idx) => (
-        <article class="group flex flex-col md:even:mt-14">
+        <article class="group flex flex-col">
           <div
-            class="stone-placeholder-frame aspect-[16/11] w-full"
+            class="stone-placeholder-frame relative aspect-[4/5] w-full"
             style={`background: ${stone.textureStyle}`}
           >
-            <img
-              src={stone.image}
-              alt={`Granit ${stone.name}`}
-              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-              loading="lazy"
-              onerror="this.style.display='none'"
-            />
             <div class="stone-finish-overlay pointer-events-none absolute inset-0"></div>
+
+            <!-- Subtelny znacznik pochodzenia (Quorn parchment badge) -->
+            <div class="relative z-10 flex items-start justify-between p-4">
+              <span class="bg-limestone-alt/95 px-2.5 py-1 text-[10px] font-medium tracking-[0.16em] uppercase text-graphite">
+                {stone.origin}
+              </span>
+              <span class="tabular-nums bg-graphite/70 px-2 py-1 text-[10px] tracking-[0.14em] text-limestone">
+                0{idx + 1}
+              </span>
+            </div>
           </div>
 
-          <div class="mt-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-hairline pb-4">
-            <div class="flex items-baseline gap-4">
-              <span class="tabular-nums text-xs tracking-[0.18em] text-bronze">0{idx + 1}</span>
-              <h3 class="font-serif text-3xl text-graphite md:text-4xl">{stone.name}</h3>
-            </div>
-            <span class="text-xs tracking-[0.14em] uppercase text-graphite-muted">
-              {stone.origin} · {stone.tone}
+          <div class="mt-4 flex items-baseline justify-between gap-3">
+            <h3 class="font-serif text-[1.85rem] leading-tight text-graphite transition-colors group-hover:text-sage">
+              {stone.name}
+            </h3>
+            <span class="shrink-0 text-[11px] tracking-[0.12em] uppercase text-graphite-muted">
+              {stone.priceClass}
             </span>
           </div>
 
-          <p class="mt-4 text-base leading-relaxed text-graphite-muted">
+          <p class="mt-2 text-xs leading-relaxed text-graphite-muted">
             {stone.description}
           </p>
 
-          <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
-            <span class="text-xs tracking-[0.14em] uppercase text-bronze">
-              {stone.priceClass}
-            </span>
-
-            <div class="flex flex-wrap items-center gap-6">
-              <button
-                type="button"
-                data-ask-stone={stone.name}
-                class="cursor-pointer text-xs tracking-[0.12em] uppercase text-graphite-muted transition-colors hover:text-bronze"
-              >
-                Zapytaj Doradcę
-              </button>
-
-              <button
-                type="button"
-                data-select-stone={stone.id}
-                data-tone-key={stone.toneKey}
-                data-stone-name={stone.name}
-                class="editorial-link cursor-pointer text-xs font-medium tracking-[0.16em] uppercase text-graphite transition-colors hover:text-bronze"
-              >
-                <span>Wyceń ten kamień</span>
-                <span aria-hidden="true">→</span>
-              </button>
+          <!-- Pasek próbek wykończeń + akcja (Quorn mini swatch strip motif) -->
+          <div class="mt-4 flex items-center justify-between border-t border-hairline pt-4">
+            <div class="flex items-center gap-1.5" aria-label="Dostępne wykończenia">
+              <span
+                class="h-4 w-4 border border-hairline"
+                style={`background: ${stone.textureStyle}`}
+                title="Poler"
+              ></span>
+              <span
+                class="h-4 w-4 border border-hairline opacity-80"
+                style={`background: ${stone.textureStyle}`}
+                title="Satyna"
+              ></span>
+              <span
+                class="h-4 w-4 border border-hairline contrast-125"
+                style={`background: ${stone.textureStyle}`}
+                title="Płomieniowanie"
+              ></span>
+              <span class="ml-1.5 font-serif text-xs italic text-graphite-muted">
+                + 3 wykończenia
+              </span>
             </div>
+
+            <button
+              type="button"
+              data-select-stone-id={stone.id}
+              data-select-stone-name={stone.name}
+              data-select-stone-tone={stone.toneKey}
+              class="organic-underline cursor-pointer text-[11px] font-medium tracking-[0.14em] uppercase text-graphite hover:text-sage"
+            >
+              Wybierz do wyceny →
+            </button>
           </div>
         </article>
       ))}
@@ -131,60 +144,44 @@ const finishes = [
 
 <script>
   const section = document.getElementById('granity');
-  const noteEl = document.getElementById('stone-finish-note');
-  const finishBtns = document.querySelectorAll<HTMLButtonElement>('[data-finish-btn]');
-  let activeFinishLabel = 'Poler';
+  const finishButtons = document.querySelectorAll<HTMLButtonElement>('[data-finish-btn]');
+  const finishNote = document.getElementById('stone-finish-note');
 
-  finishBtns.forEach((btn) => {
+  finishButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const finishId = btn.dataset.finishBtn ?? 'poler';
-      const note = btn.dataset.finishNote ?? '';
-      activeFinishLabel = btn.textContent?.trim() ?? 'Poler';
-
+      const finish = btn.dataset.finishBtn || 'poler';
       if (section) {
-        section.setAttribute('data-stone-finish', finishId);
+        section.setAttribute('data-stone-finish', finish);
       }
-      if (noteEl && note) {
-        noteEl.textContent = note;
+      if (finishNote && btn.dataset.finishNote) {
+        finishNote.textContent = btn.dataset.finishNote;
       }
-
-      finishBtns.forEach((b) => {
-        const isCurrent = b === btn;
-        b.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
-        b.classList.toggle('bg-graphite', isCurrent);
-        b.classList.toggle('text-limestone', isCurrent);
-        b.classList.toggle('text-graphite-muted', !isCurrent);
+      finishButtons.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        b.classList.toggle('bg-sage', active);
+        b.classList.toggle('text-limestone', active);
+        b.classList.toggle('text-graphite-muted', !active);
       });
     });
   });
 
-  document.querySelectorAll<HTMLButtonElement>('[data-select-stone]').forEach((btn) => {
+  const selectButtons = document.querySelectorAll<HTMLButtonElement>('[data-select-stone-id]');
+  selectButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const stoneId = btn.dataset.stoneId ?? btn.dataset.selectStone ?? '';
-      const toneKey = btn.dataset.toneKey ?? 'light';
-      const stoneName = btn.dataset.stoneName ?? '';
-
       window.dispatchEvent(
         new CustomEvent('rygas:select-stone', {
-          detail: { stoneId, toneKey, stoneName },
+          detail: {
+            stoneId: btn.dataset.selectStoneId,
+            stoneName: btn.dataset.selectStoneName,
+            toneKey: btn.dataset.selectStoneTone,
+          },
         })
       );
-
       const target = document.getElementById('wycena');
       if (target) {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-    });
-  });
-
-  document.querySelectorAll<HTMLButtonElement>('[data-ask-stone]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const stoneName = btn.dataset.askStone ?? '';
-      window.dispatchEvent(
-        new CustomEvent('rygas:ask-about-stone', {
-          detail: { stoneName, finish: activeFinishLabel },
-        })
-      );
     });
   });
 </script>

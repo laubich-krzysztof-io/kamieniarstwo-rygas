@@ -1,90 +1,170 @@
 ---
 import { COMPANY } from '../data/company';
 
-const heroIndex = [
-  { num: '01', label: 'Zakres prac', href: '#oferta' },
-  { num: '02', label: 'Wzornik płyt', href: '#granity' },
-  { num: '03', label: 'Realizacje', href: '#realizacje' },
-  { num: '04', label: 'Kalkulator wyceny', href: '#wycena' },
+const usps = [
+  {
+    italic: 'Naturalny',
+    regular: 'granit',
+    caption: 'Wyselekcjonowane bloki z Dolnego Śląska, Szwecji, Indii i RPA.',
+    icon: 'stone',
+  },
+  {
+    italic: 'Własna',
+    regular: 'pracownia',
+    caption: 'Cięcie, polerowanie i płomieniowanie na miejscu w Pasieczniku.',
+    icon: 'workshop',
+  },
+  {
+    italic: 'Pomiar',
+    regular: 'w terenie',
+    caption: 'Bezpłatny dojazd, doradztwo techniczne i dobór proporcji.',
+    icon: 'measure',
+  },
+  {
+    italic: 'Solidny',
+    regular: 'montaż',
+    caption: 'Ponad 20 lat doświadczenia i pisemna gwarancja na wykonanie.',
+    icon: 'shield',
+  },
 ];
 ---
 
-<section class="relative flex min-h-screen flex-col justify-between border-b border-hairline hero-stone-backdrop overflow-hidden">
-  <!-- Wideo z fakturą kamienia (/images/hero.mp4) z kadrem startowym -->
-  <video
-    class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85 contrast-115 saturate-105"
-    poster="/images/hero-poster.jpg"
-    preload="metadata"
-    autoplay
-    muted
-    loop
-    playsinline
-    aria-hidden="true"
-  >
-    <source src="/images/hero.mp4" type="video/mp4" />
-  </video>
+<section class="w-full overflow-hidden">
+  <!-- Asymetryczny Split Hero (Quorn Stone reference: 40% sage editorial panel + 60% full-bleed stone media) -->
+  <div class="grid min-h-[580px] grid-cols-1 lg:min-h-[650px] lg:grid-cols-12">
+    <!-- Lewy blok redakcyjny (#707458 sage) -->
+    <div class="flex flex-col justify-between bg-sage px-7 py-14 text-limestone md:px-12 lg:col-span-5 lg:px-14 lg:py-16">
+      <div class="flex items-center justify-between text-[11px] font-medium tracking-[0.22em] uppercase text-limestone/80">
+        <span>Pasiecznik · Dolny Śląsk</span>
+        <span>{COMPANY.foundedLabel}</span>
+      </div>
 
-  <!-- Delikatniejszy gradient: mocniej eksponuje rysunek kamienia w górnej i środkowej części kadru -->
-  <div
-    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-limestone/95 via-limestone/35 to-limestone/10"
-    aria-hidden="true"
-  ></div>
+      <div class="hero-enter my-12 max-w-lg lg:my-0">
+        <p class="mb-5 text-[11px] font-medium tracking-[0.24em] uppercase text-limestone/85">
+          Pracownia kamieniarska
+        </p>
 
-  <!-- Dyskretne znaczniki architektoniczne kadru -->
-  <div class="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-6 pt-10 text-[11px] tracking-[0.22em] uppercase text-graphite md:px-10">
-    <span class="bg-limestone/75 px-2.5 py-1 backdrop-blur-[2px]">Pasiecznik · Dolny Śląsk</span>
-    <span class="hidden bg-limestone/75 px-2.5 py-1 backdrop-blur-[2px] sm:inline">Granit naturalny · {COMPANY.foundedLabel}</span>
-  </div>
+        <h1 class="font-serif text-5xl leading-[1.03] font-light text-limestone sm:text-6xl xl:text-[4.25rem]">
+          <em>Ponadczasowy</em> charakter w kamieniu naturalnym.
+        </h1>
 
-  <div class="hero-enter relative z-10 mx-auto w-full max-w-7xl px-6 pb-12 pt-20 md:px-10 md:pb-16">
-    <p class="mb-6 text-xs font-medium tracking-[0.24em] uppercase text-bronze">
-      {COMPANY.address.street} · {COMPANY.address.region} · {COMPANY.foundedLabel}
-    </p>
+        <p class="mt-6 max-w-md text-sm leading-relaxed text-limestone/85 md:text-base">
+          Tworzymy trwałe nagrobki, blaty kuchenne, schody i parapety z wyselekcjonowanych granitów.
+          Od surowego bloku w pracowni po precyzyjny montaż.
+        </p>
 
-    <h1 class="max-w-4xl font-serif text-5xl leading-[1.02] font-normal text-graphite sm:text-6xl md:text-7xl lg:text-[5.5rem]">
-      Rzemiosło w kamieniu naturalnym od 2004 roku.
-    </h1>
+        <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a
+            href="#realizacje"
+            class="organic-underline organic-underline-light text-xs font-medium tracking-[0.18em] uppercase text-limestone"
+          >
+            Poznaj realizacje
+          </a>
 
-    <div class="mt-10 grid items-end gap-10 lg:grid-cols-12">
-      <p class="max-w-xl text-base leading-relaxed text-graphite-muted md:text-lg lg:col-span-6">
-        Pracownia kamieniarska Marcina Rygasa w Pasieczniku. Tworzymy trwałe nagrobki, blaty
-        kuchenne, schody oraz parapety z wyselekcjonowanych granitów z Dolnego Śląska i świata.
-      </p>
+          <a
+            href="#wycena"
+            class="border border-limestone/70 bg-transparent px-6 py-3 text-xs font-medium tracking-[0.16em] uppercase text-limestone transition-colors hover:border-limestone hover:bg-limestone hover:text-graphite"
+          >
+            Wstępna wycena
+          </a>
+        </div>
+      </div>
 
-      <div class="flex flex-wrap items-center gap-x-10 gap-y-5 lg:col-span-6 lg:justify-end">
-        <a
-          href="#wycena"
-          class="border border-graphite bg-graphite px-9 py-4 text-xs font-medium tracking-[0.16em] uppercase text-limestone transition-all duration-200 hover:border-bronze hover:bg-bronze active:translate-y-px"
-        >
-          Oblicz wstępną wycenę
-        </a>
-
+      <div class="flex items-center justify-between border-t border-limestone/20 pt-5 text-xs text-limestone/85">
+        <span class="tracking-[0.14em] uppercase">Bezpośredni kontakt</span>
         <a
           href={COMPANY.phoneHref}
-          class="editorial-link tabular-nums text-sm font-medium tracking-[0.06em] text-graphite transition-colors hover:text-bronze"
+          class="tabular-nums font-medium tracking-[0.06em] text-limestone transition-opacity hover:opacity-80"
         >
-          <span class="text-xs tracking-[0.14em] uppercase text-graphite-muted">Telefon</span>
-          <span>{COMPANY.phone}</span>
+          {COMPANY.phone}
         </a>
       </div>
     </div>
 
-    <!-- Architektoniczny pasek indeksu na dolnej krawędzi ekranu powitalnego -->
-    <nav
-      aria-label="Spis sekcji"
-      class="mt-14 hidden grid-cols-4 border-t border-hairline/90 pt-5 md:grid"
-    >
-      {heroIndex.map((item) => (
-        <a
-          href={item.href}
-          class="group flex items-baseline gap-3 text-xs tracking-[0.16em] uppercase text-graphite-muted transition-colors hover:text-graphite"
-        >
-          <span class="text-bronze transition-transform duration-200 group-hover:translate-x-0.5">
-            {item.num}
+    <!-- Prawy pełnokrwisty kadr wideo z pływającym próbnikiem kamienia -->
+    <div class="hero-stone-backdrop relative min-h-[380px] overflow-hidden lg:col-span-7 lg:min-h-full">
+      <video
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover contrast-108 saturate-105"
+        poster="/images/hero-poster.jpg"
+        preload="metadata"
+        autoplay
+        muted
+        loop
+        playsinline
+        aria-hidden="true"
+      >
+        <source src="/images/hero.mp4" type="video/mp4" />
+      </video>
+
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-graphite/35 via-transparent to-graphite/10"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Pływająca pigułka z próbnikiem kamienia (Quorn "View featured tiles +" motif) -->
+      <a
+        href="#granity"
+        class="group absolute bottom-6 left-6 z-10 inline-flex items-center gap-3.5 border border-hairline/80 bg-limestone/95 px-4 py-3 shadow-md backdrop-blur-xs transition-transform duration-300 hover:-translate-y-0.5 md:bottom-8 md:left-8"
+      >
+        <span
+          class="h-10 w-10 shrink-0 border border-hairline"
+          style="background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.45) 0%, transparent 45%), repeating-radial-gradient(circle at 50% 50%, #dcd9d2 0px, #cfcbc3 2px, #e4e1da 4px, #c4c0b7 5px);"
+          aria-hidden="true"
+        ></span>
+        <span class="pr-1 text-left leading-tight">
+          <span class="block text-[10px] font-medium tracking-[0.18em] uppercase text-sage">
+            Wzornik płyt +
           </span>
-          <span>{item.label}</span>
-        </a>
+          <span class="mt-0.5 block font-serif text-lg text-graphite transition-colors group-hover:text-sage">
+            Granit Strzegom i 5 innych
+          </span>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 4-kolumnowy pasek USP na ciepłym piaskowym tle (#F3EBE2, Quorn USP Strip) -->
+  <div class="border-y border-hairline bg-sand py-14 lg:py-16">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 sm:grid-cols-2 md:px-10 lg:grid-cols-4 lg:gap-8">
+      {usps.map((item) => (
+        <div class="flex flex-col items-center text-center">
+          <div class="mb-4 flex h-11 w-11 items-center justify-center text-sage" aria-hidden="true">
+            {item.icon === 'stone' && (
+              <svg class="h-8 w-8" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.2">
+                <rect x="5" y="7" width="14" height="18" />
+                <path d="M19 11h8v14H13v-3" />
+                <path d="M9 13h6M9 17h4" />
+              </svg>
+            )}
+            {item.icon === 'workshop' && (
+              <svg class="h-8 w-8" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.2">
+                <path d="M4 14L16 5l12 9" />
+                <path d="M7 12v14h18V12" />
+                <path d="M13 26v-7h6v7" />
+              </svg>
+            )}
+            {item.icon === 'measure' && (
+              <svg class="h-8 w-8" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.2">
+                <path d="M5 22L22 5l5 5-17 17H5v-5z" />
+                <path d="M14 13l3 3M18 9l3 3M10 17l3 3" />
+              </svg>
+            )}
+            {item.icon === 'shield' && (
+              <svg class="h-8 w-8" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.2">
+                <path d="M16 4l10 4v8c0 6.5-4.3 10.7-10 12-5.7-1.3-10-5.5-10-12V8l10-4z" />
+                <path d="M12 16l3 3 5-6" />
+              </svg>
+            )}
+          </div>
+
+          <h2 class="font-serif text-3xl leading-tight text-graphite">
+            <em>{item.italic}</em> {item.regular}
+          </h2>
+          <p class="mt-2 max-w-[230px] text-xs leading-relaxed text-graphite-muted">
+            {item.caption}
+          </p>
+        </div>
       ))}
-    </nav>
+    </div>
   </div>
 </section>
