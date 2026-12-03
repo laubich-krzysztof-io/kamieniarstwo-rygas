@@ -1,5 +1,71 @@
 ---
 import { COMPANY } from '../data/company';
+import { GRANITES } from '../data/granites';
+
+const graniteById = new Map(GRANITES.map((g) => [g.id, g]));
+
+const heroSlides = [
+  {
+    id: 'realizacja-02',
+    image: '/images/realizacja-02.jpg',
+    alt: 'Nowoczesny blat kuchenny z wyspą w satynowanym granicie Nero Zimbabwe',
+    categoryLocation: 'Blaty kuchenne · Jelenia Góra',
+    stoneId: 'nero-zimbabwe',
+    stoneName: 'Nero Zimbabwe',
+    toneKey: graniteById.get('nero-zimbabwe')?.toneKey ?? 'dark',
+    finish: 'Satyna (mat)',
+    ken: 'in',
+    textureStyle: graniteById.get('nero-zimbabwe')?.textureStyle ?? '',
+  },
+  {
+    id: 'realizacja-08',
+    image: '/images/realizacja-08.jpg',
+    alt: 'Monolityczna okładzina kominka i parapety z granitu Impala',
+    categoryLocation: 'Kominki i parapety · Jelenia Góra',
+    stoneId: 'impala',
+    stoneName: 'Impala',
+    toneKey: graniteById.get('impala')?.toneKey ?? 'medium',
+    finish: 'Poler · cięcie 45°',
+    ken: 'out',
+    textureStyle: graniteById.get('impala')?.textureStyle ?? '',
+  },
+  {
+    id: 'realizacja-04',
+    image: '/images/realizacja-04.jpg',
+    alt: 'Zewnętrzne schody wejściowe z płomieniowanego granitu Strzegom',
+    categoryLocation: 'Schody zewnętrzne · Lwówek Śląski',
+    stoneId: 'strzegom',
+    stoneName: 'Strzegom',
+    toneKey: graniteById.get('strzegom')?.toneKey ?? 'light',
+    finish: 'Płomieniowanie',
+    ken: 'in',
+    textureStyle: graniteById.get('strzegom')?.textureStyle ?? '',
+  },
+  {
+    id: 'realizacja-01',
+    image: '/images/realizacja-01.jpg',
+    alt: 'Minimalistyczny nagrobek pojedynczy z czarnego granitu Szwed',
+    categoryLocation: 'Nagrobki · Lubomierz',
+    stoneId: 'szwed',
+    stoneName: 'Szwed',
+    toneKey: graniteById.get('szwed')?.toneKey ?? 'dark',
+    finish: 'Lustrzany poler',
+    ken: 'out',
+    textureStyle: graniteById.get('szwed')?.textureStyle ?? '',
+  },
+  {
+    id: 'realizacja-06',
+    image: '/images/realizacja-06.jpg',
+    alt: 'Jasny blat kuchenny z parapetem z granitu Kashmir White',
+    categoryLocation: 'Blaty z parapetem · Świeradów-Zdrój',
+    stoneId: 'kashmir-white',
+    stoneName: 'Kashmir White',
+    toneKey: graniteById.get('kashmir-white')?.toneKey ?? 'medium',
+    finish: 'Poler · na styk',
+    ken: 'in',
+    textureStyle: graniteById.get('kashmir-white')?.textureStyle ?? '',
+  },
+];
 
 const usps = [
   {
@@ -81,45 +147,123 @@ const usps = [
       </div>
     </div>
 
-    <!-- Prawy pełnokrwisty kadr wideo z pływającym próbnikiem kamienia -->
-    <div class="hero-stone-backdrop relative min-h-[380px] overflow-hidden lg:col-span-7 lg:min-h-full">
-      <video
-        class="pointer-events-none absolute inset-0 h-full w-full object-cover contrast-108 saturate-105"
-        poster="/images/hero-poster.jpg"
-        preload="metadata"
-        autoplay
-        muted
-        loop
-        playsinline
-        aria-hidden="true"
-      >
-        <source src="/images/hero.mp4" type="video/mp4" />
-      </video>
+    <!-- Prawy pełnokrwisty kadr fotograficzny z architektonicznym odsłanianiem (curtain reveal co 5 s) -->
+    <div
+      id="hero-showcase"
+      class="hero-showcase hero-stone-backdrop relative min-h-[420px] overflow-hidden lg:col-span-7 lg:min-h-full"
+      data-paused="false"
+      role="region"
+      aria-roledescription="pokaz slajdów"
+      aria-label="Wybrane realizacje Kamieniarstwo Marcin Rygas"
+    >
+      {heroSlides.map((slide, index) => (
+        <figure
+          class="hero-slide"
+          data-slide-index={index}
+          data-state={index === 0 ? 'active' : 'idle'}
+          data-ken={slide.ken}
+          aria-hidden={index === 0 ? 'false' : 'true'}
+        >
+          <img
+            src={slide.image}
+            alt={slide.alt}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchpriority={index === 0 ? 'high' : 'auto'}
+            decoding={index === 0 ? 'sync' : 'async'}
+            class="hero-slide-img contrast-104 saturate-104"
+          />
+          <!-- Subtelna krawędź architektoniczna przesuwająca się przy wejściu -->
+          <div
+            class="pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-limestone/45"
+            aria-hidden="true"
+          ></div>
+        </figure>
+      ))}
 
+      <!-- Subtelna winieta gwarantująca czytelność etykiet na jasnych i ciemnych kadrach -->
       <div
-        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-graphite/35 via-transparent to-graphite/10"
+        class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-graphite/50 via-graphite/5 to-graphite/15"
         aria-hidden="true"
       ></div>
 
-      <!-- Pływająca pigułka z próbnikiem kamienia (Quorn "View featured tiles +" motif) -->
+      <!-- Pływająca karta wzornika zsynchronizowana z aktualnym zdjęciem -->
       <a
+        id="hero-swatch-card"
         href="#granity"
-        class="group absolute bottom-6 left-6 z-10 inline-flex items-center gap-3.5 border border-hairline/80 bg-limestone/95 px-4 py-3 shadow-md backdrop-blur-xs transition-transform duration-300 hover:-translate-y-0.5 md:bottom-8 md:left-8"
+        data-stone-id={heroSlides[0].stoneId}
+        class="group absolute bottom-5 left-5 right-5 z-20 inline-flex items-center gap-3.5 border border-hairline/80 bg-limestone/95 px-4 py-3 shadow-md backdrop-blur-xs transition-transform duration-300 hover:-translate-y-0.5 sm:right-auto md:bottom-8 md:left-8"
       >
         <span
-          class="h-10 w-10 shrink-0 border border-hairline"
-          style="background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.45) 0%, transparent 45%), repeating-radial-gradient(circle at 50% 50%, #dcd9d2 0px, #cfcbc3 2px, #e4e1da 4px, #c4c0b7 5px);"
+          id="hero-swatch-sample"
+          class="h-11 w-11 shrink-0 border border-hairline transition-all duration-500"
+          style={`background: ${heroSlides[0].textureStyle};`}
           aria-hidden="true"
         ></span>
-        <span class="pr-1 text-left leading-tight">
-          <span class="block text-[10px] font-medium tracking-[0.18em] uppercase text-sage">
-            Wzornik płyt +
+        <span id="hero-swatch-copy" class="min-w-0 pr-1 text-left leading-tight">
+          <span
+            id="hero-swatch-eyebrow"
+            class="block truncate text-[10px] font-medium tracking-[0.18em] uppercase text-sage"
+          >
+            {heroSlides[0].categoryLocation}
           </span>
-          <span class="mt-0.5 block font-serif text-lg text-graphite transition-colors group-hover:text-sage">
-            Granit Strzegom i 5 innych
+          <span
+            id="hero-swatch-title"
+            class="mt-0.5 block truncate font-serif text-lg text-graphite transition-colors group-hover:text-sage"
+          >
+            <span id="hero-swatch-stone">{heroSlides[0].stoneName}</span> · <em id="hero-swatch-finish" class="text-graphite-muted">{heroSlides[0].finish}</em>
           </span>
         </span>
+        <span
+          class="ml-auto shrink-0 pl-2 text-xs font-medium tracking-[0.14em] text-sage transition-transform duration-300 group-hover:translate-x-0.5"
+          aria-hidden="true"
+        >
+          +
+        </span>
       </a>
+
+      <!-- Minimalistyczna redakcyjna nawigacja slajdów (licznik + pasek postępu 5 s + pauza) -->
+      <div class="absolute top-4 right-4 z-20 flex items-center gap-3 border border-limestone/20 bg-graphite/60 px-3.5 py-2 text-limestone backdrop-blur-sm sm:top-auto sm:right-8 sm:bottom-8">
+        <span class="tabular-nums text-[11px] font-medium tracking-[0.16em] text-limestone/90">
+          <span id="hero-slide-current">01</span>
+          <span class="mx-1 text-limestone/45">/</span>
+          <span class="text-limestone/65">0{heroSlides.length}</span>
+        </span>
+
+        <div class="flex items-center gap-1.5" role="tablist" aria-label="Wybierz kadr realizacji">
+          {heroSlides.map((slide, index) => (
+            <button
+              type="button"
+              class="hero-progress-btn group relative flex h-6 w-6 cursor-pointer items-center justify-center focus:outline-none focus-visible:ring-1 focus-visible:ring-limestone md:w-8"
+              data-progress-index={index}
+              data-active={index === 0 ? 'true' : 'false'}
+              data-passed="false"
+              role="tab"
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-label={`Pokaż realizację ${index + 1}: ${slide.stoneName} — ${slide.categoryLocation}`}
+            >
+              <span class="relative block h-[2px] w-full overflow-hidden bg-limestone/30 transition-colors group-hover:bg-limestone/50">
+                <span class="hero-progress-fill absolute inset-0 block bg-limestone"></span>
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <button
+          id="hero-pause-btn"
+          type="button"
+          class="flex h-6 w-6 cursor-pointer items-center justify-center text-limestone/80 transition-colors hover:text-limestone focus:outline-none focus-visible:ring-1 focus-visible:ring-limestone"
+          aria-label="Wstrzymaj automatyczną zmianę zdjęć"
+          aria-pressed="false"
+        >
+          <svg id="hero-icon-pause" class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <rect x="3.5" y="2.5" width="3" height="11" rx="0.5" />
+            <rect x="9.5" y="2.5" width="3" height="11" rx="0.5" />
+          </svg>
+          <svg id="hero-icon-play" class="hidden h-3.5 w-3.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4 2.8v10.4L13 8 4 2.8z" />
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -168,3 +312,225 @@ const usps = [
     </div>
   </div>
 </section>
+
+<script is:inline define:vars={{ heroSlides }}>
+  (() => {
+    const showcase = document.getElementById('hero-showcase');
+    if (!showcase) return;
+
+    const slides = Array.from(showcase.querySelectorAll('.hero-slide'));
+    const progressBtns = Array.from(showcase.querySelectorAll('.hero-progress-btn'));
+    const currentCounter = document.getElementById('hero-slide-current');
+    const swatchCard = document.getElementById('hero-swatch-card');
+    const swatchSample = document.getElementById('hero-swatch-sample');
+    const swatchCopy = document.getElementById('hero-swatch-copy');
+    const swatchEyebrow = document.getElementById('hero-swatch-eyebrow');
+    const swatchStone = document.getElementById('hero-swatch-stone');
+    const swatchFinish = document.getElementById('hero-swatch-finish');
+    const pauseBtn = document.getElementById('hero-pause-btn');
+    const iconPause = document.getElementById('hero-icon-pause');
+    const iconPlay = document.getElementById('hero-icon-play');
+
+    const SLIDE_DURATION = 5000;
+    const TRANSITION_MS = 1220;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let currentIndex = 0;
+    let isTransitioning = false;
+    let isManuallyPaused = prefersReducedMotion;
+    let isHoverPaused = false;
+    let timerId = null;
+    let cleanupTimerId = null;
+    let remainingMs = SLIDE_DURATION;
+    let timerStartedAt = performance.now();
+
+    const syncPauseUI = () => {
+      const effectivelyPaused = isManuallyPaused || isHoverPaused || document.hidden;
+      showcase.dataset.paused = effectivelyPaused ? 'true' : 'false';
+      if (pauseBtn) {
+        pauseBtn.setAttribute('aria-pressed', isManuallyPaused ? 'true' : 'false');
+        pauseBtn.setAttribute(
+          'aria-label',
+          isManuallyPaused
+            ? 'Wznów automatyczną zmianę zdjęć'
+            : 'Wstrzymaj automatyczną zmianę zdjęć'
+        );
+      }
+      if (iconPause && iconPlay) {
+        iconPause.classList.toggle('hidden', isManuallyPaused);
+        iconPlay.classList.toggle('hidden', !isManuallyPaused);
+      }
+    };
+
+    const clearTimer = () => {
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+        timerId = null;
+      }
+    };
+
+    const scheduleNext = (delay = remainingMs) => {
+      clearTimer();
+      if (isManuallyPaused || isHoverPaused || document.hidden) return;
+      timerStartedAt = performance.now();
+      timerId = window.setTimeout(() => {
+        goToSlide((currentIndex + 1) % slides.length);
+      }, delay);
+    };
+
+    const pauseAuto = () => {
+      if (timerId !== null) {
+        const elapsed = performance.now() - timerStartedAt;
+        remainingMs = Math.max(250, remainingMs - elapsed);
+        clearTimer();
+      }
+      syncPauseUI();
+    };
+
+    const resumeAuto = () => {
+      syncPauseUI();
+      if (!isManuallyPaused && !isHoverPaused && !document.hidden) {
+        scheduleNext(remainingMs);
+      }
+    };
+
+    const updateProgressBars = (activeIdx) => {
+      progressBtns.forEach((btn, idx) => {
+        btn.setAttribute('aria-selected', idx === activeIdx ? 'true' : 'false');
+        btn.dataset.passed = idx < activeIdx ? 'true' : 'false';
+        btn.dataset.active = 'false';
+      });
+      // Force reflow so the 5s fill bar restarts crisply from 0
+      void showcase.offsetWidth;
+      const activeBtn = progressBtns[activeIdx];
+      if (activeBtn) {
+        activeBtn.dataset.active = 'true';
+      }
+    };
+
+    const updateSwatchCard = (slideData) => {
+      if (!swatchCard || !swatchSample || !swatchEyebrow || !swatchStone || !swatchFinish || !swatchCopy) return;
+      swatchCard.dataset.stoneId = slideData.stoneId;
+      swatchSample.style.background = slideData.textureStyle;
+      swatchEyebrow.textContent = slideData.categoryLocation;
+      swatchStone.textContent = slideData.stoneName;
+      swatchFinish.textContent = slideData.finish;
+
+      swatchCopy.classList.remove('hero-swatch-animate');
+      void swatchCopy.offsetWidth;
+      swatchCopy.classList.add('hero-swatch-animate');
+    };
+
+    const goToSlide = (nextIdx) => {
+      if (nextIdx === currentIndex || nextIdx < 0 || nextIdx >= slides.length) return;
+      if (isTransitioning) {
+        if (cleanupTimerId !== null) {
+          window.clearTimeout(cleanupTimerId);
+          cleanupTimerId = null;
+        }
+        slides.forEach((s, i) => {
+          s.dataset.state = i === currentIndex ? 'active' : 'idle';
+        });
+      }
+
+      isTransitioning = true;
+      const prevIdx = currentIndex;
+      currentIndex = nextIdx;
+      remainingMs = SLIDE_DURATION;
+
+      const prevSlide = slides[prevIdx];
+      const nextSlide = slides[nextIdx];
+
+      slides.forEach((s, i) => {
+        if (i !== prevIdx && i !== nextIdx) {
+          s.dataset.state = 'idle';
+          s.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      prevSlide.dataset.state = 'leaving';
+      prevSlide.setAttribute('aria-hidden', 'true');
+
+      // Reset entering slide before applying animation
+      nextSlide.dataset.state = 'idle';
+      void nextSlide.offsetWidth;
+      nextSlide.dataset.state = 'entering';
+      nextSlide.setAttribute('aria-hidden', 'false');
+
+      if (currentCounter) {
+        currentCounter.textContent = String(nextIdx + 1).padStart(2, '0');
+      }
+
+      updateProgressBars(nextIdx);
+      updateSwatchCard(heroSlides[nextIdx]);
+
+      cleanupTimerId = window.setTimeout(() => {
+        prevSlide.dataset.state = 'idle';
+        nextSlide.dataset.state = 'active';
+        isTransitioning = false;
+        cleanupTimerId = null;
+      }, prefersReducedMotion ? 480 : TRANSITION_MS);
+
+      scheduleNext(SLIDE_DURATION);
+    };
+
+    // Click direct slide tabs
+    progressBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        goToSlide(idx);
+      });
+    });
+
+    // Pause/Play toggle
+    pauseBtn?.addEventListener('click', () => {
+      isManuallyPaused = !isManuallyPaused;
+      if (isManuallyPaused) {
+        pauseAuto();
+      } else {
+        resumeAuto();
+      }
+    });
+
+    // Hover pause (desktop) so the visitor can admire a realization
+    showcase.addEventListener('mouseenter', () => {
+      isHoverPaused = true;
+      pauseAuto();
+    });
+
+    showcase.addEventListener('mouseleave', () => {
+      isHoverPaused = false;
+      resumeAuto();
+    });
+
+    // Sync with granite showcase / calculator on swatch card click
+    swatchCard?.addEventListener('click', () => {
+      const activeSlide = heroSlides[currentIndex];
+      if (activeSlide) {
+        window.dispatchEvent(
+          new CustomEvent('rygas:select-stone', {
+            detail: {
+              stoneId: activeSlide.stoneId,
+              stoneName: activeSlide.stoneName,
+              toneKey: activeSlide.toneKey,
+            },
+          })
+        );
+      }
+    });
+
+    // Pause cleanly when browser tab is hidden
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        pauseAuto();
+      } else {
+        resumeAuto();
+      }
+    });
+
+    // Init
+    syncPauseUI();
+    if (!isManuallyPaused) {
+      scheduleNext(SLIDE_DURATION);
+    }
+  })();
+</script>

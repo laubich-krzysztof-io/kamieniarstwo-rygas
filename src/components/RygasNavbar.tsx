@@ -306,11 +306,14 @@ export default function RygasNavbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      const scrolled = window.scrollY > 90;
-      setIsScrolled(scrolled);
-      if (scrolled) {
-        setHoveredSubId(null);
-      }
+      const y = window.scrollY;
+      setIsScrolled((prev) => {
+        const next = prev ? y > 40 : y > 110;
+        if (next) {
+          setHoveredSubId(null);
+        }
+        return next;
+      });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -392,16 +395,15 @@ export default function RygasNavbar() {
       </div>
 
       {/* TIER 2: Główny pasek marki (oryginalne czerwone logo RYGAS + 3 filary nawigacji) */}
-      <div className="relative border-b border-hairline bg-limestone">
-        {/* Przedłużenie czerwonego tła logo do lewej krawędzi na szerokich ekranach */}
-        <div
-          aria-hidden="true"
-          style={{ backgroundColor: "#FF0000", width: "max(0px, calc(50% - 40rem))" }}
-          className="pointer-events-none absolute inset-y-0 left-0 hidden xl:block"
-        />
-
+      <div className="relative overflow-x-clip border-b border-hairline bg-limestone">
         <div className="mx-auto flex h-16 max-w-7xl items-stretch justify-between px-0 md:h-[72px] md:pr-10">
-          <div className="flex items-stretch">
+          <div className="relative flex items-stretch">
+            {/* Przedłużenie czerwonego tła logo do samej lewej krawędzi na każdej szerokości ekranu */}
+            <div
+              aria-hidden="true"
+              style={{ backgroundColor: "#FF0000" }}
+              className="pointer-events-none absolute inset-y-0 right-[calc(100%-2px)] w-[50vw]"
+            />
             {/* Oryginalny czerwony blok logo RYGAS */}
             <a
               href="#"
@@ -490,51 +492,52 @@ export default function RygasNavbar() {
         </div>
       </div>
 
-      {/* TIER 3: Dynamiczne podmenu (auto-ukrywa się po scrollu, jak w Quorn Stone) */}
-      <div
-        className={`hidden border-b border-hairline bg-limestone/95 transition-all duration-300 lg:block ${
-          isScrolled && !hoveredSubId
-            ? "pointer-events-none max-h-0 overflow-hidden border-b-0 opacity-0"
-            : "max-h-14 opacity-100"
-        }`}
-      >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-10">
-          <ul className="flex items-center gap-8" role="menubar" aria-label="Podmenu kategorii">
-            {currentPillar.subItems.map((sub) => {
-              const isOpen = hoveredSubId === sub.id;
-              return (
-                <li key={sub.id} role="none">
-                  <a
-                    href={sub.href}
-                    role="menuitem"
-                    aria-expanded={isOpen}
-                    onMouseEnter={() => handleOpenSub(sub.id)}
-                    onFocus={() => handleOpenSub(sub.id)}
-                    onClick={() => setHoveredSubId(null)}
-                    className={`inline-flex items-center gap-1.5 py-3.5 text-[11px] font-medium tracking-[0.16em] uppercase transition-colors ${
-                      isOpen ? "text-graphite" : "text-graphite-muted hover:text-graphite"
-                    }`}
-                  >
-                    <span className={isOpen ? "organic-underline" : ""}>{sub.label}</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-
-          <span className="text-[11px] tracking-[0.14em] uppercase text-graphite-muted">
-            {COMPANY.address.street} · {COMPANY.hours}
-          </span>
-        </div>
-      </div>
-
-      {/* 2-KARTKOWE PŁYWAJĄCE MEGA-MENU (Quorn Stone signature 2-card floating panel on sand backdrop) */}
-      {activeSubItem && (
+      {/* TIER 3 + Mega-Menu: poza flow dokumentu, aby ukrywanie podmenu przy scrollu nie powodowało podskoku strony */}
+      <div className="pointer-events-none absolute inset-x-0 top-full z-20 hidden lg:block">
         <div
-          className="nav-drop-enter absolute left-0 right-0 top-full z-50 hidden border-b border-hairline bg-limestone-alt/98 py-7 shadow-xl backdrop-blur-md lg:block"
-          onMouseEnter={clearCloseTimer}
-          onMouseLeave={scheduleClose}
+          className={`h-11 border-b border-hairline bg-limestone/95 backdrop-blur-sm transition-[transform,opacity] duration-300 ease-out will-change-transform ${
+            isScrolled && !hoveredSubId
+              ? "pointer-events-none -translate-y-full opacity-0"
+              : "pointer-events-auto translate-y-0 opacity-100"
+          }`}
         >
+          <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-10">
+            <ul className="flex items-center gap-8" role="menubar" aria-label="Podmenu kategorii">
+              {currentPillar.subItems.map((sub) => {
+                const isOpen = hoveredSubId === sub.id;
+                return (
+                  <li key={sub.id} role="none">
+                    <a
+                      href={sub.href}
+                      role="menuitem"
+                      aria-expanded={isOpen}
+                      onMouseEnter={() => handleOpenSub(sub.id)}
+                      onFocus={() => handleOpenSub(sub.id)}
+                      onClick={() => setHoveredSubId(null)}
+                      className={`inline-flex items-center gap-1.5 py-3 text-[11px] font-medium tracking-[0.16em] uppercase transition-colors ${
+                        isOpen ? "text-graphite" : "text-graphite-muted hover:text-graphite"
+                      }`}
+                    >
+                      <span className={isOpen ? "organic-underline" : ""}>{sub.label}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <span className="text-[11px] tracking-[0.14em] uppercase text-graphite-muted">
+              {COMPANY.address.street} · {COMPANY.hours}
+            </span>
+          </div>
+        </div>
+
+        {/* 2-KARTKOWE PŁYWAJĄCE MEGA-MENU (Quorn Stone signature 2-card floating panel on sand backdrop) */}
+        {activeSubItem && (
+          <div
+            className="nav-drop-enter pointer-events-auto relative z-50 border-b border-hairline bg-limestone-alt/98 py-7 shadow-xl backdrop-blur-md"
+            onMouseEnter={clearCloseTimer}
+            onMouseLeave={scheduleClose}
+          >
           <div className="mx-auto grid max-w-7xl grid-cols-12 gap-6 px-10">
             {/* Lewa karta pływająca (~25%): Kategoria + Szybkie linki + Concierge */}
             <div className="col-span-3 flex flex-col justify-between border border-hairline bg-limestone p-7">
@@ -657,7 +660,8 @@ export default function RygasNavbar() {
             </div>
           </div>
         </div>
-      )}
+        )}
+      </div>
 
       {/* Mobilne menu rozwijane */}
       {mobileOpen && (

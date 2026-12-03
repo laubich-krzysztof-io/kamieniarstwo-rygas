@@ -229,13 +229,142 @@
   animation-play-state: paused;
 }
 
+/* Architektoniczny pokaz zdjęć w Hero (curtain reveal + subtelny Ken Burns) */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: clip-path, opacity;
+}
+
+.hero-slide[data-state="active"] {
+  z-index: 2;
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.hero-slide[data-state="entering"] {
+  z-index: 3;
+  opacity: 1;
+  animation: heroCurtainReveal 1.2s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.hero-slide[data-state="leaving"] {
+  z-index: 1;
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.hero-slide[data-state="leaving"] .hero-slide-img {
+  filter: brightness(0.84);
+  transition: filter 1.1s ease;
+}
+
+.hero-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.hero-slide[data-state="active"] .hero-slide-img,
+.hero-slide[data-state="entering"] .hero-slide-img {
+  animation: heroKenBurnsIn 6.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.hero-slide[data-ken="out"][data-state="active"] .hero-slide-img,
+.hero-slide[data-ken="out"][data-state="entering"] .hero-slide-img {
+  animation: heroKenBurnsOut 6.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.hero-showcase[data-paused="true"] .hero-slide-img,
+.hero-showcase[data-paused="true"] .hero-progress-fill {
+  animation-play-state: paused !important;
+}
+
+@keyframes heroCurtainReveal {
+  0% {
+    clip-path: inset(0 0 0 100%);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes heroKenBurnsIn {
+  0% {
+    transform: scale(1.09) translate3d(1.2%, 0, 0);
+  }
+  100% {
+    transform: scale(1.01) translate3d(-0.6%, -0.4%, 0);
+  }
+}
+
+@keyframes heroKenBurnsOut {
+  0% {
+    transform: scale(1.01) translate3d(-0.8%, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(0.8%, -0.3%, 0);
+  }
+}
+
+@keyframes heroProgressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-fill {
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.hero-progress-btn[data-active="true"] .hero-progress-fill {
+  animation: heroProgressFill 5000ms linear forwards;
+}
+
+.hero-progress-btn[data-passed="true"] .hero-progress-fill {
+  transform: scaleX(1);
+  animation: none;
+}
+
+@keyframes heroSwatchSwap {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-swatch-animate {
+  animation: heroSwatchSwap 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .hero-enter,
   .nav-drop-enter,
-  .demo-marquee-track {
-    animation: none;
+  .demo-marquee-track,
+  .hero-slide-img,
+  .hero-swatch-animate {
+    animation: none !important;
+  }
+  .hero-slide[data-state="entering"] {
+    animation: none !important;
+    clip-path: inset(0 0 0 0);
+    transition: opacity 0.45s ease;
   }
 }
