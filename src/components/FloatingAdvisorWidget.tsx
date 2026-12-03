@@ -203,30 +203,25 @@ export default function FloatingAdvisorWidget() {
 
   return (
     <>
-      {/* Desktop: Podwójny słupek po prawej stronie z żywym próbnikiem kamienia */}
-      <div className="fixed top-1/2 right-0 z-40 hidden -translate-y-1/2 flex-col items-end gap-2 md:flex">
+      {/* Desktop: Wyraźny, wygodny przycisk Doradcy AI w prawym dolnym rogu + żywy próbnik wyceny */}
+      <div className="fixed right-6 bottom-6 z-40 hidden flex-col items-end gap-2.5 md:flex">
         <a
           href="#wycena"
-          className={`group flex items-center border-y border-l bg-limestone-alt text-graphite transition-colors duration-300 hover:border-graphite ${
-            pricePulse ? 'border-bronze' : 'border-hairline'
+          className={`group flex items-center gap-3 border bg-limestone/95 px-3.5 py-2 text-graphite shadow-md backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sage ${
+            pricePulse ? 'border-sage ring-2 ring-sage/25' : 'border-hairline'
           }`}
           aria-label={`Przejdź do wyceny: ${formatCurrency(context.priceMin)} – ${formatCurrency(context.priceMax)}`}
         >
-          <span className="flex w-11 flex-col items-center justify-center gap-1.5 py-3.5">
-            <span
-              className="h-4 w-4 border border-hairline"
-              style={{ background: activeGranite.textureStyle }}
-              title={activeGranite.name}
-            />
-            <span className="text-[9px] font-medium tracking-[0.18em] uppercase text-bronze">
-              PLN
-            </span>
-          </span>
-          <span className="max-w-0 overflow-hidden whitespace-nowrap border-l border-transparent text-left transition-all duration-300 ease-out group-hover:max-w-[240px] group-hover:border-hairline group-hover:px-4 group-hover:py-3">
+          <span
+            className="h-5 w-5 shrink-0 border border-hairline"
+            style={{ background: activeGranite.textureStyle }}
+            title={activeGranite.name}
+          />
+          <span className="text-left leading-tight">
             <span className="block text-[10px] tracking-[0.14em] uppercase text-graphite-muted">
-              {activeGranite.name} · Widełki
+              {activeGranite.name} · Wycena
             </span>
-            <span className="tabular-nums font-serif text-lg text-graphite">
+            <span className="tabular-nums font-serif text-base font-medium text-graphite">
               {formatCurrency(context.priceMin)} – {formatCurrency(context.priceMax)}
             </span>
           </span>
@@ -235,40 +230,66 @@ export default function FloatingAdvisorWidget() {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          aria-label="Otwórz Doradcę AI"
+          aria-label="Otwórz okno rozmowy z programem Doradca AI"
           aria-expanded={isOpen}
-          className="group flex cursor-pointer items-center border-y border-l border-bronze bg-graphite text-limestone"
+          className="group flex min-h-[56px] cursor-pointer items-center gap-3.5 border border-sage-dark/40 bg-sage px-5 py-3 text-limestone shadow-xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-sage-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-graphite focus-visible:ring-offset-2"
         >
-          <span className="flex w-11 flex-col items-center justify-center gap-2.5 py-5">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping bg-bronze opacity-60"></span>
-              <span className="relative inline-flex h-2 w-2 bg-bronze"></span>
-            </span>
-            <span
-              className="text-[11px] font-medium tracking-[0.2em] uppercase"
-              style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
+          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center border border-limestone/25 bg-limestone/12">
+            <svg
+              className="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              aria-hidden="true"
             >
-              Doradca
+              <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.38-4.13-1.05L3 21l1.55-5.13A8.5 8.5 0 1 1 21 12Z" />
+              <path d="M9.5 11.5h.01M12 11.5h.01M14.5 11.5h.01" strokeLinecap="round" strokeWidth="2" />
+            </svg>
+            <span className="absolute -right-1 -top-1 flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-limestone opacity-70"></span>
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-limestone"></span>
             </span>
           </span>
-          <span className="max-w-0 overflow-hidden whitespace-nowrap border-l border-transparent text-left transition-all duration-300 ease-out group-hover:max-w-[250px] group-hover:border-bronze/40 group-hover:px-5 group-hover:py-4">
-            <span className="block text-[10px] tracking-[0.16em] uppercase text-bronze">
-              Asystent AI pracowni
+
+          <span className="text-left leading-tight">
+            <span className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] uppercase text-limestone/85">
+              <span>Asystent AI</span>
+              <span className="border border-limestone/35 px-1.5 py-0.5 text-[9px] tracking-[0.12em]">
+                AI
+              </span>
             </span>
-            <span className="font-serif text-xl text-limestone">{hoverSubline}</span>
+            <span className="mt-0.5 block font-serif text-xl leading-none text-limestone">
+              Zapytaj Doradcę AI
+            </span>
+            <span className="mt-1 block text-[11px] text-limestone/80 transition-colors group-hover:text-limestone">
+              {hoverSubline}
+            </span>
           </span>
         </button>
       </div>
 
-      {/* Mobile: dyskretny uchwyt nad dolnym paskiem */}
+      {/* Mobile: dobrze widoczny i wygodny przycisk nad dolnym paskiem */}
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        aria-label="Otwórz Doradcę AI"
-        className="fixed right-4 bottom-20 z-40 flex cursor-pointer items-center gap-2.5 border border-bronze bg-graphite px-4 py-2.5 text-xs font-medium tracking-[0.14em] uppercase text-limestone md:hidden"
+        aria-label="Otwórz okno rozmowy z programem Doradca AI"
+        aria-expanded={isOpen}
+        className="fixed right-4 bottom-16 z-40 flex min-h-[48px] cursor-pointer items-center gap-2.5 border border-sage-dark/40 bg-sage px-4 py-2.5 text-limestone shadow-lg transition-transform active:scale-95 md:hidden"
       >
-        <span className="h-2 w-2 bg-bronze"></span>
-        <span>Doradca AI</span>
+        <svg
+          className="h-4 w-4 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          aria-hidden="true"
+        >
+          <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.38-4.13-1.05L3 21l1.55-5.13A8.5 8.5 0 1 1 21 12Z" />
+        </svg>
+        <span className="text-xs font-semibold tracking-[0.14em] uppercase">
+          Zapytaj Doradcę AI
+        </span>
       </button>
 
       {/* Tło przy otwartym panelu */}
@@ -298,11 +319,14 @@ export default function FloatingAdvisorWidget() {
                 title={`Wybrany kamień: ${activeGranite.name}`}
               />
               <div>
-                <p className="text-xs font-medium tracking-[0.18em] uppercase text-bronze">
-                  Doradca AI · Pracownia Rygas
+                <p className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] uppercase text-sage">
+                  <span className="border border-sage/40 bg-sage/10 px-1.5 py-0.5 text-[10px] text-sage">
+                    System AI
+                  </span>
+                  <span>Pracownia Rygas</span>
                 </p>
-                <h3 className="mt-0.5 font-serif text-2xl text-graphite md:text-3xl">
-                  Konsultacja online
+                <h3 className="mt-1 font-serif text-2xl text-graphite md:text-3xl">
+                  Wirtualny Doradca AI
                 </h3>
               </div>
             </div>
@@ -335,7 +359,32 @@ export default function FloatingAdvisorWidget() {
           </div>
         </div>
 
-        <div className="flex-1 space-y-5 overflow-y-auto px-6 py-6">
+        <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
+          {/* Obowiązkowa informacja o przejrzystości AI (Rozporządzenie UE 2024/1689 — Akt o AI, art. 50 ust. 1 i 5) */}
+          <div
+            id="ai-eu-disclosure"
+            role="note"
+            aria-label="Informacja prawna o systemie sztucznej inteligencji"
+            className="border border-sage/35 bg-limestone-alt p-4 text-xs leading-relaxed text-graphite"
+          >
+            <p className="font-semibold tracking-[0.06em] uppercase text-sage">
+              Informacja (Akt o AI UE, art. 50): Odpowiada program AI
+            </p>
+            <p className="mt-1.5 text-graphite-muted">
+              Rozmawiasz z automatycznym systemem sztucznej inteligencji (AI), a nie z pracownikiem
+              pracowni. Odpowiedzi generowane są automatycznie, mają charakter wyłącznie poglądowy
+              i nie stanowią oferty handlowej (art. 66 § 1 KC).
+            </p>
+            <p className="mt-1.5 text-[11px] text-graphite-muted">
+              Nie wpisuj w czacie danych osobowych (imienia, nazwiska, adresu, numeru PESEL).
+              Wiążący pomiar i wycenę uzyskasz telefonicznie:{' '}
+              <a href={COMPANY.phoneHref} className="font-medium text-graphite underline">
+                {COMPANY.phone}
+              </a>
+              .
+            </p>
+          </div>
+
           <div>
             <div className="mb-2.5 flex items-center justify-between gap-2">
               <p className="text-[11px] tracking-[0.16em] uppercase text-graphite-muted">
@@ -388,8 +437,10 @@ export default function FloatingAdvisorWidget() {
                         : 'border-bronze bg-limestone-alt p-4 text-graphite'
                     }`}
                   >
-                    <p className="mb-1 text-[11px] font-medium tracking-[0.14em] uppercase text-bronze">
-                      {msg.role === 'user' ? 'Twoje pytanie' : 'Doradca pracowni Rygas'}
+                    <p className="mb-1 text-[11px] font-medium tracking-[0.14em] uppercase text-sage">
+                      {msg.role === 'user'
+                        ? 'Twoje pytanie'
+                        : 'Program AI · Odpowiedź automatyczna'}
                     </p>
                     <p className="whitespace-pre-line text-sm leading-relaxed">
                       {renderInlineBold(msg.content)}
@@ -450,7 +501,8 @@ export default function FloatingAdvisorWidget() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 disabled={isLoading}
-                placeholder="Wpisz pytanie o kamień lub montaż..."
+                aria-describedby="ai-eu-disclosure"
+                placeholder="Zadaj pytanie programowi AI (bez danych osobowych)..."
                 className="flex-1 border border-hairline bg-limestone px-4 py-3 text-sm text-graphite focus:border-graphite focus:outline-none disabled:opacity-60"
               />
               <button
