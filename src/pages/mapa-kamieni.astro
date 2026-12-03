@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import StoneWorldMap from '../components/StoneWorldMap';
+import Footer from '../components/Footer.astro';
+import MobileStickyBar from '../components/MobileStickyBar.astro';
+import FloatingAdvisorWidget from '../components/FloatingAdvisorWidget';
+---
+
+<Layout
+  title="Mapa złóż i szlaków kamienia — Kamieniarstwo Marcin Rygas"
+  description="Interaktywna mapa świata: złoża najcenniejszych kamieni naturalnych, szlaki kontenerowców i pociągów towarowych do Europy oraz światowi liderzy eksportu kamienia."
+>
+  <Navbar />
+
+  <main>
+    <!-- Nagłówek strony w estetyce Quorn Stone -->
+    <section class="border-b border-hairline bg-limestone-alt py-12 md:py-16">
+      <div class="mx-auto max-w-7xl px-6 md:px-10">
+        <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-3xl">
+            <p class="text-[11px] font-medium tracking-[0.2em] uppercase text-sage">
+              Atlas kamienia naturalnego · Etap 1 &amp; 2
+            </p>
+            <h1 class="mt-3 font-serif text-4xl leading-[1.06] font-light text-graphite md:text-6xl">
+              Od kamieniołomu świata{' '}
+              <span class="italic text-sage-dark">aż po pracownię w Pasieczniku</span>
+            </h1>
+            <p class="mt-4 max-w-2xl text-sm leading-relaxed text-graphite-muted md:text-base">
+              Odkryj miejsca wydobycia najcenniejszych granitów, kwarcytów, marmurów i onyksów, a
+              następnie przełącz na Etap 2, aby zobaczyć animowane szlaki kontenerowców i pociągów
+              towarowych do Europy oraz światowych liderów eksportu.
+            </p>
+          </div>
+
+          <div class="shrink-0">
+            <a
+              href="/#granity"
+              class="inline-flex items-center gap-2 border border-hairline bg-limestone px-5 py-3 text-[11px] font-medium tracking-[0.16em] uppercase text-graphite transition-colors hover:border-graphite"
+            >
+              ← Wróć do wzornika granitów
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <StoneWorldMap client:load />
+  </main>
+
+  <Footer />
+  <MobileStickyBar />
+  <FloatingAdvisorWidget client:load />
+</Layout>

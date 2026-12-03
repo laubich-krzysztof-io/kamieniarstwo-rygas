@@ -351,6 +351,93 @@
   animation: heroSwatchSwap 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* =========================================================
+   Wirtualna Mapa Złóż & Szlaków (Etap 1 & Etap 2 — WOW FX)
+   ========================================================= */
+@keyframes quarryRipple {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+.quarry-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: quarryRipple 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.quarry-ripple-delayed {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: quarryRipple 2.4s cubic-bezier(0.16, 1, 0.3, 1) 1.2s infinite;
+}
+
+@keyframes routeDashFlow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.route-flow-active {
+  animation: routeDashFlow 1.6s linear infinite;
+}
+
+@keyframes routeDrawIn {
+  from {
+    stroke-dashoffset: 1800;
+    opacity: 0.25;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.route-draw-in {
+  stroke-dasharray: 1800;
+  animation: routeDrawIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mapPanelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.map-panel-reveal {
+  animation: mapPanelReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes stonePreviewDrift {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+.stone-preview-drift {
+  animation: stonePreviewDrift 10s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -359,7 +446,13 @@
   .nav-drop-enter,
   .demo-marquee-track,
   .hero-slide-img,
-  .hero-swatch-animate {
+  .hero-swatch-animate,
+  .quarry-ripple,
+  .quarry-ripple-delayed,
+  .route-flow-active,
+  .route-draw-in,
+  .map-panel-reveal,
+  .stone-preview-drift {
     animation: none !important;
   }
   .hero-slide[data-state="entering"] {

@@ -93,24 +93,46 @@ const PILLARS: { id: PillarId; label: string; subItems: SubNavItem[] }[] = [
       {
         id: "wzornik",
         label: "Wzornik granitów",
-        href: "#granity",
+        href: "/#granity",
         categoryTitle: "Wyselekcjonowane granity",
         quickLinks: [
-          { label: "Granity jasne (Strzegom)", href: "#granity" },
-          { label: "Granity średnie (Impala, Kashmir)", href: "#granity" },
-          { label: "Granity ciemne (Szwed, Nero)", href: "#granity" },
-          { label: "Porównaj wykończenia", href: "#granity" },
+          { label: "Granity jasne (Strzegom)", href: "/#granity" },
+          { label: "Granity średnie (Impala, Kashmir)", href: "/#granity" },
+          { label: "Granity ciemne (Szwed, Nero)", href: "/#granity" },
+          { label: "Mapa złóż świata (Nowość)", href: "/mapa-kamieni" },
         ],
         facetTitle: "Powierzchnie płyt",
         facetItems: [
-          { label: "Poler lustrzany", note: "Wydobywa głębię ziarna", href: "#granity" },
-          { label: "Satyna (mat)", note: "Szlachetne, miękkie odbicie", href: "#granity" },
-          { label: "Płomieniowanie", note: "Struktura antypoślizgowa", href: "#granity" },
-          { label: "Oględziny w pracowni", note: "Pasiecznik 2", href: "#kontakt" },
+          { label: "Poler lustrzany", note: "Wydobywa głębię ziarna", href: "/#granity" },
+          { label: "Satyna (mat)", note: "Szlachetne, miękkie odbicie", href: "/#granity" },
+          { label: "Płomieniowanie", note: "Struktura antypoślizgowa", href: "/#granity" },
+          { label: "Oględziny w pracowni", note: "Pasiecznik 2", href: "/#kontakt" },
         ],
         featuredImage: "/images/realizacja-06.jpg",
         featuredCaption: "Kashmir White · Blat z parapetem",
-        featuredHref: "#granity",
+        featuredHref: "/#granity",
+      },
+      {
+        id: "mapa-kamieni",
+        label: "Mapa złóż świata",
+        href: "/mapa-kamieni",
+        categoryTitle: "Atlas złóż kamienia",
+        quickLinks: [
+          { label: "Otwórz wirtualną mapę", href: "/mapa-kamieni" },
+          { label: "Złoża wzornika Rygas", href: "/mapa-kamieni" },
+          { label: "Najcenniejsze kamienie świata", href: "/mapa-kamieni" },
+          { label: "Wróć do wzornika", href: "/#granity" },
+        ],
+        facetTitle: "Regiony wydobycia",
+        facetItems: [
+          { label: "Polska i Skandynawia", note: "Strzegom, Szwed, Larvik", href: "/mapa-kamieni" },
+          { label: "Włochy i Basen Śródziemnomorski", note: "Calacatta, Portoro, Thassos", href: "/mapa-kamieni" },
+          { label: "Brazylia i Madagaskar", note: "Patagonia, Azul Bahia, Labradoryt", href: "/mapa-kamieni" },
+          { label: "Indie i Afryka Południowa", note: "Kashmir, Impala, Nero Zimbabwe", href: "/mapa-kamieni" },
+        ],
+        featuredImage: "/images/granit-nero-zimbabwe.jpg",
+        featuredCaption: "Pochodzenie bloków · Mapa świata",
+        featuredHref: "/mapa-kamieni",
       },
       {
         id: "liternictwo",
@@ -375,13 +397,16 @@ export default function RygasNavbar() {
             {COMPANY.foundedLabel} · Własna pracownia w Pasieczniku · Dolny Śląsk
           </p>
           <div className="hidden items-center gap-6 md:flex">
-            <a href="#granity" className="opacity-90 transition-opacity hover:opacity-100">
+            <a href="/mapa-kamieni" className="font-semibold opacity-95 transition-opacity hover:opacity-100">
+              Mapa kamieni
+            </a>
+            <a href="/#granity" className="opacity-90 transition-opacity hover:opacity-100">
               Wzornik granitów
             </a>
-            <a href="#proces" className="opacity-90 transition-opacity hover:opacity-100">
+            <a href="/#proces" className="opacity-90 transition-opacity hover:opacity-100">
               Proces prac
             </a>
-            <a href="#kontakt" className="opacity-90 transition-opacity hover:opacity-100">
+            <a href="/#kontakt" className="opacity-90 transition-opacity hover:opacity-100">
               Dojazd i kontakt
             </a>
             <a
@@ -406,7 +431,7 @@ export default function RygasNavbar() {
             />
             {/* Oryginalny czerwony blok logo RYGAS */}
             <a
-              href="#"
+              href="/"
               aria-label="Kamieniarstwo Marcin Rygas — strona główna"
               style={{ backgroundColor: "#FF0000" }}
               className="diag-cut-left relative z-10 flex shrink-0 items-center gap-3 py-2 pl-4 pr-11 text-white transition-opacity hover:opacity-95 md:pl-8 md:pr-14"
@@ -464,7 +489,7 @@ export default function RygasNavbar() {
           {/* Prawa strona Tier 2: CTA + Mobile menu */}
           <div className="flex items-center gap-3 pr-4 md:pr-0">
             <a
-              href="#wycena"
+              href="/#wycena"
               className="hidden border border-sage bg-sage px-5 py-2.5 text-[11px] font-medium tracking-[0.16em] uppercase text-limestone transition-colors hover:border-sage-dark hover:bg-sage-dark sm:inline-flex"
             >
               Bezpłatna wycena
