@@ -224,6 +224,7 @@ export const STONE_ORIGINS: StoneOrigin[] = [
     highlights: ['Możliwość bookmatchingu', 'Najwyższy prestiż architektoniczny', 'Ograniczona podaż czystych bloków'],
     swatchStyle:
       'linear-gradient(125deg, #fcfaf5 0%, #f1ece1 42%, #c9ab78 46%, #f9f6ef 52%, #9a968e 78%, #faf8f3 100%)',
+    image: '/images/world-calacatta-gold.webp',
     routeId: 'rail-med-eu',
     transitTime: '3–5 dni (kolej intermodalna / Brenner)',
     transportBadge: 'Marina di Carrara → Kolej UE',
@@ -245,6 +246,7 @@ export const STONE_ORIGINS: StoneOrigin[] = [
     highlights: ['Ściśle ograniczony obszar wydobycia', 'Dramatyczny złoty rysunek', 'Wnętrza pałacowe i jachty'],
     swatchStyle:
       'linear-gradient(130deg, #141415 0%, #1d1c1a 38%, #cfa04c 42%, #111112 49%, #b88738 74%, #151516 100%)',
+    image: '/images/world-portoro.webp',
     routeId: 'rail-med-eu',
     transitTime: '3–5 dni (kolej intermodalna / Brenner)',
     transportBadge: 'La Spezia / Carrara → Kolej UE',
@@ -266,6 +268,7 @@ export const STONE_ORIGINS: StoneOrigin[] = [
     highlights: ['Przezierny — efekt podświetlenia LED', 'Twardszy od granitu', 'Unikatowe slaby wielkoformatowe'],
     swatchStyle:
       'linear-gradient(135deg, #efe8da 0%, #c8b698 30%, #2f2b27 52%, #e6dcc8 72%, #9d7e54 100%)',
+    image: '/images/world-patagonia-quartzite.webp',
     routeId: 'sea-brazil-eu',
     transitTime: '22–28 dni (Vitória → Carrara / Rotterdam)',
     transportBadge: "Kontenerowiec 20'DC",
@@ -287,6 +290,7 @@ export const STONE_ORIGINS: StoneOrigin[] = [
     highlights: ['Naturalny błękit sodalitowy', 'Bardzo rzadkie złoże', 'Wyjątkowa głębia po wypolerowaniu'],
     swatchStyle:
       'linear-gradient(140deg, #1c4e7a 0%, #3a7ab0 45%, #e6e4de 58%, #15395b 100%)',
+    image: '/images/world-azul-bahia.webp',
     routeId: 'sea-brazil-eu',
     transitTime: '22–28 dni (Salvador → Carrara / Rotterdam)',
     transportBadge: "Kontenerowiec 20'DC",
@@ -308,6 +312,7 @@ export const STONE_ORIGINS: StoneOrigin[] = [
     highlights: ['Wysoka twardość i odporność', 'Rzadki niebieski odcień kwarcytu', 'Wrażliwa logistyka blokowa'],
     swatchStyle:
       'linear-gradient(120deg, #d8e4ec 0%, #5c89ad 45%, #eef3f6 70%, #3c6587 100%)',
+    image: '/images/world-azul-macaubas.webp',
     routeId: 'sea-brazil-eu',
     transitTime: '22–28 dni (Vitória → Carrara / Rotterdam)',
     transportBadge: "Kontenerowiec 20'DC",
@@ -329,6 +334,7 @@ export const STONE_ORIGINS: StoneOrigin[] = [
     highlights: ['Zjawisko labradoryzacji (iryzacji)', 'Półszlachetne inkluzje mineralne', 'Trudna dostępność dużych slabów'],
     swatchStyle:
       'linear-gradient(135deg, #1a2126 0%, #1c5b6e 40%, #2d8793 52%, #181c20 80%, #326e68 100%)',
+    image: '/images/world-lemurian-blue.webp',
     routeId: 'sea-africa-eu',
     transitTime: '32–42 dni (Toamasina → Antwerpia / Carrara)',
     transportBadge: "Kontenerowiec 20'DC",
@@ -350,6 +356,7 @@ export const STONE_ORIGINS: StoneOrigin[] = [
     highlights: ['Perłowy refleks kryształów', 'Eksport na cały świat', 'Wysoka odporność na warunki zewnętrzne'],
     swatchStyle:
       'linear-gradient(145deg, #2d3e4a 0%, #4d6a7a 42%, #233039 75%, #5b7885 100%)',
+    image: '/images/world-blue-pearl.webp',
     routeId: 'sea-scandinavia',
     transitTime: '4–6 dni (Larvik → Hamburg / Gdynia)',
     transportBadge: 'Fracht bałtycko-północny',
@@ -371,6 +378,7 @@ export const STONE_ORIGINS: StoneOrigin[] = [
     highlights: ['Największy eksporter marmuru świata', 'Ogromna różnorodność złóż', 'Masowy eksport bloków i płyt'],
     swatchStyle:
       'linear-gradient(135deg, #efe7d9 0%, #d9cbb6 50%, #c6b399 100%)',
+    image: '/images/world-afyon-trawertyn.webp',
     routeId: 'rail-med-eu',
     transitTime: '7–12 dni (Izmir / koleją przez Bałkany)',
     transportBadge: 'Morze Śródziemne / Intermodal',
@@ -392,6 +400,7 @@ export const STONE_ORIGINS: StoneOrigin[] = [
     highlights: ['Pełna przepuszczalność światła', 'Ciepłe miodowe i zielone pasma', 'Wymaga precyzyjnego wzmacniania żywicą'],
     swatchStyle:
       'linear-gradient(125deg, #f3d69b 0%, #d49642 48%, #f8e7be 72%, #b67328 100%)',
+    image: '/images/world-onyks-miodowy.webp',
     routeId: 'sea-india-eu',
     transitTime: '26–34 dni (Karaczi → Suez → Rotterdam)',
     transportBadge: "Kontenerowiec 20'DC",
@@ -412,6 +421,7 @@ export const STONE_ORIGINS: StoneOrigin[] = [
       'Słynny grecki marmur o niemal śnieżnobiałej, drobnoziarnistej i jednolitej strukturze, odbijającej światło jak kryształ cukru.',
     highlights: ['Czysta, bezżyłowa biel', 'Właściwości chłodzące', 'Kluczowy eksport Grecji do Europy i Azji'],
     swatchStyle: 'linear-gradient(135deg, #ffffff 0%, #f5f3ee 60%, #eae7e0 100%)',
+    image: '/images/world-thassos-white.webp',
     routeId: 'rail-med-eu',
     transitTime: '5–8 dni (Saloniki → kolej intermodalna UE)',
     transportBadge: 'Korytarz Bałkański / Kolej',

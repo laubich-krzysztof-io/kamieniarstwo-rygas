@@ -40,12 +40,6 @@ const QUICK_PROMPTS: Record<RealizationCategory, string[]> = {
   ],
 };
 
-const HOVER_HINTS: Record<RealizationCategory, string> = {
-  nagrobki: 'Dobór kamienia i liternictwa →',
-  blaty: 'Poler, satyna czy otwory? →',
-  schody: 'Płomieniowanie i montaż →',
-};
-
 const formatCurrency = (value: number) =>
   value.toLocaleString('pl-PL').replace(/\s/g, ' ') + ' zł';
 
@@ -74,7 +68,10 @@ export default function FloatingAdvisorWidget() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pricePulse, setPricePulse] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const prevPriceRef = useRef<string>(`${DEFAULT_CONTEXT.priceMin}-${DEFAULT_CONTEXT.priceMax}`);
+  const pulseTimerRef = useRef<number | null>(null);
 
   const activeGranite = useMemo(() => {
     if (!context.selectedStoneName) return GRANITES[0];
@@ -147,7 +144,8 @@ export default function FloatingAdvisorWidget() {
         if (nextKey !== prevPriceRef.current) {
           prevPriceRef.current = nextKey;
           setPricePulse(true);
-          window.setTimeout(() => setPricePulse(false), 750);
+          if (pulseTimerRef.current) window.clearTimeout(pulseTimerRef.current);
+          pulseTimerRef.current = window.setTimeout(() => setPricePulse(false), 2800);
         }
         setContext(customEvent.detail);
       }
@@ -192,90 +190,128 @@ export default function FloatingAdvisorWidget() {
     };
   }, [context, messages, isLoading, isOpen]);
 
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 140);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (pulseTimerRef.current) window.clearTimeout(pulseTimerRef.current);
+    };
+  }, []);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     void sendQuestion(input);
   };
 
-  const hoverSubline = context.selectedStoneName
-    ? `Zapytaj o ${context.selectedStoneName} →`
-    : HOVER_HINTS[context.category];
+  const isDesktopExpanded = !isScrolled || isHovered || pricePulse;
 
   return (
     <>
-      {/* Desktop: Wyraźny, wygodny przycisk Doradcy AI w prawym dolnym rogu + żywy próbnik wyceny */}
-      <div className="fixed right-6 bottom-6 z-40 hidden flex-col items-end gap-2.5 md:flex">
-        <a
-          href="#wycena"
-          className={`group flex items-center gap-3 border bg-limestone/95 px-3.5 py-2 text-graphite shadow-md backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sage ${
+      {/* Desktop: Kompaktowy dok Doradcy AI — po scrollowaniu zwija się do dyskretnej kostki kamiennej 48×48px, rozwijanej przy najechaniu */}
+      <div
+        className="fixed right-5 bottom-5 z-40 hidden items-center md:flex"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
+        <div
+          className={`flex h-12 items-center border bg-limestone/95 shadow-lg backdrop-blur-xs transition-all duration-300 ease-out ${
             pricePulse ? 'border-sage ring-2 ring-sage/25' : 'border-hairline'
           }`}
-          aria-label={`Przejdź do wyceny: ${formatCurrency(context.priceMin)} – ${formatCurrency(context.priceMax)}`}
         >
-          <span
-            className="h-5 w-5 shrink-0 border border-hairline"
-            style={{ background: activeGranite.textureStyle }}
-            title={activeGranite.name}
-          />
-          <span className="text-left leading-tight">
-            <span className="block text-[10px] tracking-[0.14em] uppercase text-graphite-muted">
-              {activeGranite.name} · Wycena
-            </span>
-            <span className="tabular-nums font-serif text-base font-medium text-graphite">
-              {formatCurrency(context.priceMin)} – {formatCurrency(context.priceMax)}
-            </span>
-          </span>
-        </a>
+          {/* Rozwijana część z ceną i etykietą — ukryta po scrollowaniu, aby nie zasłaniać treści */}
+          <div
+            className={`flex items-center overflow-hidden transition-all duration-300 ease-out ${
+              isDesktopExpanded ? 'max-w-[340px] opacity-100' : 'max-w-0 opacity-0'
+            }`}
+          >
+            <a
+              href="#wycena"
+              className="flex h-12 shrink-0 items-center gap-2.5 border-r border-hairline px-3 text-graphite transition-colors hover:bg-limestone-alt"
+              aria-label={`Przejdź do wyceny: ${formatCurrency(context.priceMin)} – ${formatCurrency(context.priceMax)}`}
+              tabIndex={isDesktopExpanded ? 0 : -1}
+            >
+              <span
+                className="h-4 w-4 shrink-0 border border-hairline"
+                style={{ background: activeGranite.textureStyle }}
+                title={activeGranite.name}
+              />
+              <span className="whitespace-nowrap text-left leading-none">
+                <span className="block text-[9px] tracking-[0.14em] uppercase text-graphite-muted">
+                  {activeGranite.name}
+                </span>
+                <span className="mt-0.5 block tabular-nums font-serif text-sm font-medium text-graphite">
+                  {formatCurrency(context.priceMin)} – {formatCurrency(context.priceMax)}
+                </span>
+              </span>
+            </a>
 
-        <button
-          type="button"
-          onClick={() => setIsOpen(true)}
-          aria-label="Otwórz okno rozmowy z programem Doradca AI"
-          aria-expanded={isOpen}
-          className="group flex min-h-[56px] cursor-pointer items-center gap-3.5 border border-sage-dark/40 bg-sage px-5 py-3 text-limestone shadow-xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-sage-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-graphite focus-visible:ring-offset-2"
-        >
-          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center border border-limestone/25 bg-limestone/12">
+            <button
+              type="button"
+              onClick={() => setIsOpen(true)}
+              tabIndex={isDesktopExpanded ? 0 : -1}
+              className="flex h-12 shrink-0 cursor-pointer items-center bg-sage px-3.5 text-left text-limestone transition-colors hover:bg-sage-dark"
+            >
+              <span className="whitespace-nowrap leading-none">
+                <span className="block text-[9px] font-semibold tracking-[0.16em] uppercase text-limestone/80">
+                  Asystent AI
+                </span>
+                <span className="mt-0.5 block font-serif text-base leading-none text-limestone">
+                  Zapytaj Doradcę
+                </span>
+              </span>
+            </button>
+          </div>
+
+          {/* Stały, kompaktowy przycisk ikonowy 48×48px (widoczny zawsze, także po zwinięciu) */}
+          <button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            aria-label="Otwórz okno rozmowy z programem Doradca AI"
+            aria-expanded={isOpen}
+            className={`relative flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center bg-sage text-limestone transition-colors hover:bg-sage-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-graphite focus-visible:ring-offset-2 ${
+              isDesktopExpanded ? 'border-l border-limestone/20' : ''
+            }`}
+          >
             <svg
               className="h-5 w-5"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.6"
+              strokeWidth="1.7"
               aria-hidden="true"
             >
               <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.38-4.13-1.05L3 21l1.55-5.13A8.5 8.5 0 1 1 21 12Z" />
               <path d="M9.5 11.5h.01M12 11.5h.01M14.5 11.5h.01" strokeLinecap="round" strokeWidth="2" />
             </svg>
-            <span className="absolute -right-1 -top-1 flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-limestone opacity-70"></span>
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-limestone"></span>
+            <span
+              className="absolute right-1 bottom-1 border border-limestone/35 bg-sage-dark/90 px-1 py-px text-[8px] font-semibold leading-none tracking-[0.08em] uppercase text-limestone"
+              aria-hidden="true"
+            >
+              AI
             </span>
-          </span>
-
-          <span className="text-left leading-tight">
-            <span className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] uppercase text-limestone/85">
-              <span>Asystent AI</span>
-              <span className="border border-limestone/35 px-1.5 py-0.5 text-[9px] tracking-[0.12em]">
-                AI
+            {!isScrolled && (
+              <span className="absolute -right-1 -top-1 flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage-dark opacity-60"></span>
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full border border-limestone bg-sage"></span>
               </span>
-            </span>
-            <span className="mt-0.5 block font-serif text-xl leading-none text-limestone">
-              Zapytaj Doradcę AI
-            </span>
-            <span className="mt-1 block text-[11px] text-limestone/80 transition-colors group-hover:text-limestone">
-              {hoverSubline}
-            </span>
-          </span>
-        </button>
+            )}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile: dobrze widoczny i wygodny przycisk nad dolnym paskiem */}
+      {/* Mobile: pełniejsza pigułka na górze strony, po scrollowaniu kompaktowa kostka 44×44px nad dolnym paskiem */}
       <button
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="Otwórz okno rozmowy z programem Doradca AI"
         aria-expanded={isOpen}
-        className="fixed right-4 bottom-16 z-40 flex min-h-[48px] cursor-pointer items-center gap-2.5 border border-sage-dark/40 bg-sage px-4 py-2.5 text-limestone shadow-lg transition-transform active:scale-95 md:hidden"
+        className={`fixed right-3.5 bottom-16 z-40 flex h-11 cursor-pointer items-center justify-center border border-sage-dark/40 bg-sage text-limestone shadow-lg transition-all duration-300 active:scale-95 md:hidden ${
+          isScrolled ? 'w-11 px-0' : 'gap-2 px-3.5'
+        }`}
       >
         <svg
           className="h-4 w-4 shrink-0"
@@ -287,9 +323,18 @@ export default function FloatingAdvisorWidget() {
         >
           <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.38-4.13-1.05L3 21l1.55-5.13A8.5 8.5 0 1 1 21 12Z" />
         </svg>
-        <span className="text-xs font-semibold tracking-[0.14em] uppercase">
-          Zapytaj Doradcę AI
-        </span>
+        {isScrolled ? (
+          <span
+            className="absolute right-0.5 bottom-0.5 border border-limestone/35 bg-sage-dark/90 px-1 py-px text-[7px] font-semibold leading-none tracking-[0.06em] uppercase"
+            aria-hidden="true"
+          >
+            AI
+          </span>
+        ) : (
+          <span className="text-[11px] font-semibold tracking-[0.12em] uppercase">
+            Doradca AI
+          </span>
+        )}
       </button>
 
       {/* Tło przy otwartym panelu */}
