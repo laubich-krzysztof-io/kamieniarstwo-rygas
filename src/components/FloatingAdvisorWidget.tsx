@@ -303,15 +303,13 @@ export default function FloatingAdvisorWidget() {
         </div>
       </div>
 
-      {/* Mobile: pełniejsza pigułka na górze strony, po scrollowaniu kompaktowa kostka 44×44px nad dolnym paskiem */}
+      {/* Mobile: zawsze kompaktowa kostka 44×44px nad dolnym paskiem, aby nie zasłaniać tekstu w Hero ani przy scrollu */}
       <button
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="Otwórz okno rozmowy z programem Doradca AI"
         aria-expanded={isOpen}
-        className={`fixed right-3.5 bottom-16 z-40 flex h-11 cursor-pointer items-center justify-center border border-sage-dark/40 bg-sage text-limestone shadow-lg transition-all duration-300 active:scale-95 md:hidden ${
-          isScrolled ? 'w-11 px-0' : 'gap-2 px-3.5'
-        }`}
+        className="fixed right-3.5 bottom-[68px] z-40 flex h-11 w-11 cursor-pointer items-center justify-center border border-sage-dark/40 bg-sage text-limestone shadow-lg transition-transform active:scale-95 md:hidden"
       >
         <svg
           className="h-4 w-4 shrink-0"
@@ -323,18 +321,12 @@ export default function FloatingAdvisorWidget() {
         >
           <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.38-4.13-1.05L3 21l1.55-5.13A8.5 8.5 0 1 1 21 12Z" />
         </svg>
-        {isScrolled ? (
-          <span
-            className="absolute right-0.5 bottom-0.5 border border-limestone/35 bg-sage-dark/90 px-1 py-px text-[7px] font-semibold leading-none tracking-[0.06em] uppercase"
-            aria-hidden="true"
-          >
-            AI
-          </span>
-        ) : (
-          <span className="text-[11px] font-semibold tracking-[0.12em] uppercase">
-            Doradca AI
-          </span>
-        )}
+        <span
+          className="absolute right-0.5 bottom-0.5 border border-limestone/35 bg-sage-dark/90 px-1 py-px text-[7px] font-semibold leading-none tracking-[0.06em] uppercase"
+          aria-hidden="true"
+        >
+          AI
+        </span>
       </button>
 
       {/* Tło przy otwartym panelu */}
