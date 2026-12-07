@@ -77,7 +77,7 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ error: `Wysyłka online jest chwilowo niedostępna. Zadzwoń: ${COMPANY.phone}.` }, 503);
   }
 
-  const messages = cleanMessages(body.messages, 30);
+  const messages = cleanMessages(body.messages, 20);
   let summary = '';
   const apiKey = env('ANTHROPIC_API_KEY');
   if (apiKey && messages.length > 0) {
@@ -108,7 +108,9 @@ export const POST: APIRoute = async ({ request }) => {
     note ? `\nUwagi klienta:\n${note}` : '',
     configuration ? `\nWybór w kalkulatorze (widełki orientacyjne): ${configuration}` : '',
     summaryLine,
-    messages.length > 0 ? `\nZAPIS ROZMOWY:\n\n${transcriptOf(messages)}` : '',
+    messages.length > 0
+      ? `\nZAPIS ROZMOWY (przesłany z przeglądarki klienta, niezweryfikowany; doradca AI nie składa ofert):\n\n${transcriptOf(messages)}`
+      : '',
   ]
     .filter(Boolean)
     .join('\n');

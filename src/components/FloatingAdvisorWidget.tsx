@@ -75,7 +75,10 @@ export default function FloatingAdvisorWidget() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showLead, setShowLead] = useState(false);
-  const rememberLead = useLeadFollowUp(messages);
+  const { rememberLead, resetLeadCount } = useLeadFollowUp(messages);
+  const panelRef = useRef<HTMLElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
   const [pricePulse, setPricePulse] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -208,6 +211,53 @@ export default function FloatingAdvisorWidget() {
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [context, messages, isLoading, isOpen]);
+
+  // Po otwarciu fokus wchodzi do okna czatu, a reszta strony jest nieaktywna (inert).
+  // Po zamknięciu fokus wraca na przycisk, który otworzył okno.
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    const island = panel.closest('astro-island') ?? panel;
+    const outside = Array.from(document.body.children).filter(
+      (el) => el !== island && !el.contains(island)
+    );
+    if (isOpen) {
+      openerRef.current = document.activeElement as HTMLElement | null;
+      outside.forEach((el) => el.setAttribute('inert', ''));
+      inputRef.current?.focus();
+    } else {
+      outside.forEach((el) => el.removeAttribute('inert'));
+      if (openerRef.current?.isConnected) openerRef.current.focus();
+      openerRef.current = null;
+    }
+  }, [isOpen]);
+
+  // Tab nie wychodzi poza okno czatu, dopóki jest otwarte.
+  useEffect(() => {
+    if (!isOpen) return;
+    const onTab = (event: KeyboardEvent) => {
+      const panel = panelRef.current;
+      if (event.key !== 'Tab' || !panel) return;
+      const items = Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled])'
+        )
+      ).filter((el) => el.getClientRects().length > 0);
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || !panel.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !panel.contains(active))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener('keydown', onTab);
+    return () => window.removeEventListener('keydown', onTab);
+  }, [isOpen]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -359,6 +409,7 @@ export default function FloatingAdvisorWidget() {
 
       {/* Wysuwany panel boczny (Drawer) z Doradcą AI */}
       <aside
+        ref={panelRef}
         role="dialog"
         inert={!isOpen}
         aria-modal="true"
@@ -456,6 +507,7 @@ export default function FloatingAdvisorWidget() {
                   onClick={() => {
                     setMessages([]);
                     setError(null);
+                    resetLeadCount();
                   }}
                   className="cursor-pointer text-xs tracking-[0.12em] uppercase text-graphite-muted underline hover:text-graphite"
                 >
@@ -575,6 +627,7 @@ export default function FloatingAdvisorWidget() {
             </label>
             <div className="flex gap-2">
               <input
+                ref={inputRef}
                 id="drawer-ai-input"
                 type="text"
                 maxLength={1000}
