@@ -13,12 +13,17 @@ interface ChatMessage {
 }
 
 const DEFAULT_CONTEXT: AdvisorContextPayload = {
+  touched: false,
   category: 'nagrobki',
   categoryLabel: CATEGORY_LABELS.nagrobki,
+  sizeId: SIZE_OPTIONS.nagrobki[0].id,
   sizeLabel: SIZE_OPTIONS.nagrobki[0].label,
   style: 'klasyczny',
+  tone: 'light',
   stoneLabel: STONE_TONE_MULTIPLIERS.light.label,
+  stoneId: 'strzegom',
   selectedStoneName: 'Strzegom',
+  addonIds: ['pomiar-montaz'],
   addons: ['Pomiar na miejscu i profesjonalny montaż'],
   priceMin: 5000,
   priceMax: 6100,
@@ -38,7 +43,7 @@ const QUICK_PROMPTS: Record<RealizationCategory, string[]> = {
   schody: [
     'Dlaczego schody zewnętrzne się płomieniuje?',
     'Czy Strzegom sprawdzi się na zewnątrz?',
-    'Jaka grubość stopni jest zalecana?',
+    'Jaki kamień na schody zewnętrzne?',
   ],
 };
 
@@ -107,16 +112,18 @@ export default function FloatingAdvisorWidget() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           messages: nextMessages.slice(-12),
-          context: {
-            categoryLabel: activeCtx.categoryLabel,
-            sizeLabel: activeCtx.sizeLabel,
-            style: activeCtx.style,
-            stoneLabel: activeCtx.stoneLabel,
-            selectedStoneName: activeCtx.selectedStoneName,
-            addons: activeCtx.addons,
-            priceMin: activeCtx.priceMin,
-            priceMax: activeCtx.priceMax,
-          },
+          ...(activeCtx.touched
+            ? {
+                context: {
+                  category: activeCtx.category,
+                  sizeId: activeCtx.sizeId,
+                  style: activeCtx.style,
+                  tone: activeCtx.tone,
+                  stoneId: activeCtx.stoneId,
+                  addonIds: activeCtx.addonIds,
+                },
+              }
+            : {}),
         }),
       });
 
@@ -165,7 +172,15 @@ export default function FloatingAdvisorWidget() {
       const finish = customEvent.detail?.finish;
       setIsOpen(true);
       if (stoneName) {
-        const updatedCtx = { ...context, selectedStoneName: stoneName };
+        const matchedGranite = GRANITES.find(
+          (g) => g.name.toLowerCase() === stoneName.toLowerCase()
+        );
+        const updatedCtx: AdvisorContextPayload = {
+          ...context,
+          touched: true,
+          stoneId: matchedGranite?.id ?? context.stoneId,
+          selectedStoneName: stoneName,
+        };
         setContext(updatedCtx);
         const finishNote = finish ? ` w wykończeniu „${finish}”` : '';
         void sendQuestion(

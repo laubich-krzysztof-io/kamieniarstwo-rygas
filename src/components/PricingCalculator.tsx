@@ -31,6 +31,7 @@ const formatCurrency = (value: number) =>
   value.toLocaleString('pl-PL').replace(/\s/g, ' ') + ' zł';
 
 export default function PricingCalculator() {
+  const [touched, setTouched] = useState(false);
   const [step, setStep] = useState<StepNumber>(1);
   const [category, setCategory] = useState<RealizationCategory>('nagrobki');
   const [sizeId, setSizeId] = useState<string>(SIZE_OPTIONS.nagrobki[0].id);
@@ -40,6 +41,7 @@ export default function PricingCalculator() {
   const [selectedAddons, setSelectedAddons] = useState<string[]>(['pomiar-montaz']);
 
   const handleCategoryChange = (nextCategory: RealizationCategory) => {
+    setTouched(true);
     setCategory(nextCategory);
     setSizeId(SIZE_OPTIONS[nextCategory][0].id);
     setSelectedAddons((prev) =>
@@ -64,6 +66,7 @@ export default function PricingCalculator() {
       if (stoneName) {
         setSelectedStoneName(stoneName);
       }
+      setTouched(true);
       setStep(3);
       };
 
@@ -87,6 +90,7 @@ export default function PricingCalculator() {
       if (detail.stoneName) {
         setSelectedStoneName(detail.stoneName);
       }
+      setTouched(true);
       setStep(2);
       };
 
@@ -99,6 +103,7 @@ export default function PricingCalculator() {
   }, []);
 
   const toggleAddon = (addonId: string) => {
+    setTouched(true);
     setSelectedAddons((prev) =>
       prev.includes(addonId) ? prev.filter((id) => id !== addonId) : [...prev, addonId]
     );
@@ -117,24 +122,36 @@ export default function PricingCalculator() {
     [category]
   );
 
+  const selectedStoneId = useMemo(
+    () =>
+      selectedStoneName
+        ? GRANITES.find((g) => g.name.toLowerCase() === selectedStoneName.toLowerCase())?.id ?? null
+        : null,
+    [selectedStoneName]
+  );
+
   // Synchronizacja bieżącego wyboru z pływającym słupkiem po prawej stronie
   useEffect(() => {
+    const validAddons = availableAddons.filter((a) => selectedAddons.includes(a.id));
     const payload = {
+      touched,
       category,
       categoryLabel: CATEGORY_LABELS[category],
+      sizeId: currentSize.id,
       sizeLabel: currentSize.label,
       style,
+      tone,
       stoneLabel: STONE_TONE_MULTIPLIERS[tone].label,
+      stoneId: selectedStoneId,
       selectedStoneName,
-      addons: availableAddons
-        .filter((a) => selectedAddons.includes(a.id))
-        .map((a) => a.label),
+      addonIds: validAddons.map((a) => a.id),
+      addons: validAddons.map((a) => a.label),
       priceMin: priceRange.min,
       priceMax: priceRange.max,
     };
     (window as Window & { __rygasCalcContext?: typeof payload }).__rygasCalcContext = payload;
     window.dispatchEvent(new CustomEvent('rygas:calc-updated', { detail: payload }));
-  }, [category, currentSize.label, style, tone, selectedStoneName, availableAddons, selectedAddons, priceRange]);
+  }, [touched, category, currentSize.id, currentSize.label, style, tone, selectedStoneId, selectedStoneName, availableAddons, selectedAddons, priceRange]);
 
   const matchedRealizations = useMemo(() => {
     const scored = GALLERY_ITEMS.map((item) => {
@@ -276,7 +293,10 @@ export default function PricingCalculator() {
                 <div className="pt-4">
                   <button
                     type="button"
-                    onClick={() => setStep(2)}
+                    onClick={() => {
+                      setTouched(true);
+                      setStep(2);
+                    }}
                     className="cursor-pointer border border-graphite bg-graphite px-8 py-4 text-xs font-medium tracking-[0.14em] uppercase text-limestone transition-colors hover:border-bronze hover:bg-bronze"
                   >
                     Dalej: Gabaryt i styl →
@@ -308,7 +328,10 @@ export default function PricingCalculator() {
                           key={option.id}
                           type="button"
                           aria-pressed={isSelected}
-                          onClick={() => setSizeId(option.id)}
+                          onClick={() => {
+                            setTouched(true);
+                            setSizeId(option.id);
+                          }}
                           className={`flex w-full cursor-pointer items-center justify-between px-5 py-4 text-left transition-colors ${
                             isSelected
                               ? 'border-l-2 border-l-bronze bg-limestone-alt/80'
@@ -344,7 +367,10 @@ export default function PricingCalculator() {
                           key={styleOpt.id}
                           type="button"
                           aria-pressed={isSelected}
-                          onClick={() => setStyle(styleOpt.id)}
+                          onClick={() => {
+                            setTouched(true);
+                            setStyle(styleOpt.id);
+                          }}
                           className={`cursor-pointer border p-5 text-left transition-colors ${
                             isSelected
                               ? 'border-graphite bg-limestone-alt'
@@ -401,7 +427,10 @@ export default function PricingCalculator() {
                     </span>
                     <button
                       type="button"
-                      onClick={() => setSelectedStoneName(null)}
+                      onClick={() => {
+                        setTouched(true);
+                        setSelectedStoneName(null);
+                      }}
                       className="cursor-pointer text-xs tracking-wider uppercase text-bronze underline"
                     >
                       Wyczyść
@@ -432,6 +461,7 @@ export default function PricingCalculator() {
                           type="button"
                           aria-pressed={isSelected}
                           onClick={() => {
+                            setTouched(true);
                             setTone(key);
                             if (key === 'consult') {
                               setSelectedStoneName(null);

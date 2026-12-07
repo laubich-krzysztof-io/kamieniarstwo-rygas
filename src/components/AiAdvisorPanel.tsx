@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import type { RealizationCategory } from '../data/gallery';
+import type { RealizationCategory, RealizationStyle } from '../data/gallery';
+import type { StoneSelectionKey } from '../data/pricingConfig';
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -7,12 +8,17 @@ interface ChatMessage {
 }
 
 export interface AdvisorContextPayload {
+  touched?: boolean;
   category: RealizationCategory;
   categoryLabel: string;
+  sizeId: string;
   sizeLabel: string;
-  style: string;
+  style: RealizationStyle;
+  tone: StoneSelectionKey;
   stoneLabel: string;
+  stoneId: string | null;
   selectedStoneName: string | null;
+  addonIds: string[];
   addons: string[];
   priceMin: number;
   priceMax: number;
