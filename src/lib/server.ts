@@ -88,6 +88,7 @@ export async function askClaude(
       body: JSON.stringify({
         model: env('ANTHROPIC_MODEL') ?? DEFAULT_MODEL,
         max_tokens: maxTokens,
+        output_config: { effort: 'low' },
         system,
         messages,
       }),
@@ -97,7 +98,12 @@ export async function askClaude(
       console.error('Anthropic API status', response.status);
       return { ok: false, status: response.status };
     }
-    const data = (await response.json()) as { content?: Array<{ type: string; text?: string }> };
+    const data = (await response.json()) as {
+      stop_reason?: string;
+      content?: Array<{ type: string; text?: string }>;
+    };
+    if (data.stop_reason === 'refusal') return { ok: false, status: 422 };
+    if (data.stop_reason === 'max_tokens') console.warn('Odpowiedź Claude ucięta (max_tokens)');
     const text =
       data.content
         ?.filter((block) => block.type === 'text' && typeof block.text === 'string')

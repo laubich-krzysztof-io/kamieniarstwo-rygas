@@ -78,6 +78,16 @@ const jsonLd = {
     <!-- Structured Data (LocalBusiness / HomeAndConstructionBusiness) -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
+    <script>
+      import { initBotId } from 'botid/client/core';
+      initBotId({
+        protect: [
+          { path: '/api/advisor', method: 'POST' },
+          { path: '/api/lead', method: 'POST' },
+        ],
+      });
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

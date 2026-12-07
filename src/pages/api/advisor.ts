@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { checkBotId } from 'botid/server';
 import { COMPANY } from '../../data/company';
 import { GRANITES } from '../../data/granites';
 import { PRICES_CONFIRMED } from '../../data/pricingConfig';
@@ -89,6 +90,11 @@ function cleanContext(value: unknown): AdvisorContext | undefined {
 }
 
 export const POST: APIRoute = async ({ request }) => {
+  const { isBot } = await checkBotId();
+  if (isBot) {
+    return json({ error: `Nie udało się wysłać. Zadzwoń: ${COMPANY.phone}.` }, 403);
+  }
+
   if (isForeignOrigin(request)) return json({ error: 'Niedozwolone źródło zapytania.' }, 403);
 
   const apiKey = env('ANTHROPIC_API_KEY');
@@ -115,7 +121,7 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ error: `Za dużo pytań w krótkim czasie. Spróbuj za chwilę lub zadzwoń: ${COMPANY.phone}.` }, 429);
   }
 
-  const result = await askClaude(apiKey, buildSystemPrompt(cleanContext(body.context)), messages, 1200);
+  const result = await askClaude(apiKey, buildSystemPrompt(cleanContext(body.context)), messages, 2000);
   if (!result.ok) {
     return json({ error: `Nie udało się uzyskać odpowiedzi. Spróbuj ponownie lub zadzwoń: ${COMPANY.phone}.` }, 502);
   }

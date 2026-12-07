@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { checkBotId } from 'botid/server';
 import { COMPANY } from '../../data/company';
 import {
   askClaude,
@@ -27,6 +28,11 @@ const transcriptOf = (messages: ChatMessage[]) =>
   messages.map((m) => `${m.role === 'user' ? 'KLIENT' : 'DORADCA AI'}: ${m.content}`).join('\n\n');
 
 export const POST: APIRoute = async ({ request }) => {
+  const { isBot } = await checkBotId();
+  if (isBot) {
+    return json({ error: `Nie udało się wysłać. Zadzwoń: ${COMPANY.phone}.` }, 403);
+  }
+
   if (isForeignOrigin(request)) return json({ error: 'Niedozwolone źródło zapytania.' }, 403);
 
   let body: Record<string, unknown>;
@@ -80,10 +86,17 @@ export const POST: APIRoute = async ({ request }) => {
       apiKey,
       SUMMARY_PROMPT,
       [{ role: 'user', content: `<rozmowa>\n${transcriptOf(messages)}\n</rozmowa>` }],
-      600
+      1500
     );
     if (result.ok) summary = result.text;
   }
+
+  const summaryLine =
+    messages.length > 0
+      ? summary
+        ? `\nSTRESZCZENIE ROZMOWY (przygotowane przez AI, sprawdź w zapisie):\n${summary}`
+        : '\nStreszczenie AI niedostępne, patrz zapis rozmowy.'
+      : '';
 
   const text = [
     followUp ? 'UZUPEŁNIENIE wcześniejszego zgłoszenia ze strony' : 'Nowe zapytanie ze strony',
@@ -94,7 +107,7 @@ export const POST: APIRoute = async ({ request }) => {
     `Miejscowość: ${city || 'nie podano'}`,
     note ? `\nUwagi klienta:\n${note}` : '',
     configuration ? `\nWybór w kalkulatorze (widełki orientacyjne): ${configuration}` : '',
-    summary ? `\nSTRESZCZENIE ROZMOWY (przygotowane przez AI, sprawdź w zapisie):\n${summary}` : '',
+    summaryLine,
     messages.length > 0 ? `\nZAPIS ROZMOWY:\n\n${transcriptOf(messages)}` : '',
   ]
     .filter(Boolean)
