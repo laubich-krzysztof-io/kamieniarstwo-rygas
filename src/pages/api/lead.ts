@@ -69,11 +69,11 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ error: `Za dużo zgłoszeń z tego łącza. Zadzwoń: ${COMPANY.phone}.` }, 429);
   }
 
-  const resendKey = env('RESEND_API_KEY');
+  const brevoKey = env('BREVO_API_KEY');
   const to = env('LEAD_EMAIL_TO');
   const from = env('LEAD_EMAIL_FROM');
-  if (!resendKey || !to || !from) {
-    console.error('Brak konfiguracji e-mail: RESEND_API_KEY, LEAD_EMAIL_TO, LEAD_EMAIL_FROM');
+  if (!brevoKey || !to || !from) {
+    console.error('Brak konfiguracji e-mail: BREVO_API_KEY, LEAD_EMAIL_TO, LEAD_EMAIL_FROM');
     return json({ error: `Wysyłka online jest chwilowo niedostępna. Zadzwoń: ${COMPANY.phone}.` }, 503);
   }
 
@@ -116,20 +116,21 @@ export const POST: APIRoute = async ({ request }) => {
     .join('\n');
 
   try {
-    const response = await fetch('https://api.resend.com/emails', {
+    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${resendKey}` },
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'api-key': brevoKey },
       body: JSON.stringify({
-        from,
-        to: [to],
+        sender: { name: 'Formularz ze strony', email: from },
+        to: [{ email: to }],
         subject: `${followUp ? 'Uzupełnienie' : 'Zapytanie'} ze strony: ${name}${city ? ` (${city})` : ''}`,
-        text,
-        ...(email ? { reply_to: email } : {}),
+        textContent: text,
+        ...(email ? { replyTo: { email } } : {}),
       }),
       signal: AbortSignal.timeout(15_000),
     });
     if (!response.ok) {
-      console.error('Resend API status', response.status);
+      const detail = (await response.json().catch(() => null)) as { code?: string } | null;
+      console.error('Brevo API status', response.status, detail?.code ?? '');
       return json({ error: `Nie udało się wysłać zgłoszenia. Zadzwoń: ${COMPANY.phone}.` }, 502);
     }
   } catch {

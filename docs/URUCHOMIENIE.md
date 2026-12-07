@@ -1,11 +1,11 @@
 # Uruchomienie: strona + doradca AI + zapytania na e-mail
 
 ## 1. Zmienne środowiskowe (Vercel → Settings → Environment Variables)
-Wzór w `.env.example`: `ANTHROPIC_API_KEY`, `RESEND_API_KEY`, `LEAD_EMAIL_TO`, `LEAD_EMAIL_FROM`.
+Wzór w `.env.example`: `ANTHROPIC_API_KEY`, `BREVO_API_KEY`, `LEAD_EMAIL_TO`, `LEAD_EMAIL_FROM`.
 Opcjonalnie `ANTHROPIC_MODEL` (domyślnie `claude-haiku-5-5`). Jeśli zmienna jest już ustawiona w Vercel, ma pierwszeństwo.
 
 - W konsoli Anthropic ustaw miesięczny limit wydatków. Limit zapytań w kodzie działa tylko w obrębie jednej instancji.
-- Domenę nadawcy trzeba zweryfikować w Resend (rekordy DNS).
+- Nadawcę trzeba zweryfikować w Brevo, a domenę uwierzytelnić w Brevo (rekordy DNS: kod Brevo, DKIM, DMARC).
 
 ## 2. Do potwierdzenia z właścicielem przed publikacją
 - [ ] Wszystkie stawki w `src/data/pricingConfig.ts`, potem `PRICES_CONFIRMED = true`
