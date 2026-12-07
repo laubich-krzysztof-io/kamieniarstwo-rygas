@@ -1,5 +1,12 @@
 import type { RealizationCategory, RealizationStyle } from './gallery';
 
+/** Ustaw na true dopiero, gdy właściciel pracowni zatwierdzi wszystkie stawki poniżej. */
+export const PRICES_CONFIRMED: boolean = false;
+
+export const PRICE_DISCLAIMER = PRICES_CONFIRMED
+  ? 'Widełki orientacyjne, nie stanowią oferty handlowej.'
+  : 'Stawki przykładowe, czekają na potwierdzenie przez pracownię. Nie stanowią oferty handlowej.';
+
 export type StoneSelectionKey = 'light' | 'medium' | 'dark' | 'consult';
 
 export interface SizeOption {

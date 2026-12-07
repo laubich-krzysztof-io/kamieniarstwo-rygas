@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { COMPANY } from '../data/company';
+
+/** Ustaw na true po uzupełnieniu danych i zatwierdzeniu treści przez właściciela. */
+const APPROVED: boolean = false;
+---
+
+<Layout title={`Polityka prywatności — ${COMPANY.fullName}`} noindex={!APPROVED}>
+  <main class="mx-auto max-w-3xl px-6 py-16 md:px-10">
+    <a href="/" class="text-xs tracking-[0.14em] uppercase text-graphite-muted underline">← Strona główna</a>
+    <h1 class="mt-6 font-serif text-4xl text-graphite md:text-5xl">Polityka prywatności</h1>
+
+    {!APPROVED && (
+      <p class="mt-6 border-l-2 border-bronze bg-limestone-alt p-4 text-sm text-graphite">
+        Projekt do zatwierdzenia. Przed publikacją trzeba uzupełnić NIP i e-mail administratora,
+        potwierdzić okres przechowywania oraz umowy powierzenia z dostawcami.
+      </p>
+    )}
+
+    <div class="mt-10 space-y-8 text-base leading-relaxed text-graphite-muted [&_h2]:mb-2 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:text-graphite [&_li]:ml-5 [&_li]:list-disc">
+      <section>
+        <h2>Kto jest administratorem danych</h2>
+        <p>{COMPANY.fullName}, {COMPANY.address.full}, tel. {COMPANY.phone}. NIP: [do uzupełnienia]. E-mail: [do uzupełnienia].</p>
+      </section>
+
+      <section>
+        <h2>Jakie dane i po co</h2>
+        <ul>
+          <li>Formularz: imię i nazwisko, telefon, opcjonalnie e-mail, miejscowość, uwagi i wybór z kalkulatora. Cel: odpowiedź na zapytanie i przygotowanie wyceny (art. 6 ust. 1 lit. b RODO).</li>
+          <li>Czat z doradcą AI: treść pytań i odpowiedzi. Cel: udzielenie odpowiedzi (art. 6 ust. 1 lit. f RODO). Prosimy nie wpisywać w czacie danych osobowych.</li>
+          <li>Jeśli zostawisz kontakt przy czacie, pracownia dostaje e-mailem także zapis i streszczenie rozmowy, również jej ciąg dalszy z tej samej wizyty.</li>
+          <li>Dane techniczne (np. adres IP) służą do działania i ochrony strony przed nadużyciami.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Doradca AI</h2>
+        <p>Na czacie rozmawiasz z programem opartym na modelu Claude firmy Anthropic, nie z człowiekiem. Odpowiedzi mogą zawierać błędy i nie są ofertą. Anthropic domyślnie nie używa danych przesyłanych przez API do trenowania modeli i co do zasady usuwa je w ciągu 30 dni. Wyjątki, np. przy naruszeniu zasad korzystania lub wymogu prawa, mogą wydłużyć ten okres.</p>
+      </section>
+
+      <section>
+        <h2>Komu przekazujemy dane</h2>
+        <ul>
+          <li>Anthropic (odpowiedzi doradcy i streszczenia rozmów).</li>
+          <li>Vercel (hosting strony).</li>
+          <li>Resend (wysyłka zgłoszeń e-mailem) oraz dostawca poczty pracowni.</li>
+          <li>Google (czcionki ładowane z serwerów Google) i OpenStreetMap (mapa, tylko po kliknięciu).</li>
+        </ul>
+        <p class="mt-3">Część dostawców przetwarza dane poza Europejskim Obszarem Gospodarczym, w tym w USA, na podstawie mechanizmów przewidzianych w RODO, np. standardowych klauzul umownych.</p>
+      </section>
+
+      <section>
+        <h2>Jak długo przechowujemy dane</h2>
+        <p>Strona nie zapisuje historii czatu w bazie danych. Zgłoszenia w poczcie przechowujemy do 12 miesięcy od ostatniego kontaktu, a jeśli dojdzie do zlecenia, przez okres wymagany przepisami.</p>
+      </section>
+
+      <section>
+        <h2>Twoje prawa</h2>
+        <p>Możesz żądać dostępu do danych, ich poprawienia, usunięcia lub ograniczenia przetwarzania, przeniesienia danych oraz wnieść sprzeciw. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych. Podanie danych jest dobrowolne, ale bez telefonu nie przyjmiemy zgłoszenia online.</p>
+      </section>
+    </div>
+  </main>
+</Layout>

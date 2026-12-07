@@ -5,12 +5,14 @@ import { COMPANY } from '../data/company';
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const SITE_URL = 'https://kamieniarstwo-rygas.vercel.app';
 const {
   title = `${COMPANY.fullName} — Rzemiosło w kamieniu naturalnym od 2004 r.`,
   description = 'Kamieniarstwo Marcin Rygas, Pasiecznik (gm. Lubomierz, Dolny Śląsk). Nagrobki, blaty kuchenne, schody i parapety z naturalnego granitu. Wstępna wycena online.',
+  noindex = false,
 } = Astro.props;
 
 const ogImage = `${SITE_URL}/images/realizacja-02.jpg`;
@@ -52,6 +54,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#707458" />
     <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
 
     <link rel="canonical" href={`${SITE_URL}/`} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
