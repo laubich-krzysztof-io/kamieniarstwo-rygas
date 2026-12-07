@@ -67,9 +67,10 @@ export function useLeadFollowUp(messages: Message[]) {
     lead.current = { contact, sentCount: latest.current.length, sending: false };
   }, []);
 
-  /** Po „Wyczyść” nowa rozmowa liczy się od zera, a zostawiony kontakt pozostaje. */
+  /** Po „Wyczyść” tworzymy nowy obiekt stanu, żeby trwająca wysyłka nie nadpisała licznika nowej rozmowy. */
   const resetLeadCount = useCallback(() => {
-    if (lead.current) lead.current.sentCount = 0;
+    const current = lead.current;
+    if (current) lead.current = { contact: current.contact, sentCount: 0, sending: false };
   }, []);
 
   return { rememberLead, resetLeadCount };

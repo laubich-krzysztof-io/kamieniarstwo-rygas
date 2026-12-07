@@ -78,7 +78,8 @@ export default function FloatingAdvisorWidget() {
   const { rememberLead, resetLeadCount } = useLeadFollowUp(messages);
   const panelRef = useRef<HTMLElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const openerRef = useRef<HTMLElement | null>(null);
+  const desktopDockRef = useRef<HTMLDivElement>(null);
+  const mobileDockRef = useRef<HTMLButtonElement>(null);
   const [pricePulse, setPricePulse] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -212,24 +213,27 @@ export default function FloatingAdvisorWidget() {
     };
   }, [context, messages, isLoading, isOpen]);
 
-  // Po otwarciu fokus wchodzi do okna czatu, a reszta strony jest nieaktywna (inert).
-  // Po zamknięciu fokus wraca na przycisk, który otworzył okno.
+  // Po otwarciu fokus wchodzi do okna czatu, a reszta strony (w tym doki) jest nieaktywna (inert).
+  // Po zamknięciu zdejmujemy inert i oddajemy fokus na przycisk, który otworzył okno.
   useEffect(() => {
+    if (!isOpen) return;
     const panel = panelRef.current;
     if (!panel) return;
+    // Fokus zapamiętujemy PRZED ustawieniem inert, bo inert zdejmuje fokus z przycisku.
+    const opener = document.activeElement as HTMLElement | null;
     const island = panel.closest('astro-island') ?? panel;
-    const outside = Array.from(document.body.children).filter(
-      (el) => el !== island && !el.contains(island)
-    );
-    if (isOpen) {
-      openerRef.current = document.activeElement as HTMLElement | null;
-      outside.forEach((el) => el.setAttribute('inert', ''));
-      inputRef.current?.focus();
-    } else {
-      outside.forEach((el) => el.removeAttribute('inert'));
-      if (openerRef.current?.isConnected) openerRef.current.focus();
-      openerRef.current = null;
-    }
+    const toInert = [
+      ...Array.from(document.body.children).filter((el) => el !== island && !el.contains(island)),
+      desktopDockRef.current,
+      mobileDockRef.current,
+    ].filter((el): el is Element => el !== null && !el.hasAttribute('inert'));
+    toInert.forEach((el) => el.setAttribute('inert', ''));
+    inputRef.current?.focus();
+    return () => {
+      // Najpierw zdejmujemy inert, potem oddajemy fokus (elementu z inert nie da się zaznaczyć).
+      toInert.forEach((el) => el.removeAttribute('inert'));
+      if (opener?.isConnected) opener.focus();
+    };
   }, [isOpen]);
 
   // Tab nie wychodzi poza okno czatu, dopóki jest otwarte.
@@ -282,6 +286,7 @@ export default function FloatingAdvisorWidget() {
     <>
       {/* Desktop: Kompaktowy dok Doradcy AI — po scrollowaniu zwija się do dyskretnej kostki kamiennej 48×48px, rozwijanej przy najechaniu */}
       <div
+        ref={desktopDockRef}
         className="fixed right-5 bottom-5 z-40 hidden items-center md:flex"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -374,6 +379,7 @@ export default function FloatingAdvisorWidget() {
 
       {/* Mobile: zawsze kompaktowa kostka 44×44px nad dolnym paskiem, aby nie zasłaniać tekstu w Hero ani przy scrollu */}
       <button
+        ref={mobileDockRef}
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="Otwórz okno rozmowy z programem Doradca AI"
@@ -633,10 +639,9 @@ export default function FloatingAdvisorWidget() {
                 maxLength={1000}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                disabled={isLoading}
                 aria-describedby="ai-eu-disclosure"
                 placeholder="Zadaj pytanie programowi AI (bez danych osobowych)..."
-                className="flex-1 border border-hairline bg-limestone px-4 py-3 text-sm text-graphite focus:border-graphite focus:outline-none disabled:opacity-60"
+                className="flex-1 border border-hairline bg-limestone px-4 py-3 text-sm text-graphite focus:border-graphite focus:outline-none"
               />
               <button
                 type="submit"
