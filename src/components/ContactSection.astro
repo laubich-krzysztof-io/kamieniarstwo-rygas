@@ -70,23 +70,30 @@ import { COMPANY } from '../data/company';
         <div class="overflow-hidden border border-hairline bg-limestone shadow-[0_12px_36px_rgba(20,20,20,0.05)]">
           <div
             id="google-map-wrapper"
-            class="group relative h-[300px] w-full cursor-pointer overflow-hidden bg-limestone-alt sm:aspect-[16/10] sm:h-auto sm:min-h-[340px]"
+            data-map-src={`https://maps.google.com/maps?q=${encodeURIComponent(`${COMPANY.fullName}, ${COMPANY.address.street}, ${COMPANY.address.postalCity}`)}&ll=${COMPANY.coordinates.lat},${COMPANY.coordinates.lng}&hl=pl&z=15&output=embed`}
+            data-map-title={`Mapa dojazdu Google Maps — ${COMPANY.fullName}, ${COMPANY.address.street}`}
+            class="relative flex min-h-[300px] w-full items-center justify-center overflow-hidden bg-limestone-alt sm:aspect-[16/10] sm:min-h-[340px]"
           >
-            <iframe
-              id="google-map-iframe"
-              src={`https://maps.google.com/maps?q=${encodeURIComponent(`${COMPANY.fullName}, ${COMPANY.address.street}, ${COMPANY.address.postalCity}`)}&ll=${COMPANY.coordinates.lat},${COMPANY.coordinates.lng}&hl=pl&z=15&output=embed`}
-              title={`Mapa dojazdu Google Maps — ${COMPANY.fullName}, ${COMPANY.address.street}`}
-              class="pointer-events-none h-full w-full border-0 grayscale-[20%] contrast-[1.03] transition-[filter] duration-300 group-hover:grayscale-0"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen
-            ></iframe>
-
             <div
-              id="map-interact-hint"
-              class="pointer-events-none absolute right-4 bottom-4 border border-hairline bg-limestone/95 px-3 py-1.5 text-[11px] font-medium tracking-[0.08em] text-graphite shadow-sm backdrop-blur-sm transition-opacity duration-200"
+              id="google-map-placeholder"
+              class="flex max-w-md flex-col items-center px-6 py-10 text-center"
             >
-              Kliknij mapę, aby przybliżać i przesuwać
+              <p class="text-[11px] font-medium tracking-[0.2em] uppercase text-bronze">
+                Mapa dojazdu · {COMPANY.address.postalCity}
+              </p>
+              <p class="mt-2 font-serif text-2xl text-graphite">
+                {COMPANY.address.street}, {COMPANY.address.postalCity}
+              </p>
+              <p class="mt-3 text-sm leading-relaxed text-graphite-muted">
+                Po kliknięciu mapa załaduje się z serwerów Google, które otrzymają Twój adres IP i mogą zapisać pliki cookies.
+              </p>
+              <button
+                id="google-map-load-btn"
+                type="button"
+                class="mt-6 cursor-pointer border border-graphite bg-graphite px-6 py-3 text-xs font-medium tracking-[0.14em] uppercase text-limestone transition-colors hover:border-sage hover:bg-sage"
+              >
+                Pokaż mapę Google
+              </button>
             </div>
           </div>
 
@@ -121,23 +128,23 @@ import { COMPANY } from '../data/company';
 
 <script>
   const wrapper = document.getElementById('google-map-wrapper');
-  const iframe = document.getElementById('google-map-iframe');
-  const hint = document.getElementById('map-interact-hint');
+  const loadBtn = document.getElementById('google-map-load-btn');
 
-  if (wrapper && iframe) {
-    const activateMap = () => {
-      iframe.classList.remove('pointer-events-none', 'grayscale-[20%]');
-      iframe.classList.add('pointer-events-auto', 'grayscale-0');
-      if (hint) hint.classList.add('opacity-0');
-    };
+  if (wrapper && loadBtn) {
+    loadBtn.addEventListener('click', () => {
+      const mapSrc = wrapper.getAttribute('data-map-src');
+      const mapTitle = wrapper.getAttribute('data-map-title') || 'Mapa dojazdu Google Maps';
+      if (!mapSrc) return;
 
-    const deactivateMap = () => {
-      iframe.classList.add('pointer-events-none', 'grayscale-[20%]');
-      iframe.classList.remove('pointer-events-auto', 'grayscale-0');
-      if (hint) hint.classList.remove('opacity-0');
-    };
+      const iframe = document.createElement('iframe');
+      iframe.id = 'google-map-iframe';
+      iframe.src = mapSrc;
+      iframe.title = mapTitle;
+      iframe.className = 'h-full w-full min-h-[300px] border-0 sm:min-h-[340px]';
+      iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+      iframe.setAttribute('allowfullscreen', '');
 
-    wrapper.addEventListener('click', activateMap);
-    wrapper.addEventListener('mouseleave', deactivateMap);
+      wrapper.replaceChildren(iframe);
+    });
   }
 </script>

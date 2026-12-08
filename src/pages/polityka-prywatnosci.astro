@@ -10,6 +10,9 @@ const APPROVED: boolean = false;
   <main class="mx-auto max-w-3xl px-6 py-16 md:px-10">
     <a href="/" class="text-xs tracking-[0.14em] uppercase text-graphite-muted underline">← Strona główna</a>
     <h1 class="mt-6 font-serif text-4xl text-graphite md:text-5xl">Polityka prywatności</h1>
+    <p class="mt-2 text-xs tracking-[0.12em] uppercase text-graphite-muted">
+      Ostatnia aktualizacja: [data publikacji]
+    </p>
 
     {!APPROVED && (
       <p class="mt-6 border-l-2 border-bronze bg-limestone-alt p-4 text-sm text-graphite">
@@ -21,43 +24,70 @@ const APPROVED: boolean = false;
     <div class="mt-10 space-y-8 text-base leading-relaxed text-graphite-muted [&_h2]:mb-2 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:text-graphite [&_li]:ml-5 [&_li]:list-disc">
       <section>
         <h2>Kto jest administratorem danych</h2>
-        <p>{COMPANY.fullName}, {COMPANY.address.full}, tel. {COMPANY.phone}. NIP: [do uzupełnienia]. E-mail: [do uzupełnienia].</p>
+        <p>{COMPANY.fullName}, {COMPANY.address.full}, tel. {COMPANY.phone}, NIP: [do uzupełnienia], e-mail: [do uzupełnienia]. W sprawach danych osobowych można kontaktować się telefonicznie lub e-mailem.</p>
       </section>
 
       <section>
-        <h2>Jakie dane i po co</h2>
-        <ul>
-          <li>Formularz: imię i nazwisko, telefon, opcjonalnie e-mail, miejscowość, uwagi i wybór z kalkulatora. Cel: odpowiedź na zapytanie i przygotowanie wyceny (art. 6 ust. 1 lit. b RODO).</li>
-          <li>Czat z doradcą AI: treść pytań i odpowiedzi. Cel: udzielenie odpowiedzi (art. 6 ust. 1 lit. f RODO). Prosimy nie wpisywać w czacie danych osobowych.</li>
-          <li>Jeśli zostawisz kontakt przy czacie, pracownia dostaje e-mailem także zapis i streszczenie rozmowy, również jej ciąg dalszy z tej samej wizyty.</li>
-          <li>Dane techniczne (np. adres IP) służą do działania i ochrony strony przed nadużyciami, w tym przed botami (Vercel BotID).</li>
+        <h2>Jakie dane zbieramy i po co</h2>
+        <ul class="space-y-2">
+          <li>Formularz „Zostaw kontakt” i formularz w kalkulatorze: imię i nazwisko, telefon, opcjonalnie e-mail, miejscowość i uwagi, a także wybrane w kalkulatorze opcje i widełki cenowe. Cel: odpowiedź na zapytanie i przygotowanie wyceny na Twoją prośbę (art. 6 ust. 1 lit. b RODO).</li>
+          <li>Czat z doradcą AI: treść pytań i odpowiedzi (do modelu trafia do 12 ostatnich wiadomości rozmowy). Cel: udzielenie odpowiedzi na pytania o ofertę (art. 6 ust. 1 lit. f RODO, czyli nasz prawnie uzasadniony interes, jakim jest obsługa zapytań). Prosimy nie wpisywać w czacie danych osobowych.</li>
+          <li>Zapis rozmowy: jeśli zostawisz kontakt, pracownia dostaje e-mailem zapis i streszczenie rozmowy z doradcą. Jeśli po wysłaniu formularza piszesz dalej, dostaje też uzupełnienie: po 15 minutach bez nowych wiadomości albo po zamknięciu strony.</li>
+          <li>Dane techniczne: adres IP i informacje o przeglądarce. Cel: działanie strony, ochrona przed nadużyciami i automatycznymi programami (botami) oraz ograniczanie liczby zapytań z jednego łącza (art. 6 ust. 1 lit. f RODO).</li>
+          <li>Rozmowa telefoniczna: jeśli dzwonisz, przetwarzamy Twój numer i informacje podane w rozmowie, aby odpowiedzieć na zapytanie.</li>
         </ul>
       </section>
 
       <section>
         <h2>Doradca AI</h2>
-        <p>Na czacie rozmawiasz z programem opartym na modelu Claude firmy Anthropic, nie z człowiekiem. Odpowiedzi mogą zawierać błędy i nie są ofertą. Anthropic domyślnie nie używa danych przesyłanych przez API do trenowania modeli i co do zasady usuwa je w ciągu 30 dni. Wyjątki, np. przy naruszeniu zasad korzystania lub wymogu prawa, mogą wydłużyć ten okres.</p>
+        <p>Na czacie rozmawiasz z programem sztucznej inteligencji opartym na modelu Claude firmy Anthropic, a nie z pracownikiem pracowni. Odpowiedzi powstają automatycznie, mogą zawierać błędy, mają charakter poglądowy i nie są ofertą handlową. Doradca nie podejmuje wobec Ciebie żadnych decyzji: wycenę i warunki ustala pracownia. Twoje dane kontaktowe z formularza nie są przekazywane do modelu AI, trafiają tylko do e-maila dla pracowni. Anthropic nie używa danych przesyłanych przez API do trenowania modeli i co do zasady usuwa je w ciągu 30 dni, chyba że dłuższe przechowywanie wynika z prawa lub z naruszenia zasad korzystania z usługi.</p>
       </section>
 
       <section>
         <h2>Komu przekazujemy dane</h2>
-        <ul>
-          <li>Anthropic (odpowiedzi doradcy i streszczenia rozmów).</li>
-          <li>Vercel (hosting strony, czcionki i ochrona przed botami).</li>
-          <li>Brevo (wysyłka zgłoszeń e-mailem) oraz dostawca poczty pracowni.</li>
-          <li>OpenStreetMap (mapa, tylko po kliknięciu).</li>
+        <p class="mb-2">Korzystamy z dostawców, którzy przetwarzają dane w naszym imieniu:</p>
+        <ul class="space-y-1.5">
+          <li>Vercel Inc.: hosting strony i ochrona przed botami (Vercel BotID).</li>
+          <li>Anthropic: odpowiedzi doradcy AI i streszczenia rozmów.</li>
+          <li>Brevo (Sendinblue SAS): wysyłka zgłoszeń z formularza e-mailem do pracowni.</li>
+          <li>Dostawca poczty e-mail pracowni: przechowywanie otrzymanych zgłoszeń.</li>
+          <li>Google Ireland Ltd. / Google LLC: mapa dojazdu, wyłącznie po kliknięciu „Pokaż mapę Google”. Google działa wtedy jako osobny administrator danych na własnych zasadach.</li>
         </ul>
-        <p class="mt-3">Część dostawców przetwarza dane poza Europejskim Obszarem Gospodarczym, w tym w USA, na podstawie mechanizmów przewidzianych w RODO, np. standardowych klauzul umownych.</p>
+      </section>
+
+      <section>
+        <h2>Przekazywanie danych poza Europejski Obszar Gospodarczy</h2>
+        <p>Część dostawców (m.in. Vercel, Anthropic i Google) może przetwarzać dane w USA. Odbywa się to na podstawie mechanizmów przewidzianych w RODO, takich jak standardowe klauzule umowne lub decyzja Komisji Europejskiej w sprawie Ram ochrony danych UE–USA.</p>
       </section>
 
       <section>
         <h2>Jak długo przechowujemy dane</h2>
-        <p>Strona nie zapisuje historii czatu w bazie danych. Zgłoszenia w poczcie przechowujemy do 30 dni od ostatniego kontaktu, a jeśli dojdzie do zlecenia, przez okres wymagany przepisami.</p>
+        <ul class="space-y-1.5">
+          <li>Strona nie zapisuje historii czatu w bazie danych. Rozmowa znika po zamknięciu okna lub kliknięciu „Wyczyść”.</li>
+          <li>Zgłoszenia, które nie zakończyły się zleceniem: do 30 dni od ostatniego kontaktu.</li>
+          <li>Jeśli dojdzie do zlecenia: przez czas jego realizacji, a potem przez okres wymagany przepisami (np. podatkowymi) lub do przedawnienia ewentualnych roszczeń.</li>
+          <li>Dane techniczne służące ochronie strony: przez krótki czas potrzebny do jej działania.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Pliki cookies i pamięć przeglądarki</h2>
+        <p>Strona nie używa plików cookies analitycznych ani reklamowych i nie śledzi odwiedzających. Mechanizm ochrony przed botami analizuje techniczne cechy przeglądarki w chwili wysyłania wiadomości. Mapa Google, jeśli ją włączysz, może zapisywać własne pliki cookies Google.</p>
       </section>
 
       <section>
         <h2>Twoje prawa</h2>
-        <p>Możesz żądać dostępu do danych, ich poprawienia, usunięcia lub ograniczenia przetwarzania, przeniesienia danych oraz wnieść sprzeciw. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych. Podanie danych jest dobrowolne, ale bez telefonu nie przyjmiemy zgłoszenia online.</p>
+        <p>Masz prawo do dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i przenoszenia oraz do wniesienia sprzeciwu wobec przetwarzania opartego na naszym prawnie uzasadnionym interesie. Możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).</p>
+      </section>
+
+      <section>
+        <h2>Czy musisz podać dane</h2>
+        <p>Podanie danych jest dobrowolne. Bez imienia i telefonu nie przyjmiemy zgłoszenia przez formularz, ale zawsze możesz zadzwonić: {COMPANY.phone}.</p>
+      </section>
+
+      <section>
+        <h2>Zmiany polityki</h2>
+        <p>Jeśli zmienimy sposób przetwarzania danych, zaktualizujemy tę stronę i datę na górze.</p>
       </section>
     </div>
   </main>
