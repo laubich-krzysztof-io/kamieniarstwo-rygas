@@ -141,10 +141,12 @@ import { COMPANY } from '../data/company';
       iframe.src = mapSrc;
       iframe.title = mapTitle;
       iframe.className = 'h-full w-full min-h-[300px] border-0 sm:min-h-[340px]';
-      iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+      iframe.tabIndex = -1;
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       iframe.setAttribute('allowfullscreen', '');
 
       wrapper.replaceChildren(iframe);
+      iframe.focus();
     });
   }
 </script>
